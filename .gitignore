@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Build outputs
+build/
+dist/
+
+# Editors
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+
+# dbt-generated output
+target/
+logs/
+dbt_packages/
+
+# Local scratch data
+.tmp/
+tmp/

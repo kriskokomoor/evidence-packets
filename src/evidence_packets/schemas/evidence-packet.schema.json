@@ -1,0 +1,263 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pysynapse.com/schemas/evidence-packet/0.2.0",
+  "title": "dbt Evidence Packet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "identity",
+    "scope",
+    "invocation",
+    "environment",
+    "code_context",
+    "node_executions",
+    "execution_summary",
+    "artifacts",
+    "provenance",
+    "integrity"
+  ],
+  "properties": {
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packet_id",
+        "packet_schema_version",
+        "packet_type",
+        "packet_created_at"
+      ],
+      "properties": {
+        "packet_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "packet_schema_version": {
+          "const": "0.2.0"
+        },
+        "packet_type": {
+          "const": "dbt_execution"
+        },
+        "packet_created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "scope_type",
+        "project_name",
+        "resolved_node_ids"
+      ],
+      "properties": {
+        "platform": {
+          "const": "dbt"
+        },
+        "scope_type": {
+          "const": "invocation"
+        },
+        "project_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selection_expression": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "resolved_node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "invocation": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "invocation_id",
+        "command",
+        "started_at",
+        "completed_at",
+        "elapsed_seconds",
+        "status"
+      ],
+      "properties": {
+        "invocation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "command": {
+          "type": "string"
+        },
+        "args": {
+          "type": "object"
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "elapsed_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "status": {
+          "enum": [
+            "success",
+            "warning",
+            "error",
+            "unknown"
+          ]
+        },
+        "dbt_exit_code": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "code_context": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "node_executions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": [
+          "unique_id",
+          "resource_type",
+          "name",
+          "status",
+          "execution_seconds"
+        ],
+        "properties": {
+          "unique_id": {
+            "type": "string"
+          },
+          "resource_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "execution_seconds": {
+            "type": "number",
+            "minimum": 0
+          },
+          "timing": {
+            "type": "array"
+          },
+          "adapter_response": {
+            "type": "object"
+          },
+          "depends_on_nodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relation": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "compiled_code_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "execution_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "succeeded",
+        "warned",
+        "failed",
+        "skipped",
+        "overall_status"
+      ],
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "succeeded": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warned": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "skipped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overall_status": {
+          "enum": [
+            "success",
+            "warning",
+            "error",
+            "unknown"
+          ]
+        }
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonicalization_method",
+        "packet_content_hash"
+      ],
+      "properties": {
+        "canonicalization_method": {
+          "const": "sorted-json-v2"
+        },
+        "packet_content_hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}
