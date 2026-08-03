@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import psycopg
@@ -33,17 +33,25 @@ class CollectionConflict(RuntimeError):
 
 
 def _utc_now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def source_fingerprint(source_type: str, source_key: str) -> str:
-    return sha256_bytes(canonical_json({"source_key": source_key, "source_type": source_type}))
+    return sha256_bytes(
+        canonical_json({"source_key": source_key, "source_type": source_type})
+    )
 
 
 def resolve_source(
-    dsn: str, *, source_key: str, display_name: str | None = None, source_type: str = "dbt"
+    dsn: str,
+    *,
+    source_key: str,
+    display_name: str | None = None,
+    source_type: str = "dbt",
 ) -> str:
-    source_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"evidence-source:{source_type}:{source_key}"))
+    source_id = str(
+        uuid.uuid5(uuid.NAMESPACE_URL, f"evidence-source:{source_type}:{source_key}")
+    )
     with psycopg.connect(dsn) as connection:
         with connection.cursor() as cursor:
             cursor.execute(
@@ -56,8 +64,13 @@ def resolve_source(
                                               EXCLUDED.display_name)
                 RETURNING source_id
                 """,
-                (source_id, source_type, source_key, display_name,
-                 source_fingerprint(source_type, source_key)),
+                (
+                    source_id,
+                    source_type,
+                    source_key,
+                    display_name,
+                    source_fingerprint(source_type, source_key),
+                ),
             )
             row = cursor.fetchone()
         connection.commit()
@@ -75,13 +88,21 @@ def create_collection_run(dsn: str, *, source_id: str) -> str:
                     redaction_policy_version, status, collection_started_at
                 ) VALUES (%s, %s, 'evidence-packets', %s, %s, 'running', %s)
                 """,
-                (run_id, source_id, collector_version(), REDACTION_POLICY_VERSION, _utc_now()),
+                (
+                    run_id,
+                    source_id,
+                    collector_version(),
+                    REDACTION_POLICY_VERSION,
+                    _utc_now(),
+                ),
             )
         connection.commit()
     return run_id
 
 
-def persist_artifact(dsn: str, collection_run_id: str, artifact: CapturedArtifact) -> None:
+def persist_artifact(
+    dsn: str, collection_run_id: str, artifact: CapturedArtifact
+) -> None:
     with psycopg.connect(dsn) as connection:
         with connection.cursor() as cursor:
             cursor.execute(
@@ -96,11 +117,20 @@ def persist_artifact(dsn: str, collection_run_id: str, artifact: CapturedArtifac
                 )
                 """,
                 (
-                    str(uuid.uuid4()), collection_run_id, artifact.logical_name,
-                    artifact.source_artifact_type, artifact.artifact_schema_version,
-                    artifact.media_type, artifact.content_hash, artifact.byte_size,
-                    Jsonb(artifact.content_json) if artifact.content_json is not None else None,
-                    artifact.capture_status, artifact.event_time, artifact.error_code,
+                    str(uuid.uuid4()),
+                    collection_run_id,
+                    artifact.logical_name,
+                    artifact.source_artifact_type,
+                    artifact.artifact_schema_version,
+                    artifact.media_type,
+                    artifact.content_hash,
+                    artifact.byte_size,
+                    Jsonb(artifact.content_json)
+                    if artifact.content_json is not None
+                    else None,
+                    artifact.capture_status,
+                    artifact.event_time,
+                    artifact.error_code,
                     artifact.error_message_redacted,
                 ),
             )
@@ -142,9 +172,15 @@ def finalize_collection_run(
                 WHERE collection_run_id=%s AND status='running'
                 """,
                 (
-                    status, _utc_now(), packet_id, error_code,
+                    status,
+                    _utc_now(),
+                    packet_id,
+                    error_code,
                     redact_message(error_message) if error_message else None,
-                    replay_of, existing_hash, incoming_hash, run_id,
+                    replay_of,
+                    existing_hash,
+                    incoming_hash,
+                    run_id,
                 ),
             )
             if cursor.rowcount != 1:
@@ -153,7 +189,11 @@ def finalize_collection_run(
 
 
 def _insert_packet_and_nodes(cursor: Any, packet: dict[str, Any]) -> None:
-    identity, scope, invocation = packet["identity"], packet["scope"], packet["invocation"]
+    identity, scope, invocation = (
+        packet["identity"],
+        packet["scope"],
+        packet["invocation"],
+    )
     cursor.execute(
         """
         INSERT INTO operational_intelligence.evidence_packet (
@@ -163,10 +203,17 @@ def _insert_packet_and_nodes(cursor: Any, packet: dict[str, Any]) -> None:
         ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
         """,
         (
-            identity["packet_id"], identity["packet_schema_version"], identity["packet_type"],
-            invocation["invocation_id"], scope["project_name"], invocation["status"],
-            invocation["started_at"], invocation["completed_at"], invocation["elapsed_seconds"],
-            packet["integrity"]["packet_content_hash"], Jsonb(packet),
+            identity["packet_id"],
+            identity["packet_schema_version"],
+            identity["packet_type"],
+            invocation["invocation_id"],
+            scope["project_name"],
+            invocation["status"],
+            invocation["started_at"],
+            invocation["completed_at"],
+            invocation["elapsed_seconds"],
+            packet["integrity"]["packet_content_hash"],
+            Jsonb(packet),
         ),
     )
     for node in packet["node_executions"]:
@@ -179,9 +226,15 @@ def _insert_packet_and_nodes(cursor: Any, packet: dict[str, Any]) -> None:
             ) VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)
             """,
             (
-                identity["packet_id"], node["unique_id"], node["resource_type"], node["name"],
-                node.get("package_name"), relation.get("relation_name"), node["status"],
-                node["execution_seconds"], Jsonb(node.get("adapter_response") or {}),
+                identity["packet_id"],
+                node["unique_id"],
+                node["resource_type"],
+                node["name"],
+                node.get("package_name"),
+                relation.get("relation_name"),
+                node["status"],
+                node["execution_seconds"],
+                Jsonb(node.get("adapter_response") or {}),
                 Jsonb(node),
             ),
         )
@@ -229,9 +282,14 @@ def persist_packet_explicit(dsn: str, packet: dict[str, Any]) -> PacketPersisten
                 outcome = "replay" if existing[1] == incoming_hash else "conflict"
                 connection.commit()
                 return PacketPersistence(
-                    str(existing[0]), outcome, str(existing[1]), incoming_hash,
+                    str(existing[0]),
+                    outcome,
+                    str(existing[1]),
+                    incoming_hash,
                     str(replay[0]) if replay else None,
                 )
             _insert_packet_and_nodes(cursor, packet)
         connection.commit()
-    return PacketPersistence(packet["identity"]["packet_id"], "inserted", incoming_hash=incoming_hash)
+    return PacketPersistence(
+        packet["identity"]["packet_id"], "inserted", incoming_hash=incoming_hash
+    )

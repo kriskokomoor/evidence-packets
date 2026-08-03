@@ -36,13 +36,18 @@ def collect_git_context(project_dir: Path) -> dict[str, Any]:
     configured_repository = os.getenv("EVIDENCE_REPOSITORY_ID")
     remote = _git(project_dir, "config", "--get", "remote.origin.url")
     diff = _git(project_dir, "diff", "--no-ext-diff", "--binary")
-    repository = _safe_repository_identity(configured_repository) or _safe_repository_identity(remote)
+    repository = _safe_repository_identity(
+        configured_repository
+    ) or _safe_repository_identity(remote)
     dirty = bool(status) if status is not None else None
     return {
         "repository": repository,
         "repository_identity_source": (
-            "EVIDENCE_REPOSITORY_ID" if configured_repository and repository
-            else "git.remote.origin.url" if repository else None
+            "EVIDENCE_REPOSITORY_ID"
+            if configured_repository and repository
+            else "git.remote.origin.url"
+            if repository
+            else None
         ),
         "git_commit_sha": sha,
         "git_branch": branch,
@@ -51,8 +56,9 @@ def collect_git_context(project_dir: Path) -> dict[str, Any]:
         "source_reconstructable": bool(sha and not dirty),
         "provenance_limitation": (
             "Dirty working tree is not reconstructable from commit and diff hash alone."
-            if dirty else
-            "No Git repository identity was available."
-            if sha is None else None
+            if dirty
+            else "No Git repository identity was available."
+            if sha is None
+            else None
         ),
     }

@@ -29,18 +29,31 @@ def capture_json_artifact(path: Path, *, required: bool) -> CapturedArtifact:
     logical_name = path.name
     if not path.exists():
         return CapturedArtifact(
-            logical_name, logical_name, None, "application/json", None, None,
-            None, "missing", error_code="REQUIRED_ARTIFACT_MISSING" if required else None,
-            error_message_redacted="Required artifact is missing." if required else "Optional artifact is missing.",
+            logical_name,
+            logical_name,
+            None,
+            "application/json",
+            None,
+            None,
+            None,
+            "missing",
+            error_code="REQUIRED_ARTIFACT_MISSING" if required else None,
+            error_message_redacted="Required artifact is missing."
+            if required
+            else "Optional artifact is missing.",
         )
     try:
         raw = path.read_bytes()
         parsed = json.loads(raw)
         if not isinstance(parsed, dict):
-            raise ValueError("artifact root must be a JSON object")
+            raise TypeError("artifact root must be a JSON object")
         sanitized, redacted = sanitize_artifact(parsed, logical_name)
         sanitized_bytes = canonical_json(sanitized)
-        metadata = sanitized.get("metadata") if isinstance(sanitized.get("metadata"), dict) else {}
+        metadata = (
+            sanitized.get("metadata")
+            if isinstance(sanitized.get("metadata"), dict)
+            else {}
+        )
         return CapturedArtifact(
             logical_name=logical_name,
             source_artifact_type=logical_name,
@@ -53,9 +66,16 @@ def capture_json_artifact(path: Path, *, required: bool) -> CapturedArtifact:
             event_time=metadata.get("generated_at"),
             redaction_applied=redacted,
         )
-    except Exception as exc:
+    except (OSError, TypeError, ValueError, json.JSONDecodeError) as exc:
         return CapturedArtifact(
-            logical_name, logical_name, None, "application/json", None,
-            path.stat().st_size, None, "invalid", error_code="INVALID_JSON",
+            logical_name,
+            logical_name,
+            None,
+            "application/json",
+            None,
+            path.stat().st_size,
+            None,
+            "invalid",
+            error_code="INVALID_JSON",
             error_message_redacted=redact_message(exc),
         )

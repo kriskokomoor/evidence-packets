@@ -12,7 +12,6 @@ import pytest
 from evidence_packets.errors import CollectorError
 from evidence_packets.service import collect
 from evidence_packets.storage import CollectionConflict
-
 from tests.fixtures.dbt_artifacts import SCHEMA, artifact_pair, write_artifacts
 
 

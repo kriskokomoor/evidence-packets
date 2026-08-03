@@ -7,11 +7,15 @@
 ## Environment Setup
 
 ```bash
-python -m venv .venv
+python3.11 -m venv .venv
 source .venv/bin/activate
-pip install -e .
-pip install pytest
+python -m pip install -e '.[dev]'
 ```
+
+The package requires Python `3.11` or newer. If multiple Python installations
+are present, prefer interpreter-qualified commands such as `python -m pytest`
+and `python -m ruff` to avoid picking up global tools from a different
+environment.
 
 For database-backed integration testing, create a PostgreSQL database and apply:
 
@@ -31,19 +35,19 @@ Set one of:
 Run unit tests:
 
 ```bash
-pytest tests/unit -q
+python -m pytest tests/unit -q
 ```
 
 Run integration tests:
 
 ```bash
-pytest tests/integration -q -m integration
+python -m pytest tests/integration -q -m integration
 ```
 
 Run the full suite when the test database is safely available:
 
 ```bash
-pytest -q
+python -m pytest -q
 ```
 
 ## Migration Expectations

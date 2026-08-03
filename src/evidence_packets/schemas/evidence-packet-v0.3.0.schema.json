@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pysynapse.com/schemas/evidence-packet/0.3.0",
+  "title": "Source-Neutral Evidence Packet",
+  "description": "No required field in this schema may depend on a specific evidence source such as dbt. Source-specific detail is carried in namespaced source_identifiers, namespaced evidence_type values, and free-form attributes/payload/details objects.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "packet_id",
+    "schema_version",
+    "collector_version",
+    "created_at",
+    "subject",
+    "evidence",
+    "expected_evidence",
+    "completeness",
+    "provenance",
+    "integrity"
+  ],
+  "properties": {
+    "packet_id": { "type": "string", "minLength": 1 },
+    "schema_version": { "const": "0.3.0" },
+    "collector_version": { "type": "string", "minLength": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "subject": { "$ref": "#/$defs/subject_event" },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidence_item" }
+    },
+    "expected_evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/expected_evidence" }
+    },
+    "completeness": { "$ref": "#/$defs/packet_completeness" },
+    "provenance": { "$ref": "#/$defs/packet_provenance" },
+    "integrity": { "$ref": "#/$defs/packet_integrity" }
+  },
+  "$defs": {
+    "namespaced_type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+    },
+    "source_identifier": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["namespace", "value"],
+      "properties": {
+        "namespace": { "$ref": "#/$defs/namespaced_type" },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    },
+    "correlation_key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["namespace", "value", "method", "confidence"],
+      "properties": {
+        "namespace": { "$ref": "#/$defs/namespaced_type" },
+        "value": { "type": "string", "minLength": 1 },
+        "method": {
+          "enum": ["exact", "propagated", "derived", "temporal", "heuristic"]
+        },
+        "confidence": {
+          "type": ["number", "null"],
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
+      }
+    },
+    "subject_event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_type",
+        "producer",
+        "started_at",
+        "ended_at",
+        "status",
+        "source_identifiers",
+        "correlation_keys",
+        "attributes"
+      ],
+      "properties": {
+        "event_id": { "type": "string", "minLength": 1 },
+        "event_type": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)+$"
+        },
+        "producer": { "type": "string", "minLength": 1 },
+        "started_at": { "type": ["string", "null"], "format": "date-time" },
+        "ended_at": { "type": ["string", "null"], "format": "date-time" },
+        "status": { "type": ["string", "null"] },
+        "source_identifiers": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/source_identifier" }
+        },
+        "correlation_keys": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/correlation_key" }
+        },
+        "attributes": { "type": "object" }
+      }
+    },
+    "evidence_storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "media_type",
+        "byte_size",
+        "content_hash",
+        "reference_uri",
+        "retention_notes"
+      ],
+      "properties": {
+        "mode": { "enum": ["embedded", "referenced", "hybrid"] },
+        "media_type": { "type": ["string", "null"] },
+        "byte_size": { "type": ["integer", "null"], "minimum": 0 },
+        "content_hash": { "type": ["string", "null"] },
+        "reference_uri": { "type": ["string", "null"] },
+        "retention_notes": { "type": ["string", "null"] }
+      }
+    },
+    "evidence_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "collector_name",
+        "collector_version",
+        "collection_method",
+        "collection_run_id",
+        "redaction_policy_version",
+        "redacted"
+      ],
+      "properties": {
+        "collector_name": { "type": "string", "minLength": 1 },
+        "collector_version": { "type": "string", "minLength": 1 },
+        "collection_method": { "type": "string", "minLength": 1 },
+        "collection_run_id": { "type": ["string", "null"] },
+        "redaction_policy_version": { "type": ["string", "null"] },
+        "redacted": { "type": "boolean" }
+      }
+    },
+    "evidence_integrity": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["canonicalization_method", "content_hash"],
+      "properties": {
+        "canonicalization_method": { "type": "string", "minLength": 1 },
+        "content_hash": { "type": ["string", "null"] }
+      }
+    },
+    "evidence_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "evidence_type",
+        "source_type",
+        "captured_at",
+        "observed_at",
+        "collection_run_id",
+        "content_type",
+        "payload",
+        "storage",
+        "provenance",
+        "integrity"
+      ],
+      "properties": {
+        "evidence_id": { "type": "string", "minLength": 1 },
+        "evidence_type": { "$ref": "#/$defs/namespaced_type" },
+        "source_type": { "type": "string", "minLength": 1 },
+        "captured_at": { "type": "string", "format": "date-time" },
+        "observed_at": { "type": ["string", "null"], "format": "date-time" },
+        "collection_run_id": { "type": ["string", "null"] },
+        "content_type": { "type": ["string", "null"] },
+        "payload": true,
+        "storage": { "$ref": "#/$defs/evidence_storage" },
+        "provenance": { "$ref": "#/$defs/evidence_provenance" },
+        "integrity": { "$ref": "#/$defs/evidence_integrity" }
+      }
+    },
+    "expected_evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_evidence_id",
+        "evidence_type",
+        "source_type",
+        "required",
+        "availability",
+        "reason_code",
+        "evidence_refs",
+        "collection_run_id",
+        "details"
+      ],
+      "properties": {
+        "expected_evidence_id": { "type": "string", "minLength": 1 },
+        "evidence_type": { "$ref": "#/$defs/namespaced_type" },
+        "source_type": { "type": "string", "minLength": 1 },
+        "required": { "type": "boolean" },
+        "availability": {
+          "enum": [
+            "available",
+            "not_produced",
+            "not_collected",
+            "collection_failed",
+            "not_retained",
+            "redacted",
+            "inaccessible",
+            "unknown"
+          ]
+        },
+        "reason_code": { "type": ["string", "null"] },
+        "evidence_refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "collection_run_id": { "type": ["string", "null"] },
+        "details": { "type": "object" }
+      },
+      "if": {
+        "properties": { "availability": { "const": "available" } }
+      },
+      "then": {
+        "properties": { "evidence_refs": { "minItems": 1 } }
+      }
+    },
+    "packet_completeness": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expected_count",
+        "available_count",
+        "missing_required_count",
+        "missing_optional_count",
+        "overall_status",
+        "notes"
+      ],
+      "properties": {
+        "expected_count": { "type": "integer", "minimum": 0 },
+        "available_count": { "type": "integer", "minimum": 0 },
+        "missing_required_count": { "type": "integer", "minimum": 0 },
+        "missing_optional_count": { "type": "integer", "minimum": 0 },
+        "overall_status": {
+          "enum": ["complete", "partial", "incomplete", "unknown"]
+        },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "adapter_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_type", "adapter_version"],
+      "properties": {
+        "source_type": { "type": "string", "minLength": 1 },
+        "adapter_version": { "type": "string", "minLength": 1 }
+      }
+    },
+    "packet_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "collector_name",
+        "collector_version",
+        "assembler_name",
+        "assembler_version",
+        "adapters",
+        "redaction_policy_version"
+      ],
+      "properties": {
+        "collector_name": { "type": "string", "minLength": 1 },
+        "collector_version": { "type": "string", "minLength": 1 },
+        "assembler_name": { "type": "string", "minLength": 1 },
+        "assembler_version": { "type": "string", "minLength": 1 },
+        "adapters": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/adapter_provenance" }
+        },
+        "redaction_policy_version": { "type": ["string", "null"] }
+      }
+    },
+    "packet_integrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["canonicalization_method", "packet_content_hash"],
+      "properties": {
+        "canonicalization_method": { "const": "sorted-json-v3" },
+        "packet_content_hash": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

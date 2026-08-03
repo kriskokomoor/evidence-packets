@@ -1,8 +1,7 @@
 from __future__ import annotations
 
-from pathlib import Path
 import re
-
+from pathlib import Path
 
 REPO_ROOT = Path(__file__).parents[2]
 ALLOWED_FILES = {
@@ -28,12 +27,16 @@ DEPRECATED_PATTERNS = [
 ]
 
 
-def test_deprecated_execution_packet_terms_are_confined_to_historical_or_compatibility_files() -> None:
+def test_deprecated_execution_packet_terms_are_confined_to_historical_or_compatibility_files() -> (
+    None
+):
     unexpected: list[str] = []
     for path in REPO_ROOT.rglob("*"):
         if not path.is_file():
             continue
         relative = path.relative_to(REPO_ROOT)
+        if any(part.startswith(".") for part in relative.parts):
+            continue
         if relative in ALLOWED_FILES:
             continue
         if path.suffix in {".pyc", ".pyo"}:

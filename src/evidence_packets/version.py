@@ -9,4 +9,4 @@ def collector_version() -> str:
     except PackageNotFoundError:
         # Source checkouts are not necessarily installed. Keep this synchronized
         # with pyproject.toml and verify it in tests.
-        return "0.1.0"
+        return "0.2.0"

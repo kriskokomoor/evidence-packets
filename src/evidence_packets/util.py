@@ -2,20 +2,28 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone
+import uuid
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 
 def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat()
+    return datetime.now(UTC).isoformat()
+
+
+def deterministic_uuid(*parts: str) -> str:
+    """A stable uuid5 derived from ``parts``, for identities that must be
+    reproducible across repeated, read-only derivations of the same
+    underlying record rather than random on every call."""
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, ":".join(parts)))
 
 
 def read_json(path: Path) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as handle:
         value = json.load(handle)
     if not isinstance(value, dict):
-        raise ValueError(f"{path} must contain a JSON object")
+        raise TypeError(f"{path} must contain a JSON object")
     return value
 
 

@@ -11,7 +11,9 @@ from evidence_packets.redaction import (
 )
 
 
-def test_redaction_is_recursive_allowlisted_and_avoids_substring_false_positives() -> None:
+def test_redaction_is_recursive_allowlisted_and_avoids_substring_false_positives() -> (
+    None
+):
     value, changed = redact_recursive(
         {
             "password": "no",
@@ -53,14 +55,21 @@ def test_artifact_capture_missing_invalid_and_sanitized(tmp_path: Path) -> None:
     (tmp_path / "manifest.json").write_text("{bad")
     invalid = capture_json_artifact(tmp_path / "manifest.json", required=True)
     assert invalid.capture_status == "invalid"
-    (tmp_path / "manifest.json").write_text(json.dumps({"password": "no", "monkey": "yes"}))
+    (tmp_path / "manifest.json").write_text(
+        json.dumps({"password": "no", "monkey": "yes"})
+    )
     captured = capture_json_artifact(tmp_path / "manifest.json", required=True)
     assert captured.capture_status == "captured"
     assert captured.content_json == {"password": REDACTED, "monkey": "yes"}
     assert captured.redaction_applied
 
     (tmp_path / "run_results.json").write_text(
-        json.dumps({"args": {"vars": {"ordinary_name": "still-sensitive"}, "target": "dev"}, "results": []})
+        json.dumps(
+            {
+                "args": {"vars": {"ordinary_name": "still-sensitive"}, "target": "dev"},
+                "results": [],
+            }
+        )
     )
     run_results = capture_json_artifact(tmp_path / "run_results.json", required=True)
     assert run_results.content_json["args"]["vars"] == REDACTED

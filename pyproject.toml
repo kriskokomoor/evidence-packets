@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "evidence-packets"
-version = "0.1.0"
+version = "0.2.0"
 description = "Collect dbt execution artifacts into immutable Evidence Packets."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,6 +12,12 @@ license = { text = "Apache-2.0" }
 dependencies = [
   "jsonschema>=4.23,<5",
   "psycopg[binary]>=3.2,<4",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8,<9",
+  "ruff>=0.6,<1",
 ]
 
 [project.scripts]
@@ -23,8 +29,15 @@ packages = ["src/evidence_packets"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "src/evidence_packets/schemas/evidence-packet.schema.json" = "evidence_packets/schemas/evidence-packet.schema.json"
+"src/evidence_packets/schemas/evidence-packet-corpus-assessment-v0.1.0.schema.json" = "evidence_packets/schemas/evidence-packet-corpus-assessment-v0.1.0.schema.json"
+"src/evidence_packets/schemas/evidence-packet-v0.3.0.schema.json" = "evidence_packets/schemas/evidence-packet-v0.3.0.schema.json"
+"src/evidence_packets/schemas/diagnostic-evaluation-v0.1.0.schema.json" = "evidence_packets/schemas/diagnostic-evaluation-v0.1.0.schema.json"
+"src/evidence_packets/schemas/deterministic-finding-v0.1.0.schema.json" = "evidence_packets/schemas/deterministic-finding-v0.1.0.schema.json"
 
 [tool.pytest.ini_options]
 markers = [
   "integration: requires a migrated PostgreSQL evidence database",
+]
+pythonpath = [
+  "src",
 ]

@@ -1,10 +1,8 @@
 from __future__ import annotations
 
-import os
 import platform
-import sys
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +12,6 @@ from .git_context import collect_git_context
 from .redaction import REDACTION_POLICY_VERSION, sanitize_command, sanitize_dbt_args
 from .util import packet_hash, read_json, sha256_file, sha256_text, utc_now_iso
 from .version import collector_version
-
 
 SUCCESS = {"success", "pass"}
 WARNING = {"warn", "warning"}
@@ -32,7 +29,7 @@ def _iso(value: Any) -> str | None:
         return None
     text = str(value).replace("Z", "+00:00")
     try:
-        return datetime.fromisoformat(text).astimezone(timezone.utc).isoformat()
+        return datetime.fromisoformat(text).astimezone(UTC).isoformat()
     except ValueError:
         return str(value)
 
@@ -98,44 +95,72 @@ def _target_identity(
     mf_meta: dict[str, Any],
     node_executions: list[dict[str, Any]],
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    target_name = args.get("target") or rr_meta.get("target_name") or mf_meta.get("target_name")
-    name_source = (
-        "run_results.args.target" if args.get("target") else
-        "run_results.metadata.target_name" if rr_meta.get("target_name") else
-        "manifest.metadata.target_name" if mf_meta.get("target_name") else None
+    target_name = (
+        args.get("target") or rr_meta.get("target_name") or mf_meta.get("target_name")
     )
-    databases = sorted({
-        str(relation["database"])
-        for node in node_executions if node["resource_type"] == "model"
-        for relation in [node.get("relation") or {}] if relation.get("database")
-    })
-    schemas = sorted({
-        str(relation["schema"])
-        for node in node_executions if node["resource_type"] == "model"
-        for relation in [node.get("relation") or {}] if relation.get("schema")
-    })
+    name_source = (
+        "run_results.args.target"
+        if args.get("target")
+        else "run_results.metadata.target_name"
+        if rr_meta.get("target_name")
+        else "manifest.metadata.target_name"
+        if mf_meta.get("target_name")
+        else None
+    )
+    databases = sorted(
+        {
+            str(relation["database"])
+            for node in node_executions
+            if node["resource_type"] == "model"
+            for relation in [node.get("relation") or {}]
+            if relation.get("database")
+        }
+    )
+    schemas = sorted(
+        {
+            str(relation["schema"])
+            for node in node_executions
+            if node["resource_type"] == "model"
+            for relation in [node.get("relation") or {}]
+            if relation.get("schema")
+        }
+    )
 
-    def resolved(metadata_value: Any, metadata_source: str, observed: list[str]) -> tuple[Any, dict[str, Any]]:
+    def resolved(
+        metadata_value: Any, metadata_source: str, observed: list[str]
+    ) -> tuple[Any, dict[str, Any]]:
         if metadata_value:
-            return metadata_value, {"value": metadata_value, "source": metadata_source, "confidence": "direct"}
+            return metadata_value, {
+                "value": metadata_value,
+                "source": metadata_source,
+                "confidence": "direct",
+            }
         if len(observed) == 1:
             return observed[0], {
-                "value": observed[0], "source": "executed_model_relations",
-                "confidence": "derived_consensus", "observed_values": observed,
+                "value": observed[0],
+                "source": "executed_model_relations",
+                "confidence": "derived_consensus",
+                "observed_values": observed,
             }
         return None, {
-            "value": None, "source": None, "confidence": "unresolved",
+            "value": None,
+            "source": None,
+            "confidence": "unresolved",
             "observed_values": observed,
-            "reason": "no observed value" if not observed else "executed models disagree",
+            "reason": "no observed value"
+            if not observed
+            else "executed models disagree",
         }
 
     database, database_provenance = resolved(
         rr_meta.get("target_database") or mf_meta.get("target_database"),
-        "artifact.metadata.target_database", databases,
+        "artifact.metadata.target_database",
+        databases,
     )
     schema, schema_provenance = resolved(
         rr_meta.get("target_schema") or mf_meta.get("target_schema"),
-        "artifact.metadata.target_schema", schemas,
+        "artifact.metadata.target_schema",
+        schemas,
     )
     name_provenance = {
         "value": target_name,
@@ -143,8 +168,16 @@ def _target_identity(
         "confidence": "direct" if name_source else "unresolved",
     }
     return (
-        {"target_name": target_name, "target_database": database, "target_schema": schema},
-        {"target_name": name_provenance, "target_database": database_provenance, "target_schema": schema_provenance},
+        {
+            "target_name": target_name,
+            "target_database": database,
+            "target_schema": schema,
+        },
+        {
+            "target_name": name_provenance,
+            "target_database": database_provenance,
+            "target_schema": schema_provenance,
+        },
     )
 
 
@@ -157,11 +190,15 @@ def _build_node_execution(
     node = nodes.get(unique_id, {}) if isinstance(nodes, dict) else {}
     compiled_code = node.get("compiled_code") or node.get("compiled_sql")
     depends_on = node.get("depends_on") or {}
-    depends_on_nodes = depends_on.get("nodes", []) if isinstance(depends_on, dict) else []
+    depends_on_nodes = (
+        depends_on.get("nodes", []) if isinstance(depends_on, dict) else []
+    )
 
     return {
         "unique_id": unique_id,
-        "resource_type": str(node.get("resource_type") or unique_id.split(".", 1)[0] or "unknown"),
+        "resource_type": str(
+            node.get("resource_type") or unique_id.split(".", 1)[0] or "unknown"
+        ),
         "name": str(node.get("name") or unique_id.rsplit(".", 1)[-1]),
         "package_name": node.get("package_name"),
         "status": str(result.get("status", "unknown")),
@@ -200,10 +237,16 @@ def build_evidence_packet(
     if run_results_data is None and not run_results_path.exists():
         missing.append(str(run_results_path))
     if missing:
-        raise CollectorError(f"Required dbt artifacts are missing: {', '.join(missing)}")
+        raise CollectorError(
+            f"Required dbt artifacts are missing: {', '.join(missing)}"
+        )
 
     manifest = manifest_data if manifest_data is not None else read_json(manifest_path)
-    run_results = run_results_data if run_results_data is not None else read_json(run_results_path)
+    run_results = (
+        run_results_data
+        if run_results_data is not None
+        else read_json(run_results_path)
+    )
     results = run_results.get("results")
     if not isinstance(results, list):
         raise CollectorError("run_results.json does not contain a results array")
@@ -229,7 +272,9 @@ def build_evidence_packet(
         or manifest.get("project_name")
         or project_dir.resolve().name
     )
-    raw_args = run_results.get("args") if isinstance(run_results.get("args"), dict) else {}
+    raw_args = (
+        run_results.get("args") if isinstance(run_results.get("args"), dict) else {}
+    )
     if command_args:
         raw_args = {**raw_args, "collector_wrapper_argv": command_args}
     args, redacted_arg_keys = sanitize_dbt_args(raw_args)
@@ -248,8 +293,14 @@ def build_evidence_packet(
         artifacts = artifact_descriptors
     else:
         artifacts = {
-            "manifest": {"logical_name": "manifest.json", "hash": sha256_file(manifest_path)},
-            "run_results": {"logical_name": "run_results.json", "hash": sha256_file(run_results_path)},
+            "manifest": {
+                "logical_name": "manifest.json",
+                "hash": sha256_file(manifest_path),
+            },
+            "run_results": {
+                "logical_name": "run_results.json",
+                "hash": sha256_file(run_results_path),
+            },
         }
         for filename in ("catalog.json", "sources.json"):
             path = target_dir / filename

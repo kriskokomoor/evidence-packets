@@ -1,14 +1,15 @@
 from pathlib import Path
 
 from evidence_packets.builder import build_evidence_packet
-from evidence_packets.redaction import REDACTION_POLICY_VERSION, REDACTED
+from evidence_packets.redaction import REDACTED, REDACTION_POLICY_VERSION
 from evidence_packets.util import packet_hash
 from evidence_packets.validation import validate_evidence_packet
-
 from tests.fixtures.dbt_artifacts import SCHEMA, artifact_pair
 
 
-def test_packet_v2_target_provenance_redaction_and_hash_stability(tmp_path: Path) -> None:
+def test_packet_v2_target_provenance_redaction_and_hash_stability(
+    tmp_path: Path,
+) -> None:
     manifest, run_results = artifact_pair()
     first = build_evidence_packet(
         tmp_path,
@@ -34,12 +35,15 @@ def test_packet_v2_target_provenance_redaction_and_hash_stability(tmp_path: Path
     assert first["environment"]["target_name"] == "fixture_dev"
     assert first["environment"]["target_database"] == "analytics"
     assert first["environment"]["target_schema"] == "marts"
-    assert first["environment"]["target_identity_provenance"]["target_name"]["source"] == (
-        "run_results.args.target"
-    )
+    assert first["environment"]["target_identity_provenance"]["target_name"][
+        "source"
+    ] == ("run_results.args.target")
     assert first["invocation"]["args"]["vars"] == REDACTED
     assert first["provenance"]["redaction_policy_version"] == REDACTION_POLICY_VERSION
-    assert first["integrity"]["packet_content_hash"] == second["integrity"]["packet_content_hash"]
+    assert (
+        first["integrity"]["packet_content_hash"]
+        == second["integrity"]["packet_content_hash"]
+    )
     assert packet_hash(first) == packet_hash(second)
 
 

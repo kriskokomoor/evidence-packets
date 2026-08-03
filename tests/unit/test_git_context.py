@@ -25,7 +25,9 @@ def test_git_context_no_repo_clean_dirty_and_missing_remote(
     tracked = tmp_path / "model.sql"
     tracked.write_text("select 1\n")
     subprocess.run(["git", "-C", str(tmp_path), "add", "model.sql"], check=True)
-    subprocess.run(["git", "-C", str(tmp_path), "commit", "-q", "-m", "fixture"], check=True)
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "commit", "-q", "-m", "fixture"], check=True
+    )
     clean = collect_git_context(tmp_path)
     assert clean["git_dirty"] is False
     assert clean["repository"] is None
@@ -37,7 +39,9 @@ def test_git_context_no_repo_clean_dirty_and_missing_remote(
     assert dirty["dirty_diff_hash"].startswith("sha256:")
     assert dirty["source_reconstructable"] is False
 
-    monkeypatch.setenv("EVIDENCE_REPOSITORY_ID", "https://user:password@example.invalid/repo.git")
+    monkeypatch.setenv(
+        "EVIDENCE_REPOSITORY_ID", "https://user:password@example.invalid/repo.git"
+    )
     configured = collect_git_context(tmp_path)
     assert configured["repository"] == "https://example.invalid/repo.git"
     assert configured["repository_identity_source"] == "EVIDENCE_REPOSITORY_ID"

@@ -3,8 +3,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-
-SCHEMA = Path(__file__).parents[2] / "src/evidence_packets/schemas/evidence-packet.schema.json"
+SCHEMA = (
+    Path(__file__).parents[2]
+    / "src/evidence_packets/schemas/evidence-packet.schema.json"
+)
 
 
 def artifact_pair(
@@ -36,33 +38,39 @@ def artifact_pair(
             "config": {"severity": "warn" if status == "warn" else "error"},
             "depends_on": {"nodes": []},
         }
-        results.append({
-            "unique_id": unique_id,
-            "status": status,
-            "message": None,
-            "execution_time": 0.1,
-            "thread_id": "Thread-1",
-            "timing": [
-                {
-                    "name": "compile",
-                    "started_at": "2026-01-01T00:00:00Z",
-                    "completed_at": "2026-01-01T00:00:00.010Z",
+        results.append(
+            {
+                "unique_id": unique_id,
+                "status": status,
+                "message": None,
+                "execution_time": 0.1,
+                "thread_id": "Thread-1",
+                "timing": [
+                    {
+                        "name": "compile",
+                        "started_at": "2026-01-01T00:00:00Z",
+                        "completed_at": "2026-01-01T00:00:00.010Z",
+                    },
+                    {
+                        "name": "execute",
+                        "started_at": "2026-01-01T00:00:00.010Z",
+                        "completed_at": "2026-01-01T00:00:00.100Z",
+                    },
+                ],
+                "adapter_response": {
+                    "code": "SELECT",
+                    "rows_affected": 1,
+                    "_message": "SELECT 1",
                 },
-                {
-                    "name": "execute",
-                    "started_at": "2026-01-01T00:00:00.010Z",
-                    "completed_at": "2026-01-01T00:00:00.100Z",
-                },
-            ],
-            "adapter_response": {
-                "code": "SELECT",
-                "rows_affected": 1,
-                "_message": "SELECT 1",
-            },
-            "failures": (
-                1 if status in {"fail", "warn"} else 0 if resource_type == "test" else None
-            ),
-        })
+                "failures": (
+                    1
+                    if status in {"fail", "warn"}
+                    else 0
+                    if resource_type == "test"
+                    else None
+                ),
+            }
+        )
     manifest = {
         "metadata": {
             "dbt_schema_version": "https://schemas.getdbt.com/dbt/manifest/v12.json",

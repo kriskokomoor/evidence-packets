@@ -1,9 +1,8 @@
 from __future__ import annotations
 
-import re
 import hashlib
+import re
 from typing import Any
-
 
 REDACTION_POLICY_VERSION = "dbt-safe-args-v1"
 REDACTED = "[REDACTED]"
@@ -23,10 +22,27 @@ _SENSITIVE_KEYS = {
     "token",
 }
 _SAFE_DBT_ARGS = {
-    "defer", "exclude", "favor_state", "indirect_selection", "log_format",
-    "log_level", "partial_parse", "printer_width", "project_dir", "quiet",
-    "resource_types", "select", "show", "state", "target", "threads",
-    "use_colors", "version_check", "warn_error", "which", "write_json",
+    "defer",
+    "exclude",
+    "favor_state",
+    "indirect_selection",
+    "log_format",
+    "log_level",
+    "partial_parse",
+    "printer_width",
+    "project_dir",
+    "quiet",
+    "resource_types",
+    "select",
+    "show",
+    "state",
+    "target",
+    "threads",
+    "use_colors",
+    "version_check",
+    "warn_error",
+    "which",
+    "write_json",
 }
 
 
@@ -81,7 +97,9 @@ def sanitize_dbt_args(args: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
     return sanitized, sorted(redacted)
 
 
-def sanitize_artifact(value: dict[str, Any], logical_name: str) -> tuple[dict[str, Any], bool]:
+def sanitize_artifact(
+    value: dict[str, Any], logical_name: str
+) -> tuple[dict[str, Any], bool]:
     sanitized, changed = redact_recursive(value)
     if logical_name == "run_results.json":
         args = sanitized.get("args")
@@ -100,7 +118,12 @@ def sanitize_artifact(value: dict[str, Any], logical_name: str) -> tuple[dict[st
         if isinstance(item, dict):
             result = {}
             for key, nested in item.items():
-                if _normalized_key(key) in {"compiled_code", "compiled_sql", "raw_code", "raw_sql"}:
+                if _normalized_key(key) in {
+                    "compiled_code",
+                    "compiled_sql",
+                    "raw_code",
+                    "raw_sql",
+                }:
                     digest = hashlib.sha256(str(nested).encode("utf-8")).hexdigest()
                     result[key] = f"[REDACTED_SQL sha256:{digest}]"
                     changed = True
@@ -138,7 +161,7 @@ def sanitize_command(command: str | None) -> str | None:
             redact_next = False
             continue
         if token.startswith("--"):
-            option, separator, value = token.partition("=")
+            option, separator, _value = token.partition("=")
             normalized = _normalized_key(option.removeprefix("--"))
             if normalized == "vars" or is_sensitive_key(normalized):
                 result.append(option + ("=" + REDACTED if separator else ""))

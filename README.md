@@ -31,18 +31,31 @@ Implemented today:
 - a generic evidence-ingestion foundation with `evidence_source`,
   `collection_run`, and `evidence_artifact`;
 - immutable dbt-specific `evidence_packet` and `node_execution` projections in
-  PostgreSQL;
+  PostgreSQL (schema version `0.2.0`, unchanged);
 - packet validation, replay detection, conflict retention, and redaction;
 - an optional `ep-dbt` wrapper plus post-run collection through the
-  `evidence-packets` CLI.
+  `evidence-packets` CLI;
+- a read-only corpus assessment module and sanitized version `0.2.0` fixture
+  corpus;
+- a source-neutral version `0.3.0` Evidence Packet domain model
+  (`evidence_packets.domain`), a source-adapter protocol with dbt as the
+  first adapter (`evidence_packets.adapters`), a source-neutral packet
+  assembler (`evidence_packets.assembly`), and a version `0.2.0`
+  compatibility layer with a test-enforced semantic-coverage matrix
+  (`evidence_packets.compatibility.v020`) — see
+  [docs/design/v0.3.0-evidence-packet-model.md](docs/design/v0.3.0-evidence-packet-model.md).
 
 Planned but not implemented here:
 
+- a PostgreSQL-native runtime evidence adapter (the next planned evidence
+  source), Airflow, Git-repository, or other adapters;
+- persistence of version `0.3.0` packets (assembly is read-only today);
+- a deterministic diagnostic rules engine (only the `DiagnosticEvaluation` /
+  `DeterministicFinding` types and schemas exist);
 - Incident Packets;
 - policy evaluation;
-- LLM recommendations;
+- LLM recommendations or assisted diagnosis;
 - automated remediation;
-- PostgreSQL operational telemetry;
 - a stable public API guarantee.
 
 ## Core Guarantees
@@ -57,21 +70,37 @@ Planned but not implemented here:
 ## Architecture Overview
 
 The implementation separates generic evidence ingestion from dbt-specific
-projection:
+projection, and separates the dbt-specific packet from a source-neutral
+packet assembled above it:
 
 ```text
 dbt invocation
   -> collection_run
   -> evidence_artifact rows
-  -> validated evidence_packet
+  -> validated evidence_packet (version 0.2.0, dbt-specific)
   -> node_execution projection
+       |
+       v
+  dbt source adapter (evidence_packets.adapters.dbt)
+       |
+       v
+  source-neutral packet assembler (evidence_packets.assembly)
+       |
+       v
+  EvidencePacketV030 (version 0.3.0, source-neutral, read-only today)
 ```
 
 `evidence_source`, `collection_run`, and `evidence_artifact` provide the
 generic ingestion lifecycle. `evidence_packet` and `node_execution` remain the
-current dbt-specific evidence model.
+current dbt-specific evidence model and are unchanged. The `0.3.0` assembly
+path is additive: it reads existing collection records and does not persist
+anything new.
 
-See [docs/architecture.md](docs/architecture.md) for the detailed model.
+See [docs/architecture.md](docs/architecture.md) for the detailed model,
+[docs/design/v0.3.0-evidence-packet-model.md](docs/design/v0.3.0-evidence-packet-model.md)
+for the `0.3.0` domain model, and
+[docs/design/v0.2.0-to-v0.3.0-mapping.md](docs/design/v0.2.0-to-v0.3.0-mapping.md)
+for the field-by-field compatibility mapping.
 
 ## Evidence Lifecycle
 
@@ -91,7 +120,7 @@ See [docs/evidence-model.md](docs/evidence-model.md) and
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -e .
+python -m pip install -e '.[dev]'
 
 createdb operational_intelligence
 psql operational_intelligence -f sql/001_evidence_packets.sql
@@ -100,6 +129,9 @@ psql operational_intelligence -f sql/003_rename_legacy_packet_objects.sql
 
 export EVIDENCE_PACKETS_DSN='postgresql://localhost:5432/operational_intelligence'
 ```
+
+Use Python `3.11` or newer. For local tooling, prefer `python -m pytest` and
+`python -m ruff` so the active virtualenv interpreter is used consistently.
 
 ## CLI Usage
 
@@ -122,6 +154,24 @@ Actual supported behavior:
 - The wrapper still attempts evidence collection after failed dbt executions.
 - `evidence-packets collect` can also run without a DSN, preserving file-only
   packet generation behavior.
+- `evidence-packets assess-corpus` inspects the live evidence store and emits
+  text or JSON assessment output.
+- `evidence-packets export-corpus-fixtures` writes a sanitized representative
+  fixture corpus for compatibility testing.
+- `evidence-packets assemble-packet` assembles a validated version `0.3.0`
+  Evidence Packet from an existing collection run or packet identity. It is
+  read-only: it never writes to the database. Pass either `--dsn` (uses
+  `EVIDENCE_PACKETS_DSN` by default) or `--fixtures-root` (e.g.
+  `tests/fixtures/corpus/v0.2.0`) to read from the sanitized fixture corpus
+  instead of a live database, and either `--collection-run-id` or
+  `--packet-id` to select the record:
+
+  ```bash
+  evidence-packets assemble-packet \
+    --fixtures-root tests/fixtures/corpus/v0.2.0 \
+    --collection-run-id 00000000-0000-0000-0000-000000000001 \
+    --validate --output /tmp/packet_v0.3.0.json
+  ```
 
 ## Database Model And Migrations
 
@@ -163,6 +213,13 @@ docs/
 examples/
 sql/
 src/evidence_packets/
+    adapters/       source-specific adapters (dbt is the only one implemented)
+    assembly/       source-neutral packet assembler
+    assessment/     read-only corpus assessment
+    compatibility/  version 0.2.0 -> 0.3.0 compatibility layer
+    domain/         source-neutral Evidence Packet domain model
+    schemas/        versioned JSON Schemas
+    serialization/  deterministic JSON serialization
 tests/
 ```
 
@@ -192,7 +249,13 @@ its guarded cleanup, and the post-cleanup verification outcome:
 - Add a migration ledger and isolated database test workflow.
 - Add bounded dbt source-file evidence capture under a reviewed security policy.
 - Add more normalized projections for timing and test outcomes.
-- Extend the generic source/run/artifact lifecycle to non-dbt evidence sources.
+- The next planned evidence source is a PostgreSQL-native runtime adapter
+  (`evidence_packets.adapters.postgres`, not implemented yet), followed by a
+  small deterministic cross-source evaluation over the version `0.3.0`
+  model. Airflow, Git-repository, and other adapters remain later work.
+- Persist version `0.3.0` packets once a second adapter justifies it; the
+  architecture does not block this, but it is out of scope for the current
+  read-only assembly increment.
 
 ## Contributing
 

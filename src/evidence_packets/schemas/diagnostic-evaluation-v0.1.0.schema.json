@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pysynapse.com/schemas/diagnostic-evaluation/0.1.0",
+  "title": "Diagnostic Evaluation",
+  "description": "One run of a deterministic ruleset against a packet's evidence. Evaluations are a separate lifecycle keyed to packet_id and finding_refs; they are never embedded inside the durable Evidence Packet itself.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evaluation_id",
+    "packet_id",
+    "ruleset_id",
+    "ruleset_version",
+    "evaluated_at",
+    "finding_refs"
+  ],
+  "properties": {
+    "evaluation_id": { "type": "string", "minLength": 1 },
+    "packet_id": { "type": "string", "minLength": 1 },
+    "ruleset_id": { "type": "string", "minLength": 1 },
+    "ruleset_version": { "type": "string", "minLength": 1 },
+    "evaluated_at": { "type": "string", "format": "date-time" },
+    "finding_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}
