@@ -1,0 +1,83 @@
+{
+  "scenario_id": "healthy-run",
+  "scenario_version": "0.1.0",
+  "title": "Healthy dbt/Airflow run",
+  "description": "Canonical benchmark scenario: Healthy dbt/Airflow run.",
+  "category": "healthy",
+  "system_under_test": "PostgreSQL + dbt + Airflow reference environment",
+  "preconditions": [
+    "isolated benchmark namespace",
+    "collectors configured without secrets"
+  ],
+  "action_or_fault": "No fault; execute the scheduled dbt workload",
+  "ground_truth": {
+    "condition": "healthy-run",
+    "status": "success"
+  },
+  "expected_evidence": [
+    {
+      "expectation_id": "healthy-run:orchestration",
+      "required": true,
+      "description": "Observe airflow.task_instance state",
+      "source_type": "airflow",
+      "evidence_type": "airflow.task_instance",
+      "subject_selector": {
+        "status": "success"
+      },
+      "field_expectations": {
+        "status": "success"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes execution state and layer."
+    },
+    {
+      "expectation_id": "healthy-run:workload",
+      "required": true,
+      "description": "Observe dbt.invocation state",
+      "source_type": "dbt",
+      "evidence_type": "dbt.invocation",
+      "subject_selector": {
+        "status": "success"
+      },
+      "field_expectations": {
+        "status": "success"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": true,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes the known condition from its alternatives."
+    },
+    {
+      "expectation_id": "healthy-run:logs",
+      "required": false,
+      "description": "Relevant bounded log evidence",
+      "source_type": "airflow",
+      "evidence_type": "airflow.task_log",
+      "subject_selector": {},
+      "field_expectations": {},
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": null,
+      "critical_for_answerability": false,
+      "rationale": "Useful supporting context."
+    }
+  ],
+  "diagnostic_question": "Did orchestration invoke dbt and did it finish successfully?",
+  "plausible_alternatives": [
+    "workload fault at another layer",
+    "evidence collector omission"
+  ],
+  "tags": [
+    "canonical",
+    "level-a"
+  ],
+  "expected_answerability": "ANSWERABLE",
+  "schema_version": "0.1.0"
+}

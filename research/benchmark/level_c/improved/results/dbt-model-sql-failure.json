@@ -1,0 +1,52 @@
+{
+  "benchmark_version": "0.1.0",
+  "completeness_score": 1.0,
+  "confidence_level": "C",
+  "correlation_failures": [],
+  "diagnostic_answerability": "ANSWERABLE",
+  "evaluation_timestamp": "2026-08-20T15:40:00+00:00",
+  "evaluation_version": "0.1.0",
+  "evidence_packet_schema_version": "0.3.0",
+  "gap_classification": [],
+  "integrity_failures": [],
+  "missing_optional_evidence": [
+    {
+      "description": "Relevant bounded log evidence",
+      "expectation_id": "dbt-model-sql-failure:logs",
+      "reason": "no matching observation"
+    }
+  ],
+  "missing_required_evidence": [],
+  "optional_expected_count": 1,
+  "optional_observed_count": 0,
+  "packet_id": "level-c:dbt-model-sql-failure:1787240400",
+  "packet_produced": true,
+  "phase": "improved",
+  "provenance_failures": [],
+  "reproducibility": {
+    "application_git_commit": "4662f8e2ba84baa863e67e08eba30a83f7d477c8",
+    "configuration_hash": "9a73f6f3ad10a8b4406f66eda7f9f2697ea68a8a1d10ca277f48158a0354b505",
+    "environment_identifier": "linux",
+    "limitation": "Requires explicitly configured local services",
+    "python_version": "3.14.2",
+    "random_seed": null
+  },
+  "required_expected_count": 2,
+  "required_observed_count": 2,
+  "scenario_id": "dbt-model-sql-failure",
+  "scenario_version": "0.1.0",
+  "unexpected_or_unclassified_evidence": [
+    "airflow:dbt-model-sql-failure",
+    "collection:dbt-model-sql-failure",
+    "summary:dbt-model-sql-failure:dbt.invocation",
+    "ed7695b7-3a7c-5996-ab27-b91beaa22f0c",
+    "f8a97c9c-6aee-5cc6-a436-93d25605173b",
+    "8acd2531-b896-59df-9a80-2d809228ba7c",
+    "80e0be82-6236-5b84-9cc6-94da0756aff2",
+    "59e7263b-7f48-51fe-87a3-f2077a66e6a8",
+    "0dd3a87e-1c8e-5f33-9fb1-82130864a24d",
+    "f104ddad-3a4f-5388-9ec4-2ef7b8625154",
+    "postgres:dbt-model-sql-failure:connection",
+    "postgres:dbt-model-sql-failure:schema"
+  ]
+}

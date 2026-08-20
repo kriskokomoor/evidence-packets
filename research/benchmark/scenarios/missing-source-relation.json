@@ -1,0 +1,83 @@
+{
+  "scenario_id": "missing-source-relation",
+  "scenario_version": "0.1.0",
+  "title": "Upstream source table missing",
+  "description": "Canonical benchmark scenario: Upstream source table missing.",
+  "category": "dependency_failure",
+  "system_under_test": "PostgreSQL + dbt + Airflow reference environment",
+  "preconditions": [
+    "isolated benchmark namespace",
+    "collectors configured without secrets"
+  ],
+  "action_or_fault": "Remove an isolated benchmark source relation before execution",
+  "ground_truth": {
+    "condition": "missing-source-relation",
+    "status": "failed"
+  },
+  "expected_evidence": [
+    {
+      "expectation_id": "missing-source-relation:orchestration",
+      "required": true,
+      "description": "Observe postgres.relation state",
+      "source_type": "postgres",
+      "evidence_type": "postgres.relation",
+      "subject_selector": {
+        "status": "failed"
+      },
+      "field_expectations": {
+        "status": "missing"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes execution state and layer."
+    },
+    {
+      "expectation_id": "missing-source-relation:workload",
+      "required": true,
+      "description": "Observe dbt.run_results state",
+      "source_type": "dbt",
+      "evidence_type": "dbt.run_results",
+      "subject_selector": {
+        "status": "failed"
+      },
+      "field_expectations": {
+        "status": "error"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": true,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes the known condition from its alternatives."
+    },
+    {
+      "expectation_id": "missing-source-relation:logs",
+      "required": false,
+      "description": "Relevant bounded log evidence",
+      "source_type": "airflow",
+      "evidence_type": "airflow.task_log",
+      "subject_selector": {},
+      "field_expectations": {},
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": null,
+      "critical_for_answerability": false,
+      "rationale": "Useful supporting context."
+    }
+  ],
+  "diagnostic_question": "Was the relation unavailable rather than SQL invalid or orchestration blocked?",
+  "plausible_alternatives": [
+    "workload fault at another layer",
+    "evidence collector omission"
+  ],
+  "tags": [
+    "canonical",
+    "level-a"
+  ],
+  "expected_answerability": "ANSWERABLE",
+  "schema_version": "0.1.0"
+}

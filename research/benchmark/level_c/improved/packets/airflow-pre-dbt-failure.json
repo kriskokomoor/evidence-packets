@@ -1,0 +1,199 @@
+{
+  "collector_version": "0.1.0",
+  "completeness": {
+    "available_count": 0,
+    "expected_count": 0,
+    "missing_optional_count": 0,
+    "missing_required_count": 0,
+    "notes": [
+      "External scenario expectations"
+    ],
+    "overall_status": "unknown"
+  },
+  "created_at": "2026-08-20T15:40:00+00:00",
+  "evidence": [
+    {
+      "captured_at": "2026-08-20T15:40:00+00:00",
+      "collection_run_id": "airflow:airflow-pre-dbt-failure",
+      "content_type": "application/json",
+      "evidence_id": "airflow:airflow-pre-dbt-failure",
+      "evidence_type": "airflow.task_instance",
+      "integrity": {
+        "canonicalization_method": "sorted-json-v1",
+        "content_hash": "960b3d4c2f669bf92c0843f9b92719a9ed4a5980d16aef98475089c6583e0e76"
+      },
+      "observed_at": "2026-08-20T15:40:00+00:00",
+      "payload": {
+        "attempt": 1,
+        "dag_id": "evidence_benchmark_level_c",
+        "run_type": "manual",
+        "status": "failed",
+        "task_id": "benchmark_workload"
+      },
+      "provenance": {
+        "collection_method": "airflow-task-state-and-bounded-log-parse",
+        "collection_run_id": "airflow:airflow-pre-dbt-failure",
+        "collector_name": "evidence-packets.level-c",
+        "collector_version": "0.1.0",
+        "redacted": false,
+        "redaction_policy_version": null
+      },
+      "source_type": "airflow",
+      "storage": {
+        "byte_size": null,
+        "content_hash": "960b3d4c2f669bf92c0843f9b92719a9ed4a5980d16aef98475089c6583e0e76",
+        "media_type": "application/json",
+        "mode": "embedded",
+        "reference_uri": null,
+        "retention_notes": null
+      }
+    },
+    {
+      "captured_at": "2026-08-20T15:40:00+00:00",
+      "collection_run_id": "collection:airflow-pre-dbt-failure",
+      "content_type": "application/json",
+      "evidence_id": "collection:airflow-pre-dbt-failure",
+      "evidence_type": "collection.run",
+      "integrity": {
+        "canonicalization_method": "sorted-json-v1",
+        "content_hash": "18a062028183e8215e665fa52c036ce555b947ee02de07b5c9c506ae6701fcf0"
+      },
+      "observed_at": "2026-08-20T15:40:00+00:00",
+      "payload": {
+        "source_count": 3,
+        "status": "complete"
+      },
+      "provenance": {
+        "collection_method": "cross-source-collection-lifecycle",
+        "collection_run_id": "collection:airflow-pre-dbt-failure",
+        "collector_name": "evidence-packets.level-c",
+        "collector_version": "0.1.0",
+        "redacted": false,
+        "redaction_policy_version": null
+      },
+      "source_type": "collection",
+      "storage": {
+        "byte_size": null,
+        "content_hash": "18a062028183e8215e665fa52c036ce555b947ee02de07b5c9c506ae6701fcf0",
+        "media_type": "application/json",
+        "mode": "embedded",
+        "reference_uri": null,
+        "retention_notes": null
+      }
+    },
+    {
+      "captured_at": "2026-08-20T15:40:00+00:00",
+      "collection_run_id": "postgres:airflow-pre-dbt-failure:connection",
+      "content_type": "application/json",
+      "evidence_id": "postgres:airflow-pre-dbt-failure:connection",
+      "evidence_type": "postgres.connection",
+      "integrity": {
+        "canonicalization_method": "sorted-json-v1",
+        "content_hash": "d596607a1b5d3aef69d452623dea0e46da4e1d75f89ba462ca55adbc0f198868"
+      },
+      "observed_at": "2026-08-20T15:40:00+00:00",
+      "payload": {
+        "server_version": "16.2",
+        "status": "successful"
+      },
+      "provenance": {
+        "collection_method": "bounded-connection-probe",
+        "collection_run_id": "postgres:airflow-pre-dbt-failure:connection",
+        "collector_name": "evidence-packets.level-c",
+        "collector_version": "0.1.0",
+        "redacted": false,
+        "redaction_policy_version": null
+      },
+      "source_type": "postgres",
+      "storage": {
+        "byte_size": null,
+        "content_hash": "d596607a1b5d3aef69d452623dea0e46da4e1d75f89ba462ca55adbc0f198868",
+        "media_type": "application/json",
+        "mode": "embedded",
+        "reference_uri": null,
+        "retention_notes": null
+      }
+    },
+    {
+      "captured_at": "2026-08-20T15:40:00+00:00",
+      "collection_run_id": "postgres:airflow-pre-dbt-failure:schema",
+      "content_type": "application/json",
+      "evidence_id": "postgres:airflow-pre-dbt-failure:schema",
+      "evidence_type": "postgres.schema",
+      "integrity": {
+        "canonicalization_method": "sorted-json-v1",
+        "content_hash": "d5751097baadb979ade5da6f32b0343cdd3acae532fd98665d3b61f68e91c522"
+      },
+      "observed_at": "2026-08-20T15:40:00+00:00",
+      "payload": {
+        "schema": "evidence_benchmark_source",
+        "status": "available"
+      },
+      "provenance": {
+        "collection_method": "bounded-information-schema-query",
+        "collection_run_id": "postgres:airflow-pre-dbt-failure:schema",
+        "collector_name": "evidence-packets.level-c",
+        "collector_version": "0.1.0",
+        "redacted": false,
+        "redaction_policy_version": null
+      },
+      "source_type": "postgres",
+      "storage": {
+        "byte_size": null,
+        "content_hash": "d5751097baadb979ade5da6f32b0343cdd3acae532fd98665d3b61f68e91c522",
+        "media_type": "application/json",
+        "mode": "embedded",
+        "reference_uri": null,
+        "retention_notes": null
+      }
+    }
+  ],
+  "expected_evidence": [],
+  "integrity": {
+    "canonicalization_method": "sorted-json-v3",
+    "packet_content_hash": "f5df3348b61faff269c2c00711fa8fbc0252b1cac96072f69ab1128df82267ba"
+  },
+  "packet_id": "level-c:airflow-pre-dbt-failure:1787240400",
+  "provenance": {
+    "adapters": [
+      {
+        "adapter_version": "0.1.0",
+        "source_type": "airflow"
+      },
+      {
+        "adapter_version": "0.3.0",
+        "source_type": "dbt"
+      },
+      {
+        "adapter_version": "0.1.0",
+        "source_type": "postgres"
+      }
+    ],
+    "assembler_name": "evidence-packets.level-c",
+    "assembler_version": "0.1.0",
+    "collector_name": "evidence-packets.level-c",
+    "collector_version": "0.1.0",
+    "redaction_policy_version": null
+  },
+  "schema_version": "0.3.0",
+  "subject": {
+    "attributes": {
+      "benchmark_namespace": "evidence_benchmark"
+    },
+    "correlation_keys": [
+      {
+        "confidence": 1.0,
+        "method": "exact",
+        "namespace": "benchmark.scenario_id",
+        "value": "airflow-pre-dbt-failure"
+      }
+    ],
+    "ended_at": "2026-08-20T15:40:00+00:00",
+    "event_id": "level-c:airflow-pre-dbt-failure:2026-08-20T15:40:00+00:00",
+    "event_type": "pipeline.execution",
+    "producer": "airflow",
+    "source_identifiers": [],
+    "started_at": "2026-08-20T15:40:00+00:00",
+    "status": "failed"
+  }
+}

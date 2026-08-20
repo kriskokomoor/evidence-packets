@@ -14,6 +14,12 @@ from .assessment import (
     write_fixture_corpus,
 )
 from .assessment.repository import AssessmentRepositoryError
+from .benchmark.corpus import load_scenario, load_scenarios
+from .benchmark.evaluator import evaluate as evaluate_benchmark
+from .benchmark.results import aggregate as aggregate_benchmark
+from .benchmark.results import render_markdown as render_benchmark_markdown
+from .benchmark.results import result_document, write_results
+from .benchmark.synthetic import FIXED_TIME, mutate_packet, synthetic_packet
 from .compatibility.v020 import (
     LegacyPacketLookupError,
     build_context,
@@ -107,6 +113,32 @@ def parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Validate the assembled packet against the version 0.3.0 schema before output.",
     )
+
+    benchmark = commands.add_parser("benchmark")
+    benchmark_commands = benchmark.add_subparsers(
+        dest="benchmark_command", required=True
+    )
+    benchmark_all = benchmark_commands.add_parser("all")
+    benchmark_all.add_argument(
+        "--output-dir", type=Path, default=Path("research/benchmark/results/latest")
+    )
+    benchmark_scenario = benchmark_commands.add_parser("scenario")
+    benchmark_scenario.add_argument("scenario_id")
+    benchmark_scenario.add_argument(
+        "--output-dir", type=Path, default=Path("research/benchmark/results/latest")
+    )
+    benchmark_level = benchmark_commands.add_parser("level")
+    benchmark_level.add_argument("level", choices=("A", "B", "C"))
+    benchmark_level.add_argument(
+        "--output-dir", type=Path, default=Path("research/benchmark/results/latest")
+    )
+    benchmark_report = benchmark_commands.add_parser("report")
+    benchmark_report.add_argument(
+        "--input",
+        type=Path,
+        default=Path("research/benchmark/results/latest/benchmark-results.json"),
+    )
+    benchmark_report.add_argument("--output", type=Path)
     return root
 
 
@@ -166,8 +198,49 @@ def _assemble_packet(args: argparse.Namespace) -> int:
     return 0
 
 
+def _benchmark(args: argparse.Namespace) -> int:
+    if args.benchmark_command == "report":
+        document = json.loads(args.input.read_text(encoding="utf-8"))
+        payload = render_benchmark_markdown(document.get("aggregate", document))
+        _write_output(args.output, payload)
+        return 0
+    if args.benchmark_command == "level" and args.level == "C":
+        raise SystemExit(
+            "Level C is guarded: configure and run research/benchmark/level_c/harness.py "
+            "against an isolated local reference environment. No Level C result was fabricated."
+        )
+    scenarios = (
+        (load_scenario(args.scenario_id),)
+        if args.benchmark_command == "scenario"
+        else load_scenarios()
+    )
+    level = args.level if args.benchmark_command == "level" else "A"
+    documents = []
+    for index, scenario in enumerate(scenarios):
+        packet = synthetic_packet(scenario)
+        if level == "B":
+            # A stable mutation matrix deliberately demonstrates evaluator sensitivity.
+            packet = mutate_packet(
+                packet,
+                ("remove_required", "remove_provenance", "break_correlation")[
+                    index % 3
+                ],
+            )
+        evaluation = evaluate_benchmark(scenario, packet, evaluated_at=FIXED_TIME)
+        documents.append(result_document(scenario, evaluation, level))
+    results_path, report_path = write_results(documents, args.output_dir)
+    report = aggregate_benchmark(documents)
+    print(
+        f"Benchmark {level}: {report['scenarios_executed']} scenarios; mean completeness "
+        f"{report['average_required_evidence_completeness']}; results {results_path}; report {report_path}"
+    )
+    return 0
+
+
 def main() -> int:
     args = parser().parse_args()
+    if args.subcommand == "benchmark":
+        return _benchmark(args)
     if args.subcommand == "assess-corpus":
         dsn = _required_dsn(args.dsn, action="Corpus assessment")
         try:

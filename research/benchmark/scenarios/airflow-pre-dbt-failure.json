@@ -1,0 +1,83 @@
+{
+  "scenario_id": "airflow-pre-dbt-failure",
+  "scenario_version": "0.1.0",
+  "title": "Airflow task failure before dbt execution",
+  "description": "Canonical benchmark scenario: Airflow task failure before dbt execution.",
+  "category": "orchestration_failure",
+  "system_under_test": "PostgreSQL + dbt + Airflow reference environment",
+  "preconditions": [
+    "isolated benchmark namespace",
+    "collectors configured without secrets"
+  ],
+  "action_or_fault": "Fail a prerequisite task before the dbt task starts",
+  "ground_truth": {
+    "condition": "airflow-pre-dbt-failure",
+    "status": "failed"
+  },
+  "expected_evidence": [
+    {
+      "expectation_id": "airflow-pre-dbt-failure:orchestration",
+      "required": true,
+      "description": "Observe airflow.task_instance state",
+      "source_type": "airflow",
+      "evidence_type": "airflow.task_instance",
+      "subject_selector": {
+        "status": "failed"
+      },
+      "field_expectations": {
+        "status": "failed"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes execution state and layer."
+    },
+    {
+      "expectation_id": "airflow-pre-dbt-failure:workload",
+      "required": true,
+      "description": "Observe collection.run state",
+      "source_type": "collection",
+      "evidence_type": "collection.run",
+      "subject_selector": {
+        "status": "failed"
+      },
+      "field_expectations": {
+        "status": "complete"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": true,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes the known condition from its alternatives."
+    },
+    {
+      "expectation_id": "airflow-pre-dbt-failure:logs",
+      "required": false,
+      "description": "Relevant bounded log evidence",
+      "source_type": "airflow",
+      "evidence_type": "airflow.task_log",
+      "subject_selector": {},
+      "field_expectations": {},
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": null,
+      "critical_for_answerability": false,
+      "rationale": "Useful supporting context."
+    }
+  ],
+  "diagnostic_question": "Did orchestration prevent dbt execution?",
+  "plausible_alternatives": [
+    "workload fault at another layer",
+    "evidence collector omission"
+  ],
+  "tags": [
+    "canonical",
+    "level-a"
+  ],
+  "expected_answerability": "ANSWERABLE",
+  "schema_version": "0.1.0"
+}

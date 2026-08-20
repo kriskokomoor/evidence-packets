@@ -1,0 +1,83 @@
+{
+  "scenario_id": "postgres-connectivity-failure",
+  "scenario_version": "0.1.0",
+  "title": "PostgreSQL connectivity failure",
+  "description": "Canonical benchmark scenario: PostgreSQL connectivity failure.",
+  "category": "connectivity",
+  "system_under_test": "PostgreSQL + dbt + Airflow reference environment",
+  "preconditions": [
+    "isolated benchmark namespace",
+    "collectors configured without secrets"
+  ],
+  "action_or_fault": "Use a controlled unreachable benchmark endpoint",
+  "ground_truth": {
+    "condition": "postgres-connectivity-failure",
+    "status": "failed"
+  },
+  "expected_evidence": [
+    {
+      "expectation_id": "postgres-connectivity-failure:orchestration",
+      "required": true,
+      "description": "Observe postgres.connection state",
+      "source_type": "postgres",
+      "evidence_type": "postgres.connection",
+      "subject_selector": {
+        "status": "failed"
+      },
+      "field_expectations": {
+        "status": "failed"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes execution state and layer."
+    },
+    {
+      "expectation_id": "postgres-connectivity-failure:workload",
+      "required": true,
+      "description": "Observe dbt.invocation state",
+      "source_type": "dbt",
+      "evidence_type": "dbt.invocation",
+      "subject_selector": {
+        "status": "failed"
+      },
+      "field_expectations": {
+        "status": "error"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": true,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes the known condition from its alternatives."
+    },
+    {
+      "expectation_id": "postgres-connectivity-failure:logs",
+      "required": false,
+      "description": "Relevant bounded log evidence",
+      "source_type": "airflow",
+      "evidence_type": "airflow.task_log",
+      "subject_selector": {},
+      "field_expectations": {},
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": null,
+      "critical_for_answerability": false,
+      "rationale": "Useful supporting context."
+    }
+  ],
+  "diagnostic_question": "Was PostgreSQL unreachable rather than a query or orchestration failure?",
+  "plausible_alternatives": [
+    "workload fault at another layer",
+    "evidence collector omission"
+  ],
+  "tags": [
+    "canonical",
+    "level-a"
+  ],
+  "expected_answerability": "ANSWERABLE",
+  "schema_version": "0.1.0"
+}

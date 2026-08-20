@@ -1,0 +1,83 @@
+{
+  "scenario_id": "airflow-retry-success",
+  "scenario_version": "0.1.0",
+  "title": "Airflow retry followed by success",
+  "description": "Canonical benchmark scenario: Airflow retry followed by success.",
+  "category": "orchestration_recovery",
+  "system_under_test": "PostgreSQL + dbt + Airflow reference environment",
+  "preconditions": [
+    "isolated benchmark namespace",
+    "collectors configured without secrets"
+  ],
+  "action_or_fault": "Fail the first isolated task attempt and succeed on retry",
+  "ground_truth": {
+    "condition": "airflow-retry-success",
+    "status": "success"
+  },
+  "expected_evidence": [
+    {
+      "expectation_id": "airflow-retry-success:orchestration",
+      "required": true,
+      "description": "Observe airflow.task_instance state",
+      "source_type": "airflow",
+      "evidence_type": "airflow.task_instance",
+      "subject_selector": {
+        "status": "success"
+      },
+      "field_expectations": {
+        "status": "success"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes execution state and layer."
+    },
+    {
+      "expectation_id": "airflow-retry-success:workload",
+      "required": true,
+      "description": "Observe dbt.invocation state",
+      "source_type": "dbt",
+      "evidence_type": "dbt.invocation",
+      "subject_selector": {
+        "status": "success"
+      },
+      "field_expectations": {
+        "status": "success"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": true,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes the known condition from its alternatives."
+    },
+    {
+      "expectation_id": "airflow-retry-success:logs",
+      "required": false,
+      "description": "Relevant bounded log evidence",
+      "source_type": "airflow",
+      "evidence_type": "airflow.task_log",
+      "subject_selector": {},
+      "field_expectations": {},
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": null,
+      "critical_for_answerability": false,
+      "rationale": "Useful supporting context."
+    }
+  ],
+  "diagnostic_question": "Did a retry recover the orchestration task?",
+  "plausible_alternatives": [
+    "workload fault at another layer",
+    "evidence collector omission"
+  ],
+  "tags": [
+    "canonical",
+    "level-a"
+  ],
+  "expected_answerability": "ANSWERABLE",
+  "schema_version": "0.1.0"
+}

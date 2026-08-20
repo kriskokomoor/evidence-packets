@@ -1,0 +1,21 @@
+{
+  "attempts": [
+    {
+      "attempted_at": "2026-08-20T15:28:55Z",
+      "category": "ENVIRONMENTAL_LIMITATION",
+      "scenario_id": "healthy-run",
+      "stage": "airflow task launch",
+      "outcome": "not executed",
+      "reason": "The Airflow worker did not expose the ep-dbt console script to BashOperator."
+    },
+    {
+      "attempted_at": "2026-08-20T15:29:40Z",
+      "category": "ENVIRONMENTAL_LIMITATION",
+      "scenario_id": "healthy-run",
+      "stage": "dbt subprocess launch",
+      "outcome": "not executed",
+      "reason": "BashOperator replacement environment omitted the worker PATH, so the dbt executable was unavailable."
+    }
+  ],
+  "resolution": "Use the mounted evidence_packets.wrapper module and BashOperator append_env=true. The collection implementation itself was unchanged."
+}

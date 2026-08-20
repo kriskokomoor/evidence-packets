@@ -1,0 +1,69 @@
+{
+  "benchmark_version": "0.1.0",
+  "completeness_score": 0.0,
+  "confidence_level": "C",
+  "correlation_failures": [],
+  "diagnostic_answerability": "NOT_ANSWERABLE",
+  "evaluation_timestamp": "2026-08-20T15:40:00+00:00",
+  "evaluation_version": "0.1.0",
+  "evidence_packet_schema_version": "0.3.0",
+  "gap_classification": [
+    {
+      "category": "COLLECTOR_GAP",
+      "expectation_id": "dbt-test-failure:orchestration",
+      "reason": "no matching observation"
+    },
+    {
+      "category": "COLLECTOR_GAP",
+      "expectation_id": "dbt-test-failure:workload",
+      "reason": "no matching observation"
+    }
+  ],
+  "integrity_failures": [],
+  "missing_optional_evidence": [
+    {
+      "description": "Relevant bounded log evidence",
+      "expectation_id": "dbt-test-failure:logs",
+      "reason": "no matching observation"
+    }
+  ],
+  "missing_required_evidence": [
+    {
+      "description": "Observe dbt.node_executions state",
+      "expectation_id": "dbt-test-failure:orchestration",
+      "reason": "no matching observation"
+    },
+    {
+      "description": "Observe dbt.run_results state",
+      "expectation_id": "dbt-test-failure:workload",
+      "reason": "no matching observation"
+    }
+  ],
+  "optional_expected_count": 1,
+  "optional_observed_count": 0,
+  "packet_id": "3f8675f9-f717-549c-a2f0-d51ef318c2b4",
+  "packet_produced": true,
+  "phase": "baseline",
+  "provenance_failures": [],
+  "reproducibility": {
+    "application_git_commit": "4662f8e2ba84baa863e67e08eba30a83f7d477c8",
+    "configuration_hash": "2ac92bc7963ee450c24b5466c6f3b89ea930ff4e2e0fae22c5fcda26e5c13eb5",
+    "environment_identifier": "linux",
+    "limitation": "Requires explicitly configured local services",
+    "python_version": "3.14.2",
+    "random_seed": null
+  },
+  "required_expected_count": 2,
+  "required_observed_count": 0,
+  "scenario_id": "dbt-test-failure",
+  "scenario_version": "0.1.0",
+  "unexpected_or_unclassified_evidence": [
+    "6dfe1d39-e621-510d-9eb0-1523f538ac30",
+    "06df28b7-6508-5f3c-85ee-948a4c0801d0",
+    "4945b85c-ea8c-5785-ad70-e4dad9cdc319",
+    "0d64150d-529a-5904-8988-45998587c270",
+    "60df60be-0c81-5918-a6eb-96c037b453cd",
+    "36d46af0-c76a-5cc1-9b6a-2769a517de86",
+    "c2f27167-0429-582f-b3ea-4445cb9d715b"
+  ]
+}

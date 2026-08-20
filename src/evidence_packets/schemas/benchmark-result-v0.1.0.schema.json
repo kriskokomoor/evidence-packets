@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pysynapse.com/schemas/benchmark-result-v0.1.0.schema.json",
+  "title": "Evidence Packet Benchmark Result v0.1.0",
+  "type": "object",
+  "required": ["benchmark_version", "scenario_id", "scenario_version", "packet_id", "confidence_level", "completeness_score", "diagnostic_answerability", "reproducibility"],
+  "properties": {"benchmark_version": {"const": "0.1.0"}, "confidence_level": {"enum": ["A", "B", "C"]}, "completeness_score": {"type": "number", "minimum": 0, "maximum": 1}, "diagnostic_answerability": {"enum": ["ANSWERABLE", "PARTIALLY_ANSWERABLE", "NOT_ANSWERABLE", "INDETERMINATE"]}}
+}

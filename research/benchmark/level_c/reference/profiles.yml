@@ -1,0 +1,12 @@
+evidence_benchmark:
+  target: benchmark
+  outputs:
+    benchmark:
+      type: postgres
+      host: "{{ env_var('EVIDENCE_BENCHMARK_PG_HOST', 'postgres_db') }}"
+      port: "{{ env_var('EVIDENCE_BENCHMARK_PG_PORT', '5432') | int }}"
+      user: "{{ env_var('EVIDENCE_BENCHMARK_PG_USER') }}"
+      password: "{{ env_var('EVIDENCE_BENCHMARK_PG_PASSWORD') }}"
+      dbname: "{{ env_var('EVIDENCE_BENCHMARK_PG_DATABASE') }}"
+      schema: evidence_benchmark
+      threads: 1

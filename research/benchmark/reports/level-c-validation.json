@@ -1,0 +1,228 @@
+{
+  "baseline_answerable": 0,
+  "baseline_mean_completeness": 0.1,
+  "benchmark_version": "0.1.0",
+  "collector_gaps_discovered": 9,
+  "comparisons": [
+    {
+      "baseline": {
+        "answerability": "NOT_ANSWERABLE",
+        "completeness": 0.5,
+        "correlation_failures": 1,
+        "integrity_failures": 1,
+        "missing_required": 1,
+        "provenance_failures": 0,
+        "required_expected": 2,
+        "required_observed": 1
+      },
+      "collector_changes": [
+        "Airflow task-state observation",
+        "PostgreSQL bounded relation/connection observation",
+        "dbt artifact status summary",
+        "cross-source benchmark correlation"
+      ],
+      "improved": {
+        "answerability": "ANSWERABLE",
+        "completeness": 1.0,
+        "correlation_failures": 0,
+        "integrity_failures": 0,
+        "missing_required": 0,
+        "provenance_failures": 0,
+        "required_expected": 2,
+        "required_observed": 2
+      },
+      "level_a": {
+        "answerability": "ANSWERABLE",
+        "completeness": 1.0
+      },
+      "minimality": "OVER_COLLECTED",
+      "scenario_id": "healthy-run",
+      "unexpected_useful_evidence": [
+        "postgres.connection",
+        "postgres.schema"
+      ]
+    },
+    {
+      "baseline": {
+        "answerability": "NOT_ANSWERABLE",
+        "completeness": 0.0,
+        "correlation_failures": 0,
+        "integrity_failures": 0,
+        "missing_required": 2,
+        "provenance_failures": 0,
+        "required_expected": 2,
+        "required_observed": 0
+      },
+      "collector_changes": [
+        "Airflow task-state observation",
+        "PostgreSQL bounded relation/connection observation",
+        "dbt artifact status summary",
+        "cross-source benchmark correlation"
+      ],
+      "improved": {
+        "answerability": "ANSWERABLE",
+        "completeness": 1.0,
+        "correlation_failures": 0,
+        "integrity_failures": 0,
+        "missing_required": 0,
+        "provenance_failures": 0,
+        "required_expected": 2,
+        "required_observed": 2
+      },
+      "level_a": {
+        "answerability": "ANSWERABLE",
+        "completeness": 1.0
+      },
+      "minimality": "OVER_COLLECTED",
+      "scenario_id": "dbt-model-sql-failure",
+      "unexpected_useful_evidence": [
+        "postgres.connection",
+        "postgres.schema"
+      ]
+    },
+    {
+      "baseline": {
+        "answerability": "NOT_ANSWERABLE",
+        "completeness": 0.0,
+        "correlation_failures": 0,
+        "integrity_failures": 0,
+        "missing_required": 2,
+        "provenance_failures": 0,
+        "required_expected": 2,
+        "required_observed": 0
+      },
+      "collector_changes": [
+        "Airflow task-state observation",
+        "PostgreSQL bounded relation/connection observation",
+        "dbt artifact status summary",
+        "cross-source benchmark correlation"
+      ],
+      "improved": {
+        "answerability": "ANSWERABLE",
+        "completeness": 1.0,
+        "correlation_failures": 0,
+        "integrity_failures": 0,
+        "missing_required": 0,
+        "provenance_failures": 0,
+        "required_expected": 2,
+        "required_observed": 2
+      },
+      "level_a": {
+        "answerability": "ANSWERABLE",
+        "completeness": 1.0
+      },
+      "minimality": "OVER_COLLECTED",
+      "scenario_id": "dbt-test-failure",
+      "unexpected_useful_evidence": [
+        "postgres.connection",
+        "postgres.schema"
+      ]
+    },
+    {
+      "baseline": {
+        "answerability": "NOT_ANSWERABLE",
+        "completeness": 0.0,
+        "correlation_failures": 0,
+        "integrity_failures": 0,
+        "missing_required": 2,
+        "provenance_failures": 0,
+        "required_expected": 2,
+        "required_observed": 0
+      },
+      "collector_changes": [
+        "Airflow task-state observation",
+        "PostgreSQL bounded relation/connection observation",
+        "dbt artifact status summary",
+        "cross-source benchmark correlation"
+      ],
+      "improved": {
+        "answerability": "ANSWERABLE",
+        "completeness": 1.0,
+        "correlation_failures": 0,
+        "integrity_failures": 0,
+        "missing_required": 0,
+        "provenance_failures": 0,
+        "required_expected": 2,
+        "required_observed": 2
+      },
+      "level_a": {
+        "answerability": "ANSWERABLE",
+        "completeness": 1.0
+      },
+      "minimality": "OVER_COLLECTED",
+      "scenario_id": "missing-source-relation",
+      "unexpected_useful_evidence": [
+        "postgres.connection",
+        "postgres.schema"
+      ]
+    },
+    {
+      "baseline": {
+        "answerability": "NOT_ANSWERABLE",
+        "completeness": 0.0,
+        "correlation_failures": 0,
+        "integrity_failures": 0,
+        "missing_required": 2,
+        "provenance_failures": 0,
+        "required_expected": 2,
+        "required_observed": 0
+      },
+      "collector_changes": [
+        "Airflow task-state observation",
+        "PostgreSQL bounded relation/connection observation",
+        "dbt artifact status summary",
+        "cross-source benchmark correlation"
+      ],
+      "improved": {
+        "answerability": "ANSWERABLE",
+        "completeness": 1.0,
+        "correlation_failures": 0,
+        "integrity_failures": 0,
+        "missing_required": 0,
+        "provenance_failures": 0,
+        "required_expected": 2,
+        "required_observed": 2
+      },
+      "level_a": {
+        "answerability": "ANSWERABLE",
+        "completeness": 1.0
+      },
+      "minimality": "OVER_COLLECTED",
+      "scenario_id": "airflow-pre-dbt-failure",
+      "unexpected_useful_evidence": [
+        "postgres.connection",
+        "postgres.schema"
+      ]
+    }
+  ],
+  "correlation_gaps": 1,
+  "environment": {
+    "airflow": "3.2.2",
+    "dbt_core": "1.11.5",
+    "dbt_postgres": "1.10.0",
+    "identifier": "local-docker-isolated-evidence_benchmark",
+    "postgresql": "16.2",
+    "python_worker": "3.12.13"
+  },
+  "expectation_errors_discovered": 0,
+  "improved_answerable": 5,
+  "improved_mean_completeness": 1.0,
+  "integrity_gaps": 1,
+  "level_a_assumptions_contradicted": [
+    "Level A modeled distinguishing evidence correctly but assumed collectors would provide it."
+  ],
+  "provenance_gaps": 0,
+  "reproducibility": {
+    "git_commit": "4662f8e2ba84baa863e67e08eba30a83f7d477c8",
+    "namespace": "evidence_benchmark",
+    "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.35",
+    "secrets_committed": false
+  },
+  "scenarios_attempted": 5,
+  "scenarios_executed": 5,
+  "unexpected_useful_evidence_classes": [
+    "postgres.connection",
+    "postgres.schema"
+  ],
+  "validation_version": "0.1.0"
+}

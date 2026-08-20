@@ -1,0 +1,1 @@
+select definitely_invalid_sql from

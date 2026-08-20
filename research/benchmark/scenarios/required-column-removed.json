@@ -1,0 +1,83 @@
+{
+  "scenario_id": "required-column-removed",
+  "scenario_version": "0.1.0",
+  "title": "Required source column removed or renamed",
+  "description": "Canonical benchmark scenario: Required source column removed or renamed.",
+  "category": "schema_change",
+  "system_under_test": "PostgreSQL + dbt + Airflow reference environment",
+  "preconditions": [
+    "isolated benchmark namespace",
+    "collectors configured without secrets"
+  ],
+  "action_or_fault": "Rename a required column in the isolated benchmark relation",
+  "ground_truth": {
+    "condition": "required-column-removed",
+    "status": "failed"
+  },
+  "expected_evidence": [
+    {
+      "expectation_id": "required-column-removed:orchestration",
+      "required": true,
+      "description": "Observe postgres.schema state",
+      "source_type": "postgres",
+      "evidence_type": "postgres.schema",
+      "subject_selector": {
+        "status": "failed"
+      },
+      "field_expectations": {
+        "status": "column_missing"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes execution state and layer."
+    },
+    {
+      "expectation_id": "required-column-removed:workload",
+      "required": true,
+      "description": "Observe dbt.run_results state",
+      "source_type": "dbt",
+      "evidence_type": "dbt.run_results",
+      "subject_selector": {
+        "status": "failed"
+      },
+      "field_expectations": {
+        "status": "error"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": true,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes the known condition from its alternatives."
+    },
+    {
+      "expectation_id": "required-column-removed:logs",
+      "required": false,
+      "description": "Relevant bounded log evidence",
+      "source_type": "airflow",
+      "evidence_type": "airflow.task_log",
+      "subject_selector": {},
+      "field_expectations": {},
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": null,
+      "critical_for_answerability": false,
+      "rationale": "Useful supporting context."
+    }
+  ],
+  "diagnostic_question": "Was a required column removed rather than the relation being unavailable?",
+  "plausible_alternatives": [
+    "workload fault at another layer",
+    "evidence collector omission"
+  ],
+  "tags": [
+    "canonical",
+    "level-a"
+  ],
+  "expected_answerability": "ANSWERABLE",
+  "schema_version": "0.1.0"
+}

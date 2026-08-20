@@ -1,0 +1,12 @@
+version: 2
+sources:
+  - name: benchmark_source
+    schema: evidence_benchmark_source
+    tables:
+      - name: input_rows
+      - name: intentionally_absent
+models:
+  - name: test_failure
+    columns:
+      - name: id
+        data_tests: [unique]

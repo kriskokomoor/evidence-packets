@@ -1,0 +1,38 @@
+{
+  "baseline": {
+    "answerability": "NOT_ANSWERABLE",
+    "completeness": 0.0,
+    "correlation_failures": 0,
+    "integrity_failures": 0,
+    "missing_required": 2,
+    "provenance_failures": 0,
+    "required_expected": 2,
+    "required_observed": 0
+  },
+  "collector_changes": [
+    "Airflow task-state observation",
+    "PostgreSQL bounded relation/connection observation",
+    "dbt artifact status summary",
+    "cross-source benchmark correlation"
+  ],
+  "improved": {
+    "answerability": "ANSWERABLE",
+    "completeness": 1.0,
+    "correlation_failures": 0,
+    "integrity_failures": 0,
+    "missing_required": 0,
+    "provenance_failures": 0,
+    "required_expected": 2,
+    "required_observed": 2
+  },
+  "level_a": {
+    "answerability": "ANSWERABLE",
+    "completeness": 1.0
+  },
+  "minimality": "OVER_COLLECTED",
+  "scenario_id": "dbt-test-failure",
+  "unexpected_useful_evidence": [
+    "postgres.connection",
+    "postgres.schema"
+  ]
+}

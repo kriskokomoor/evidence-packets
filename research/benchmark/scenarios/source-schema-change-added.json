@@ -1,0 +1,83 @@
+{
+  "scenario_id": "source-schema-change-added",
+  "scenario_version": "0.1.0",
+  "title": "Unexpected source column added",
+  "description": "Canonical benchmark scenario: Unexpected source column added.",
+  "category": "schema_change",
+  "system_under_test": "PostgreSQL + dbt + Airflow reference environment",
+  "preconditions": [
+    "isolated benchmark namespace",
+    "collectors configured without secrets"
+  ],
+  "action_or_fault": "Add a nullable column in the benchmark schema",
+  "ground_truth": {
+    "condition": "source-schema-change-added",
+    "status": "success"
+  },
+  "expected_evidence": [
+    {
+      "expectation_id": "source-schema-change-added:orchestration",
+      "required": true,
+      "description": "Observe postgres.schema state",
+      "source_type": "postgres",
+      "evidence_type": "postgres.schema",
+      "subject_selector": {
+        "status": "success"
+      },
+      "field_expectations": {
+        "status": "changed"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes execution state and layer."
+    },
+    {
+      "expectation_id": "source-schema-change-added:workload",
+      "required": true,
+      "description": "Observe dbt.catalog state",
+      "source_type": "dbt",
+      "evidence_type": "dbt.catalog",
+      "subject_selector": {
+        "status": "success"
+      },
+      "field_expectations": {
+        "status": "available"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": true,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes the known condition from its alternatives."
+    },
+    {
+      "expectation_id": "source-schema-change-added:logs",
+      "required": false,
+      "description": "Relevant bounded log evidence",
+      "source_type": "airflow",
+      "evidence_type": "airflow.task_log",
+      "subject_selector": {},
+      "field_expectations": {},
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": null,
+      "critical_for_answerability": false,
+      "rationale": "Useful supporting context."
+    }
+  ],
+  "diagnostic_question": "Was a source column added while required columns remained available?",
+  "plausible_alternatives": [
+    "workload fault at another layer",
+    "evidence collector omission"
+  ],
+  "tags": [
+    "canonical",
+    "level-a"
+  ],
+  "expected_answerability": "ANSWERABLE",
+  "schema_version": "0.1.0"
+}

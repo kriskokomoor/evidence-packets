@@ -1,0 +1,52 @@
+{
+  "benchmark_version": "0.1.0",
+  "completeness_score": 1.0,
+  "confidence_level": "C",
+  "correlation_failures": [],
+  "diagnostic_answerability": "ANSWERABLE",
+  "evaluation_timestamp": "2026-08-20T15:40:00+00:00",
+  "evaluation_version": "0.1.0",
+  "evidence_packet_schema_version": "0.3.0",
+  "gap_classification": [],
+  "integrity_failures": [],
+  "missing_optional_evidence": [
+    {
+      "description": "Relevant bounded log evidence",
+      "expectation_id": "missing-source-relation:logs",
+      "reason": "no matching observation"
+    }
+  ],
+  "missing_required_evidence": [],
+  "optional_expected_count": 1,
+  "optional_observed_count": 0,
+  "packet_id": "level-c:missing-source-relation:1787240400",
+  "packet_produced": true,
+  "phase": "improved",
+  "provenance_failures": [],
+  "reproducibility": {
+    "application_git_commit": "4662f8e2ba84baa863e67e08eba30a83f7d477c8",
+    "configuration_hash": "4e417b0a56bfa45f21b843f02fb5d4a5b69622932ac51731d4ca6a6d2c021ca6",
+    "environment_identifier": "linux",
+    "limitation": "Requires explicitly configured local services",
+    "python_version": "3.14.2",
+    "random_seed": null
+  },
+  "required_expected_count": 2,
+  "required_observed_count": 2,
+  "scenario_id": "missing-source-relation",
+  "scenario_version": "0.1.0",
+  "unexpected_or_unclassified_evidence": [
+    "airflow:missing-source-relation",
+    "collection:missing-source-relation",
+    "summary:missing-source-relation:dbt.invocation",
+    "summary:missing-source-relation:dbt.node_executions",
+    "b033e9f4-7177-5cea-a02c-beade4fdc57f",
+    "60c4720d-75f9-5e39-8cdb-1b26ca67820c",
+    "a09c3101-c461-599e-a80e-ebd287af85a9",
+    "50a31447-25dd-5888-b424-5839e302807c",
+    "cc01cbc9-8b0c-5102-b288-abe1b9550bee",
+    "37de1203-61c5-5a22-bd09-944bf897ebb4",
+    "7ec3dd18-cf07-51f6-9e6f-ae5dee6a96a6",
+    "postgres:missing-source-relation:connection"
+  ]
+}

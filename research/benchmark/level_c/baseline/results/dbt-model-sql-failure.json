@@ -1,0 +1,69 @@
+{
+  "benchmark_version": "0.1.0",
+  "completeness_score": 0.0,
+  "confidence_level": "C",
+  "correlation_failures": [],
+  "diagnostic_answerability": "NOT_ANSWERABLE",
+  "evaluation_timestamp": "2026-08-20T15:40:00+00:00",
+  "evaluation_version": "0.1.0",
+  "evidence_packet_schema_version": "0.3.0",
+  "gap_classification": [
+    {
+      "category": "COLLECTOR_GAP",
+      "expectation_id": "dbt-model-sql-failure:orchestration",
+      "reason": "no matching observation"
+    },
+    {
+      "category": "COLLECTOR_GAP",
+      "expectation_id": "dbt-model-sql-failure:workload",
+      "reason": "no matching observation"
+    }
+  ],
+  "integrity_failures": [],
+  "missing_optional_evidence": [
+    {
+      "description": "Relevant bounded log evidence",
+      "expectation_id": "dbt-model-sql-failure:logs",
+      "reason": "no matching observation"
+    }
+  ],
+  "missing_required_evidence": [
+    {
+      "description": "Observe dbt.node_executions state",
+      "expectation_id": "dbt-model-sql-failure:orchestration",
+      "reason": "no matching observation"
+    },
+    {
+      "description": "Observe dbt.run_results state",
+      "expectation_id": "dbt-model-sql-failure:workload",
+      "reason": "no matching observation"
+    }
+  ],
+  "optional_expected_count": 1,
+  "optional_observed_count": 0,
+  "packet_id": "2a4d706e-3b75-5050-bfa7-ff8d8f832fa8",
+  "packet_produced": true,
+  "phase": "baseline",
+  "provenance_failures": [],
+  "reproducibility": {
+    "application_git_commit": "4662f8e2ba84baa863e67e08eba30a83f7d477c8",
+    "configuration_hash": "9a73f6f3ad10a8b4406f66eda7f9f2697ea68a8a1d10ca277f48158a0354b505",
+    "environment_identifier": "linux",
+    "limitation": "Requires explicitly configured local services",
+    "python_version": "3.14.2",
+    "random_seed": null
+  },
+  "required_expected_count": 2,
+  "required_observed_count": 0,
+  "scenario_id": "dbt-model-sql-failure",
+  "scenario_version": "0.1.0",
+  "unexpected_or_unclassified_evidence": [
+    "16e40595-5880-560b-9393-a6690c741098",
+    "9e9b6d46-64af-5139-b13c-10f6ee72ba99",
+    "d692f473-56dc-59e8-9aeb-ab3946a9a2c8",
+    "cfd8c90a-8bb8-5679-94bf-2a43d044bf94",
+    "267b9a8f-d1fc-5163-8899-1f562e44ad8a",
+    "32626e6c-5adf-59f2-a58e-74ddb65c7ad2",
+    "f0afaaa3-d504-54e2-8e1c-820e5cfd369d"
+  ]
+}

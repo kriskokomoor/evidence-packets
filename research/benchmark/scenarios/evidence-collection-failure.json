@@ -1,0 +1,83 @@
+{
+  "scenario_id": "evidence-collection-failure",
+  "scenario_version": "0.1.0",
+  "title": "Evidence collection failure after successful workload",
+  "description": "Canonical benchmark scenario: Evidence collection failure after successful workload.",
+  "category": "observability_failure",
+  "system_under_test": "PostgreSQL + dbt + Airflow reference environment",
+  "preconditions": [
+    "isolated benchmark namespace",
+    "collectors configured without secrets"
+  ],
+  "action_or_fault": "Execute workload successfully and make one collector unavailable",
+  "ground_truth": {
+    "condition": "evidence-collection-failure",
+    "status": "success"
+  },
+  "expected_evidence": [
+    {
+      "expectation_id": "evidence-collection-failure:orchestration",
+      "required": true,
+      "description": "Observe collection.run state",
+      "source_type": "collection",
+      "evidence_type": "collection.run",
+      "subject_selector": {
+        "status": "success"
+      },
+      "field_expectations": {
+        "status": "failed"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes execution state and layer."
+    },
+    {
+      "expectation_id": "evidence-collection-failure:workload",
+      "required": true,
+      "description": "Observe dbt.invocation state",
+      "source_type": "dbt",
+      "evidence_type": "dbt.invocation",
+      "subject_selector": {
+        "status": "success"
+      },
+      "field_expectations": {
+        "status": "success"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": true,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes the known condition from its alternatives."
+    },
+    {
+      "expectation_id": "evidence-collection-failure:logs",
+      "required": false,
+      "description": "Relevant bounded log evidence",
+      "source_type": "airflow",
+      "evidence_type": "airflow.task_log",
+      "subject_selector": {},
+      "field_expectations": {},
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": null,
+      "critical_for_answerability": false,
+      "rationale": "Useful supporting context."
+    }
+  ],
+  "diagnostic_question": "Did evidence collection fail despite successful workload execution?",
+  "plausible_alternatives": [
+    "workload fault at another layer",
+    "evidence collector omission"
+  ],
+  "tags": [
+    "canonical",
+    "level-a"
+  ],
+  "expected_answerability": "ANSWERABLE",
+  "schema_version": "0.1.0"
+}

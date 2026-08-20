@@ -1,0 +1,83 @@
+{
+  "scenario_id": "dbt-test-failure",
+  "scenario_version": "0.1.0",
+  "title": "dbt test failure",
+  "description": "Canonical benchmark scenario: dbt test failure.",
+  "category": "quality_failure",
+  "system_under_test": "PostgreSQL + dbt + Airflow reference environment",
+  "preconditions": [
+    "isolated benchmark namespace",
+    "collectors configured without secrets"
+  ],
+  "action_or_fault": "Execute a deterministic failing dbt test",
+  "ground_truth": {
+    "condition": "dbt-test-failure",
+    "status": "failed"
+  },
+  "expected_evidence": [
+    {
+      "expectation_id": "dbt-test-failure:orchestration",
+      "required": true,
+      "description": "Observe dbt.node_executions state",
+      "source_type": "dbt",
+      "evidence_type": "dbt.node_executions",
+      "subject_selector": {
+        "status": "failed"
+      },
+      "field_expectations": {
+        "status": "fail"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes execution state and layer."
+    },
+    {
+      "expectation_id": "dbt-test-failure:workload",
+      "required": true,
+      "description": "Observe dbt.run_results state",
+      "source_type": "dbt",
+      "evidence_type": "dbt.run_results",
+      "subject_selector": {
+        "status": "failed"
+      },
+      "field_expectations": {
+        "status": "error"
+      },
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": true,
+      "correlation_key": "benchmark.scenario_id",
+      "critical_for_answerability": true,
+      "rationale": "Distinguishes the known condition from its alternatives."
+    },
+    {
+      "expectation_id": "dbt-test-failure:logs",
+      "required": false,
+      "description": "Relevant bounded log evidence",
+      "source_type": "airflow",
+      "evidence_type": "airflow.task_log",
+      "subject_selector": {},
+      "field_expectations": {},
+      "temporal_expectation": null,
+      "require_provenance": true,
+      "require_integrity": false,
+      "correlation_key": null,
+      "critical_for_answerability": false,
+      "rationale": "Useful supporting context."
+    }
+  ],
+  "diagnostic_question": "Did the workload execute and fail a data test rather than model SQL?",
+  "plausible_alternatives": [
+    "workload fault at another layer",
+    "evidence collector omission"
+  ],
+  "tags": [
+    "canonical",
+    "level-a"
+  ],
+  "expected_answerability": "ANSWERABLE",
+  "schema_version": "0.1.0"
+}

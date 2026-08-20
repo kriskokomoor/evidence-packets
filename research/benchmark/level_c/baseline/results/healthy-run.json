@@ -1,0 +1,80 @@
+{
+  "benchmark_version": "0.1.0",
+  "completeness_score": 0.5,
+  "confidence_level": "C",
+  "correlation_failures": [
+    {
+      "description": "Observe dbt.invocation state",
+      "expectation_id": "healthy-run:workload",
+      "reason": "missing correlation key benchmark.scenario_id"
+    }
+  ],
+  "diagnostic_answerability": "NOT_ANSWERABLE",
+  "evaluation_timestamp": "2026-08-20T15:40:00+00:00",
+  "evaluation_version": "0.1.0",
+  "evidence_packet_schema_version": "0.3.0",
+  "gap_classification": [
+    {
+      "category": "COLLECTOR_GAP",
+      "expectation_id": "healthy-run:orchestration",
+      "reason": "no matching observation"
+    },
+    {
+      "category": "CORRELATION_GAP",
+      "expectation_id": "healthy-run:workload",
+      "reason": "missing correlation key benchmark.scenario_id"
+    },
+    {
+      "category": "INTEGRITY_GAP",
+      "expectation_id": "healthy-run:workload",
+      "reason": "missing integrity metadata"
+    }
+  ],
+  "integrity_failures": [
+    {
+      "description": "Observe dbt.invocation state",
+      "expectation_id": "healthy-run:workload",
+      "reason": "missing integrity metadata"
+    }
+  ],
+  "missing_optional_evidence": [
+    {
+      "description": "Relevant bounded log evidence",
+      "expectation_id": "healthy-run:logs",
+      "reason": "no matching observation"
+    }
+  ],
+  "missing_required_evidence": [
+    {
+      "description": "Observe airflow.task_instance state",
+      "expectation_id": "healthy-run:orchestration",
+      "reason": "no matching observation"
+    }
+  ],
+  "optional_expected_count": 1,
+  "optional_observed_count": 0,
+  "packet_id": "bf6a65d4-76b9-5447-8180-fc20af64044e",
+  "packet_produced": true,
+  "phase": "baseline",
+  "provenance_failures": [],
+  "reproducibility": {
+    "application_git_commit": "4662f8e2ba84baa863e67e08eba30a83f7d477c8",
+    "configuration_hash": "0e52700f5cd8cbb02dc16c850f01223ee5751c77698bfc45c109b92494570b7b",
+    "environment_identifier": "linux",
+    "limitation": "Requires explicitly configured local services",
+    "python_version": "3.14.2",
+    "random_seed": null
+  },
+  "required_expected_count": 2,
+  "required_observed_count": 1,
+  "scenario_id": "healthy-run",
+  "scenario_version": "0.1.0",
+  "unexpected_or_unclassified_evidence": [
+    "cbcd2757-38f7-5a5c-8f5f-e65d4668f2fe",
+    "b5cd96b9-1eec-50f7-b014-cb9950ce10a3",
+    "bb444330-6ad4-54bd-9718-b3c5bfc3eeb2",
+    "90169759-eea8-5b70-84fe-acd327803ecc",
+    "6674354c-2bfd-5f60-b3fc-87db5b9abd74",
+    "25d5b448-f0ca-5e50-a25e-f40e694ea5c8"
+  ]
+}

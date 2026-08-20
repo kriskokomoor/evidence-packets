@@ -1,0 +1,69 @@
+{
+  "benchmark_version": "0.1.0",
+  "completeness_score": 0.0,
+  "confidence_level": "C",
+  "correlation_failures": [],
+  "diagnostic_answerability": "NOT_ANSWERABLE",
+  "evaluation_timestamp": "2026-08-20T15:40:00+00:00",
+  "evaluation_version": "0.1.0",
+  "evidence_packet_schema_version": "0.3.0",
+  "gap_classification": [
+    {
+      "category": "COLLECTOR_GAP",
+      "expectation_id": "missing-source-relation:orchestration",
+      "reason": "no matching observation"
+    },
+    {
+      "category": "COLLECTOR_GAP",
+      "expectation_id": "missing-source-relation:workload",
+      "reason": "no matching observation"
+    }
+  ],
+  "integrity_failures": [],
+  "missing_optional_evidence": [
+    {
+      "description": "Relevant bounded log evidence",
+      "expectation_id": "missing-source-relation:logs",
+      "reason": "no matching observation"
+    }
+  ],
+  "missing_required_evidence": [
+    {
+      "description": "Observe postgres.relation state",
+      "expectation_id": "missing-source-relation:orchestration",
+      "reason": "no matching observation"
+    },
+    {
+      "description": "Observe dbt.run_results state",
+      "expectation_id": "missing-source-relation:workload",
+      "reason": "no matching observation"
+    }
+  ],
+  "optional_expected_count": 1,
+  "optional_observed_count": 0,
+  "packet_id": "29d76b18-6422-5a25-831b-359cbc9184e0",
+  "packet_produced": true,
+  "phase": "baseline",
+  "provenance_failures": [],
+  "reproducibility": {
+    "application_git_commit": "4662f8e2ba84baa863e67e08eba30a83f7d477c8",
+    "configuration_hash": "4e417b0a56bfa45f21b843f02fb5d4a5b69622932ac51731d4ca6a6d2c021ca6",
+    "environment_identifier": "linux",
+    "limitation": "Requires explicitly configured local services",
+    "python_version": "3.14.2",
+    "random_seed": null
+  },
+  "required_expected_count": 2,
+  "required_observed_count": 0,
+  "scenario_id": "missing-source-relation",
+  "scenario_version": "0.1.0",
+  "unexpected_or_unclassified_evidence": [
+    "d99675b4-1c51-5ed8-85bf-1dd2cf9b541c",
+    "7488cdb5-22cf-5b1a-abfd-c6439fc7a451",
+    "9adb9843-364c-5410-96e0-a309a5c0c896",
+    "e0543821-7639-521b-b017-54d09e99be20",
+    "0f55dd7d-fddb-5bbf-8a2c-cffbef94d71c",
+    "ffda2607-1d0c-5046-98e3-b0e9c13d1a56",
+    "130642c1-e7ad-56f1-97dd-580231b1b5f2"
+  ]
+}

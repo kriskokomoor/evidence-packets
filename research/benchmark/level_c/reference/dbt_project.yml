@@ -1,0 +1,11 @@
+name: evidence_benchmark
+version: 0.1.0
+config-version: 2
+profile: evidence_benchmark
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target"]
+models:
+  evidence_benchmark:
+    +schema: evidence_benchmark

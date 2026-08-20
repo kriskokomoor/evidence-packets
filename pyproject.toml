@@ -33,10 +33,13 @@ packages = ["src/evidence_packets"]
 "src/evidence_packets/schemas/evidence-packet-v0.3.0.schema.json" = "evidence_packets/schemas/evidence-packet-v0.3.0.schema.json"
 "src/evidence_packets/schemas/diagnostic-evaluation-v0.1.0.schema.json" = "evidence_packets/schemas/diagnostic-evaluation-v0.1.0.schema.json"
 "src/evidence_packets/schemas/deterministic-finding-v0.1.0.schema.json" = "evidence_packets/schemas/deterministic-finding-v0.1.0.schema.json"
+"src/evidence_packets/schemas/benchmark-scenario-v0.1.0.schema.json" = "evidence_packets/schemas/benchmark-scenario-v0.1.0.schema.json"
+"src/evidence_packets/schemas/benchmark-result-v0.1.0.schema.json" = "evidence_packets/schemas/benchmark-result-v0.1.0.schema.json"
 
 [tool.pytest.ini_options]
 markers = [
   "integration: requires a migrated PostgreSQL evidence database",
+  "level_c: requires an isolated dbt/Airflow/PostgreSQL benchmark environment",
 ]
 pythonpath = [
   "src",

@@ -1,0 +1,42 @@
+{
+  "benchmark_version": "0.1.0",
+  "completeness_score": 1.0,
+  "confidence_level": "C",
+  "correlation_failures": [],
+  "diagnostic_answerability": "ANSWERABLE",
+  "evaluation_timestamp": "2026-08-20T15:40:00+00:00",
+  "evaluation_version": "0.1.0",
+  "evidence_packet_schema_version": "0.3.0",
+  "gap_classification": [],
+  "integrity_failures": [],
+  "missing_optional_evidence": [
+    {
+      "description": "Relevant bounded log evidence",
+      "expectation_id": "airflow-pre-dbt-failure:logs",
+      "reason": "no matching observation"
+    }
+  ],
+  "missing_required_evidence": [],
+  "optional_expected_count": 1,
+  "optional_observed_count": 0,
+  "packet_id": "level-c:airflow-pre-dbt-failure:1787240400",
+  "packet_produced": true,
+  "phase": "improved",
+  "provenance_failures": [],
+  "reproducibility": {
+    "application_git_commit": "4662f8e2ba84baa863e67e08eba30a83f7d477c8",
+    "configuration_hash": "9a06ad2efb9d51333fc280ac6de6e50b2b8f7d65ddc213d047537d70b62c4f90",
+    "environment_identifier": "linux",
+    "limitation": "Requires explicitly configured local services",
+    "python_version": "3.14.2",
+    "random_seed": null
+  },
+  "required_expected_count": 2,
+  "required_observed_count": 2,
+  "scenario_id": "airflow-pre-dbt-failure",
+  "scenario_version": "0.1.0",
+  "unexpected_or_unclassified_evidence": [
+    "postgres:airflow-pre-dbt-failure:connection",
+    "postgres:airflow-pre-dbt-failure:schema"
+  ]
+}
