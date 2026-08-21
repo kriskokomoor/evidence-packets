@@ -1,0 +1,17 @@
+{
+  "context_id": "310690c276373a8dde876635ffdc56c1",
+  "elapsed_seconds": 1.2573786079883575e-05,
+  "input_bytes": 683,
+  "input_tokens": null,
+  "output": {
+    "abstain": true,
+    "alternatives_considered": [],
+    "confidence": 0.0,
+    "diagnosis_text": "insufficient material",
+    "factual_claims": [],
+    "supporting_references": []
+  },
+  "output_tokens": null,
+  "started_at": 2161470.433182787,
+  "subject_version": "NON-STUDY-TEST-DOUBLE-v0.2.0"
+}

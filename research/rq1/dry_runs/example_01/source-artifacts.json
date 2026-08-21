@@ -1,0 +1,33 @@
+[
+  {
+    "artifact_id": "artifact-001",
+    "captured_at": "2026-08-21T18:14:37.533255+00:00",
+    "content": {
+      "dag_run_id": "manual__2026-08-21T18:14:37.533206+00:00",
+      "observed_at": "2026-08-21T18:14:37.533255+00:00",
+      "state": "success",
+      "task_id": "transform"
+    },
+    "media_type": "application/json",
+    "native_name": "task-instance.json",
+    "source": "airflow"
+  },
+  {
+    "artifact_id": "artifact-002",
+    "captured_at": "2026-08-21T18:14:37.533255+00:00",
+    "content": {
+      "metadata": {
+        "run_id": "manual__2026-08-21T18:14:37.533206+00:00"
+      },
+      "results": [
+        {
+          "status": "success",
+          "unique_id": "model.operations.unit_01"
+        }
+      ]
+    },
+    "media_type": "application/json",
+    "native_name": "run_results.json",
+    "source": "dbt"
+  }
+]

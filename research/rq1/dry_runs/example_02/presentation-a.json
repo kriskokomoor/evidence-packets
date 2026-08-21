@@ -1,0 +1,35 @@
+{
+  "capture_notices": [],
+  "materials": [
+    {
+      "captured_at": "2026-08-21T18:14:37.545651+00:00",
+      "content": {
+        "dag_run_id": "manual__2026-08-21T18:14:37.545508+00:00",
+        "observed_at": "2026-08-21T18:14:37.545651+00:00",
+        "state": "failed",
+        "task_id": "transform"
+      },
+      "media_type": "application/json",
+      "native_name": "task-instance.json",
+      "source": "airflow"
+    },
+    {
+      "captured_at": "2026-08-21T18:14:37.545651+00:00",
+      "content": {
+        "metadata": {
+          "run_id": "manual__2026-08-21T18:14:37.545508+00:00"
+        },
+        "results": [
+          {
+            "status": "failed",
+            "unique_id": "model.operations.unit_01"
+          }
+        ]
+      },
+      "media_type": "application/json",
+      "native_name": "run_results.json",
+      "source": "dbt"
+    }
+  ],
+  "schema_version": "rq1-view-v0.3.0"
+}

@@ -1,0 +1,8 @@
+{
+  "airflow": "3.2.2",
+  "dbt-core": "1.11.5",
+  "dbt-postgres": "1.10.0",
+  "postgresql": "16.2",
+  "python": "3.12.10",
+  "qualification_driver": "rq1-real-stack-drivers-v1"
+}

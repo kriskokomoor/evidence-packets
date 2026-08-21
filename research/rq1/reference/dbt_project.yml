@@ -1,0 +1,9 @@
+name: rq1_operations
+version: 1.0.0
+config-version: 2
+profile: rq1_operations
+model-paths: ["models"]
+clean-targets: ["target", "dbt_packages"]
+models:
+  rq1_operations:
+    +materialized: table

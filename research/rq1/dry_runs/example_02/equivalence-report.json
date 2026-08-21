@@ -1,0 +1,20 @@
+{
+  "conventional_complete": true,
+  "derived_relationships": 1,
+  "duplicate_mappings": 0,
+  "failures": [],
+  "mapped_source_datums": 7,
+  "packet_fact_count": 7,
+  "packet_factually_complete": true,
+  "packet_to_source_coverage": 1.0,
+  "packet_traceable": true,
+  "relationships_traceable": true,
+  "run_id": "fc28f63f9e96dc703980a3b2d188e86a",
+  "source_artifact_count": 2,
+  "source_datum_count": 7,
+  "source_to_packet_coverage": 1.0,
+  "unmapped_source_datums": 0,
+  "untraceable_packet_facts": 0,
+  "valid": true,
+  "version": "rq1-lossless-equivalence-v0.3.0"
+}

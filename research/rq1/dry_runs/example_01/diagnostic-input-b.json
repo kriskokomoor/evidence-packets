@@ -1,0 +1,102 @@
+{
+  "content": {
+    "capture_notices": [],
+    "materials": [
+      {
+        "artifact_ref": "source-0000",
+        "captured_at": "2026-08-21T18:14:37.533255+00:00",
+        "media_type": "application/json",
+        "native_name": "task-instance.json",
+        "pointer": "/dag_run_id",
+        "source": "airflow",
+        "value": "manual__2026-08-21T18:14:37.533206+00:00"
+      },
+      {
+        "artifact_ref": "source-0000",
+        "captured_at": "2026-08-21T18:14:37.533255+00:00",
+        "media_type": "application/json",
+        "native_name": "task-instance.json",
+        "pointer": "/observed_at",
+        "source": "airflow",
+        "value": "2026-08-21T18:14:37.533255+00:00"
+      },
+      {
+        "artifact_ref": "source-0000",
+        "captured_at": "2026-08-21T18:14:37.533255+00:00",
+        "media_type": "application/json",
+        "native_name": "task-instance.json",
+        "pointer": "/state",
+        "source": "airflow",
+        "value": "success"
+      },
+      {
+        "artifact_ref": "source-0000",
+        "captured_at": "2026-08-21T18:14:37.533255+00:00",
+        "media_type": "application/json",
+        "native_name": "task-instance.json",
+        "pointer": "/task_id",
+        "source": "airflow",
+        "value": "transform"
+      },
+      {
+        "artifact_ref": "source-0001",
+        "captured_at": "2026-08-21T18:14:37.533255+00:00",
+        "media_type": "application/json",
+        "native_name": "run_results.json",
+        "pointer": "/metadata/run_id",
+        "source": "dbt",
+        "value": "manual__2026-08-21T18:14:37.533206+00:00"
+      },
+      {
+        "artifact_ref": "source-0001",
+        "captured_at": "2026-08-21T18:14:37.533255+00:00",
+        "media_type": "application/json",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "source": "dbt",
+        "value": "success"
+      },
+      {
+        "artifact_ref": "source-0001",
+        "captured_at": "2026-08-21T18:14:37.533255+00:00",
+        "media_type": "application/json",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/unique_id",
+        "source": "dbt",
+        "value": "model.operations.unit_01"
+      }
+    ],
+    "organization": {
+      "scope": "single execution",
+      "sources": [
+        "airflow",
+        "dbt"
+      ]
+    },
+    "relationships": [
+      {
+        "members": [
+          {
+            "artifact_ref": "source-0000",
+            "captured_at": "2026-08-21T18:14:37.533255+00:00",
+            "native_name": "task-instance.json",
+            "pointer": "/dag_run_id",
+            "source": "airflow"
+          },
+          {
+            "artifact_ref": "source-0001",
+            "captured_at": "2026-08-21T18:14:37.533255+00:00",
+            "native_name": "run_results.json",
+            "pointer": "/metadata/run_id",
+            "source": "dbt"
+          }
+        ],
+        "rule": "equal-source-native-id",
+        "value": "manual__2026-08-21T18:14:37.533206+00:00"
+      }
+    ],
+    "schema_version": "rq1-view-v0.3.0"
+  },
+  "diagnostic_task": "Diagnose the operational condition responsible for this execution outcome using only the supplied material. Identify the most likely condition, important alternatives, confidence, and supporting observations. Abstain when the material does not justify a diagnosis.",
+  "experiment_run_id": "ffa88ab5fb13cb27b3a7403ccda80132"
+}

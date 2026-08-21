@@ -1,0 +1,1 @@
+Diagnose the operational condition responsible for this execution outcome using only the supplied material. Identify the most likely condition, important alternatives, confidence, and supporting observations. Abstain when the material does not justify a diagnosis.

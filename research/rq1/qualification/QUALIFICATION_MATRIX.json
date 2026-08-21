@@ -1,0 +1,252 @@
+{
+  "freeze_eligible": true,
+  "invalidated_runs": [
+    {
+      "run": "run-1",
+      "scenario": "impl-008"
+    },
+    {
+      "run": "run-1",
+      "scenario": "impl-009"
+    },
+    {
+      "run": "run-1",
+      "scenario": "impl-010"
+    }
+  ],
+  "local_qualification_passed": true,
+  "naming_failures": [],
+  "provider_qualification_status": "PASS",
+  "rows": [
+    {
+      "diagnostic_plumbing_passed": true,
+      "driver_implemented": true,
+      "eligible_for_study": true,
+      "grader_plumbing_passed": true,
+      "leakage_scan_passed": true,
+      "lossless_equivalence_passed": true,
+      "neutral_naming_passed": true,
+      "provider_qualification_passed": true,
+      "qualified_runs": [
+        "run-1",
+        "run-2"
+      ],
+      "real_execution_completed": true,
+      "relationship_validation_passed": true,
+      "repetition_qualification_passed": true,
+      "scenario": "impl-001",
+      "scenario_behavior_passed": true
+    },
+    {
+      "diagnostic_plumbing_passed": true,
+      "driver_implemented": true,
+      "eligible_for_study": true,
+      "grader_plumbing_passed": true,
+      "leakage_scan_passed": true,
+      "lossless_equivalence_passed": true,
+      "neutral_naming_passed": true,
+      "provider_qualification_passed": true,
+      "qualified_runs": [
+        "run-1",
+        "run-2"
+      ],
+      "real_execution_completed": true,
+      "relationship_validation_passed": true,
+      "repetition_qualification_passed": true,
+      "scenario": "impl-002",
+      "scenario_behavior_passed": true
+    },
+    {
+      "diagnostic_plumbing_passed": true,
+      "driver_implemented": true,
+      "eligible_for_study": true,
+      "grader_plumbing_passed": true,
+      "leakage_scan_passed": true,
+      "lossless_equivalence_passed": true,
+      "neutral_naming_passed": true,
+      "provider_qualification_passed": true,
+      "qualified_runs": [
+        "run-1",
+        "run-2"
+      ],
+      "real_execution_completed": true,
+      "relationship_validation_passed": true,
+      "repetition_qualification_passed": true,
+      "scenario": "impl-003",
+      "scenario_behavior_passed": true
+    },
+    {
+      "diagnostic_plumbing_passed": true,
+      "driver_implemented": true,
+      "eligible_for_study": true,
+      "grader_plumbing_passed": true,
+      "leakage_scan_passed": true,
+      "lossless_equivalence_passed": true,
+      "neutral_naming_passed": true,
+      "provider_qualification_passed": true,
+      "qualified_runs": [
+        "run-1",
+        "run-2"
+      ],
+      "real_execution_completed": true,
+      "relationship_validation_passed": true,
+      "repetition_qualification_passed": true,
+      "scenario": "impl-004",
+      "scenario_behavior_passed": true
+    },
+    {
+      "diagnostic_plumbing_passed": true,
+      "driver_implemented": true,
+      "eligible_for_study": true,
+      "grader_plumbing_passed": true,
+      "leakage_scan_passed": true,
+      "lossless_equivalence_passed": true,
+      "neutral_naming_passed": true,
+      "provider_qualification_passed": true,
+      "qualified_runs": [
+        "run-1",
+        "run-2"
+      ],
+      "real_execution_completed": true,
+      "relationship_validation_passed": true,
+      "repetition_qualification_passed": true,
+      "scenario": "impl-005",
+      "scenario_behavior_passed": true
+    },
+    {
+      "diagnostic_plumbing_passed": true,
+      "driver_implemented": true,
+      "eligible_for_study": true,
+      "grader_plumbing_passed": true,
+      "leakage_scan_passed": true,
+      "lossless_equivalence_passed": true,
+      "neutral_naming_passed": true,
+      "provider_qualification_passed": true,
+      "qualified_runs": [
+        "run-1",
+        "run-2"
+      ],
+      "real_execution_completed": true,
+      "relationship_validation_passed": true,
+      "repetition_qualification_passed": true,
+      "scenario": "impl-006",
+      "scenario_behavior_passed": true
+    },
+    {
+      "diagnostic_plumbing_passed": true,
+      "driver_implemented": true,
+      "eligible_for_study": true,
+      "grader_plumbing_passed": true,
+      "leakage_scan_passed": true,
+      "lossless_equivalence_passed": true,
+      "neutral_naming_passed": true,
+      "provider_qualification_passed": true,
+      "qualified_runs": [
+        "run-1",
+        "run-2"
+      ],
+      "real_execution_completed": true,
+      "relationship_validation_passed": true,
+      "repetition_qualification_passed": true,
+      "scenario": "impl-007",
+      "scenario_behavior_passed": true
+    },
+    {
+      "diagnostic_plumbing_passed": true,
+      "driver_implemented": true,
+      "eligible_for_study": true,
+      "grader_plumbing_passed": true,
+      "leakage_scan_passed": true,
+      "lossless_equivalence_passed": true,
+      "neutral_naming_passed": true,
+      "provider_qualification_passed": true,
+      "qualified_runs": [
+        "run-2",
+        "run-3"
+      ],
+      "real_execution_completed": true,
+      "relationship_validation_passed": true,
+      "repetition_qualification_passed": true,
+      "scenario": "impl-008",
+      "scenario_behavior_passed": true
+    },
+    {
+      "diagnostic_plumbing_passed": true,
+      "driver_implemented": true,
+      "eligible_for_study": true,
+      "grader_plumbing_passed": true,
+      "leakage_scan_passed": true,
+      "lossless_equivalence_passed": true,
+      "neutral_naming_passed": true,
+      "provider_qualification_passed": true,
+      "qualified_runs": [
+        "run-2",
+        "run-3"
+      ],
+      "real_execution_completed": true,
+      "relationship_validation_passed": true,
+      "repetition_qualification_passed": true,
+      "scenario": "impl-009",
+      "scenario_behavior_passed": true
+    },
+    {
+      "diagnostic_plumbing_passed": true,
+      "driver_implemented": true,
+      "eligible_for_study": true,
+      "grader_plumbing_passed": true,
+      "leakage_scan_passed": true,
+      "lossless_equivalence_passed": true,
+      "neutral_naming_passed": true,
+      "provider_qualification_passed": true,
+      "qualified_runs": [
+        "run-2",
+        "run-3"
+      ],
+      "real_execution_completed": true,
+      "relationship_validation_passed": true,
+      "repetition_qualification_passed": true,
+      "scenario": "impl-010",
+      "scenario_behavior_passed": true
+    },
+    {
+      "diagnostic_plumbing_passed": true,
+      "driver_implemented": true,
+      "eligible_for_study": true,
+      "grader_plumbing_passed": true,
+      "leakage_scan_passed": true,
+      "lossless_equivalence_passed": true,
+      "neutral_naming_passed": true,
+      "provider_qualification_passed": true,
+      "qualified_runs": [
+        "run-1",
+        "run-2"
+      ],
+      "real_execution_completed": true,
+      "relationship_validation_passed": true,
+      "repetition_qualification_passed": true,
+      "scenario": "impl-011",
+      "scenario_behavior_passed": true
+    },
+    {
+      "diagnostic_plumbing_passed": true,
+      "driver_implemented": true,
+      "eligible_for_study": true,
+      "grader_plumbing_passed": true,
+      "leakage_scan_passed": true,
+      "lossless_equivalence_passed": true,
+      "neutral_naming_passed": true,
+      "provider_qualification_passed": true,
+      "qualified_runs": [
+        "run-1",
+        "run-2"
+      ],
+      "real_execution_completed": true,
+      "relationship_validation_passed": true,
+      "repetition_qualification_passed": true,
+      "scenario": "impl-012",
+      "scenario_behavior_passed": true
+    }
+  ],
+  "version": "rq1-qualification-matrix-v1",
+  "watermark": "PRE-FREEZE QUALIFICATION \u2014 NOT RQ1 DATA"
+}

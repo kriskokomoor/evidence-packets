@@ -1,0 +1,18 @@
+{
+  "version": "rq1-ontology-v1",
+  "classes": {
+    "nominal-execution": ["successful execution", "nominal execution", "completed successfully"],
+    "relation-absence": ["relation does not exist", "missing relation", "object is absent"],
+    "database-unavailable": ["database unavailable", "connection refused", "could not connect"],
+    "invalid-sql": ["syntax error", "invalid sql"],
+    "upstream-schema-change": ["column does not exist", "schema change", "missing column"],
+    "data-quality-null": ["not null test failed", "null values", "data quality failure"],
+    "data-quality-unique": ["unique test failed", "duplicate values", "uniqueness failure"],
+    "orchestration-preflight-stop": ["preflight failed", "upstream task failed", "transform not run"],
+    "execution-time-limit": ["statement timeout", "execution timed out", "time limit exceeded"],
+    "transient-retry-recovery": ["retry succeeded", "transient failure recovered", "succeeded after retry"],
+    "numeric-computation-error": ["division by zero", "numeric computation error"],
+    "permission-denied": ["permission denied", "insufficient privilege", "access denied"]
+  },
+  "mapping_rule": "exactly one class may match; zero or multiple matches route to blinded adjudication"
+}

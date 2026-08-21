@@ -1,0 +1,49 @@
+{
+  "comparative_quality_computed": false,
+  "contexts_distinct": true,
+  "excluded_from_study": true,
+  "grader_completed": true,
+  "prompt_tuned": false,
+  "provider_requests": [
+    {
+      "conversation": null,
+      "created_at": 1787342898,
+      "http_request_id": "req_8cfcfab0eeea44719667f0943557e636",
+      "input_tokens": 131774,
+      "model": "gpt-5.4-2026-03-05",
+      "output_tokens": 1190,
+      "previous_response_id": null,
+      "provider": "openai",
+      "received_at": "2026-08-21T20:08:29.745435+00:00",
+      "request_id": "resp_01af8363860f5eee016a88b032ce9087d2931a048516023f76",
+      "requested_at": "2026-08-21T20:08:18.229819+00:00",
+      "shared_client_context": false,
+      "store": false,
+      "tools": []
+    },
+    {
+      "conversation": null,
+      "created_at": 1787342910,
+      "http_request_id": "req_e97fc722d9cc4f7a91495ff6acef21cc",
+      "input_tokens": 742457,
+      "model": "gpt-5.4-2026-03-05",
+      "output_tokens": 955,
+      "previous_response_id": null,
+      "provider": "openai",
+      "received_at": "2026-08-21T20:08:46.097399+00:00",
+      "request_id": "resp_0d595c1a6be626f5016a88b03e476887d2a6277d14ab34ef12",
+      "requested_at": "2026-08-21T20:08:29.759305+00:00",
+      "shared_client_context": false,
+      "store": false,
+      "tools": []
+    }
+  ],
+  "reference_resolver_completed": true,
+  "requests_sent": 2,
+  "response_ids_distinct": true,
+  "same_qualification_execution": true,
+  "source": "research/rq1/qualification/impl-001/run-2",
+  "status": "PASS",
+  "structured_outputs_parsed": true,
+  "watermark": "PRE-FREEZE QUALIFICATION \u2014 NOT RQ1 DATA"
+}

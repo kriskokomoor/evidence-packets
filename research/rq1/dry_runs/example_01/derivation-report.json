@@ -1,0 +1,102 @@
+{
+  "derivations": [
+    {
+      "artifact_id": "artifact-001",
+      "classification": "captured-artifact",
+      "fact_ids": [
+        "artifact-001:000000",
+        "artifact-001:000001",
+        "artifact-001:000002",
+        "artifact-001:000003"
+      ],
+      "presentation": "conventional",
+      "public_locator": "materials[0]"
+    },
+    {
+      "artifact_id": "artifact-002",
+      "classification": "captured-artifact",
+      "fact_ids": [
+        "artifact-002:000000",
+        "artifact-002:000001",
+        "artifact-002:000002"
+      ],
+      "presentation": "conventional",
+      "public_locator": "materials[1]"
+    },
+    {
+      "artifact_id": "artifact-001",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "artifact-001:000000"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[0]"
+    },
+    {
+      "artifact_id": "artifact-001",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "artifact-001:000001"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[1]"
+    },
+    {
+      "artifact_id": "artifact-001",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "artifact-001:000002"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[2]"
+    },
+    {
+      "artifact_id": "artifact-001",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "artifact-001:000003"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[3]"
+    },
+    {
+      "artifact_id": "artifact-002",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "artifact-002:000000"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[4]"
+    },
+    {
+      "artifact_id": "artifact-002",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "artifact-002:000001"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[5]"
+    },
+    {
+      "artifact_id": "artifact-002",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "artifact-002:000002"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[6]"
+    },
+    {
+      "artifact_id": "multiple",
+      "classification": "derived-relationship",
+      "fact_ids": [
+        "artifact-001:000000",
+        "artifact-002:000000"
+      ],
+      "presentation": "packet",
+      "public_locator": "relationships[0]"
+    }
+  ],
+  "run_id": "ffa88ab5fb13cb27b3a7403ccda80132",
+  "version": "rq1-lossless-equivalence-v0.3.0"
+}

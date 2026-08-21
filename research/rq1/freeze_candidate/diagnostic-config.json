@@ -1,0 +1,18 @@
+{
+  "provider": "openai",
+  "api": "responses/v1",
+  "model": "gpt-5.4-2026-03-05",
+  "subject_version": "openai-responses-gpt-5.4-2026-03-05-rq1-v1",
+  "temperature": "provider-default; parameter unsupported with low reasoning effort",
+  "reasoning_effort": "low",
+  "max_output_tokens": 2000,
+  "timeout_seconds": 90,
+  "retry_policy": "none",
+  "tools": [],
+  "tool_choice": "none",
+  "store": false,
+  "conversation": null,
+  "previous_response_id": null,
+  "response_format": "strict-json-schema:rq1_diagnosis",
+  "qualification_status": "PASS"
+}

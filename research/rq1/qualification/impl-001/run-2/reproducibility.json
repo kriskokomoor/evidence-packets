@@ -1,0 +1,12 @@
+{
+  "airflow_returncode": 0,
+  "airflow_run_id": "manual__2026-08-21T19:29:01.859428+00:00",
+  "capture_hash": "sha256:b9bb287df0fb7a02d0d1fefd76b7c2e31d6ef877410b1d2c293c0b6a2ba1a95f",
+  "dbt_invocation_id": "1c98d69f-2055-43ea-9c9c-30cc6d4d6c11",
+  "driver_version": "rq1-real-stack-drivers-v1",
+  "excluded_from_study": true,
+  "experiment_run_id": "5ec217e547331c0a398b825eaaa143b5",
+  "logical_date": "2026-08-21T19:28:37+00:00",
+  "reprocessed_with": "rq1-real-stack-drivers-v1",
+  "watermark": "PRE-FREEZE QUALIFICATION \u2014 NOT RQ1 DATA"
+}

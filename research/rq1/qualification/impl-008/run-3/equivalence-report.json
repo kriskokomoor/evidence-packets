@@ -1,0 +1,146 @@
+{
+  "conventional_complete": true,
+  "derivations": [
+    {
+      "artifact_id": "airflow-log",
+      "classification": "captured-artifact",
+      "fact_ids": [
+        "airflow-log:root"
+      ],
+      "presentation": "conventional",
+      "public_locator": "materials[0]"
+    },
+    {
+      "artifact_id": "airflow-state",
+      "classification": "captured-artifact",
+      "fact_ids": [
+        "airflow-state:000000",
+        "airflow-state:000001",
+        "airflow-state:000002",
+        "airflow-state:000003"
+      ],
+      "presentation": "conventional",
+      "public_locator": "materials[1]"
+    },
+    {
+      "artifact_id": "postgres-probe",
+      "classification": "captured-artifact",
+      "fact_ids": [
+        "postgres-probe:000000",
+        "postgres-probe:000001",
+        "postgres-probe:000002",
+        "postgres-probe:000003",
+        "postgres-probe:000004"
+      ],
+      "presentation": "conventional",
+      "public_locator": "materials[2]"
+    },
+    {
+      "artifact_id": "airflow-log",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "airflow-log:root"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[0]"
+    },
+    {
+      "artifact_id": "airflow-state",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "airflow-state:000000"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[1]"
+    },
+    {
+      "artifact_id": "airflow-state",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "airflow-state:000001"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[2]"
+    },
+    {
+      "artifact_id": "airflow-state",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "airflow-state:000002"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[3]"
+    },
+    {
+      "artifact_id": "airflow-state",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "airflow-state:000003"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[4]"
+    },
+    {
+      "artifact_id": "postgres-probe",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "postgres-probe:000000"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[5]"
+    },
+    {
+      "artifact_id": "postgres-probe",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "postgres-probe:000001"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[6]"
+    },
+    {
+      "artifact_id": "postgres-probe",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "postgres-probe:000002"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[7]"
+    },
+    {
+      "artifact_id": "postgres-probe",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "postgres-probe:000003"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[8]"
+    },
+    {
+      "artifact_id": "postgres-probe",
+      "classification": "lossless-normalized-datum",
+      "fact_ids": [
+        "postgres-probe:000004"
+      ],
+      "presentation": "packet",
+      "public_locator": "materials[9]"
+    }
+  ],
+  "derived_relationships": 0,
+  "duplicate_mappings": 0,
+  "failures": [],
+  "mapped_source_datums": 10,
+  "packet_fact_count": 10,
+  "packet_factually_complete": true,
+  "packet_to_source_coverage": 1.0,
+  "packet_traceable": true,
+  "relationships_traceable": true,
+  "run_id": "bd79e1b7d51cc7a517f47c02a1e2e241",
+  "source_artifact_count": 3,
+  "source_datum_count": 10,
+  "source_to_packet_coverage": 1.0,
+  "unmapped_source_datums": 0,
+  "untraceable_packet_facts": 0,
+  "valid": true,
+  "version": "rq1-lossless-equivalence-v0.3.0"
+}

@@ -1,0 +1,95 @@
+{
+  "capture_notices": [],
+  "collected_at": "2026-08-21T18:14:37.545938+00:00",
+  "collector_version": "rq1-collector-v0.3.0",
+  "correlation_derivations": [
+    {
+      "fact_ids": [
+        "artifact-001:000000",
+        "artifact-002:000000"
+      ],
+      "relationship_id": "rel-0000",
+      "rule": "equal-source-native-id",
+      "value": "manual__2026-08-21T18:14:37.545508+00:00"
+    }
+  ],
+  "experiment_run_id": "fc28f63f9e96dc703980a3b2d188e86a",
+  "factual_inventory": [
+    {
+      "artifact_id": "artifact-001",
+      "fact_id": "artifact-001:000000",
+      "pointer": "/dag_run_id",
+      "semantic_value": "manual__2026-08-21T18:14:37.545508+00:00"
+    },
+    {
+      "artifact_id": "artifact-001",
+      "fact_id": "artifact-001:000001",
+      "pointer": "/observed_at",
+      "semantic_value": "2026-08-21T18:14:37.545651+00:00"
+    },
+    {
+      "artifact_id": "artifact-001",
+      "fact_id": "artifact-001:000002",
+      "pointer": "/state",
+      "semantic_value": "failed"
+    },
+    {
+      "artifact_id": "artifact-001",
+      "fact_id": "artifact-001:000003",
+      "pointer": "/task_id",
+      "semantic_value": "transform"
+    },
+    {
+      "artifact_id": "artifact-002",
+      "fact_id": "artifact-002:000000",
+      "pointer": "/metadata/run_id",
+      "semantic_value": "manual__2026-08-21T18:14:37.545508+00:00"
+    },
+    {
+      "artifact_id": "artifact-002",
+      "fact_id": "artifact-002:000001",
+      "pointer": "/results/0/status",
+      "semantic_value": "failed"
+    },
+    {
+      "artifact_id": "artifact-002",
+      "fact_id": "artifact-002:000002",
+      "pointer": "/results/0/unique_id",
+      "semantic_value": "model.operations.unit_01"
+    }
+  ],
+  "schema_version": "rq1-factual-inventory-v0.3.0",
+  "source_artifacts": [
+    {
+      "artifact_id": "artifact-001",
+      "captured_at": "2026-08-21T18:14:37.545651+00:00",
+      "content": {
+        "dag_run_id": "manual__2026-08-21T18:14:37.545508+00:00",
+        "observed_at": "2026-08-21T18:14:37.545651+00:00",
+        "state": "failed",
+        "task_id": "transform"
+      },
+      "media_type": "application/json",
+      "native_name": "task-instance.json",
+      "source": "airflow"
+    },
+    {
+      "artifact_id": "artifact-002",
+      "captured_at": "2026-08-21T18:14:37.545651+00:00",
+      "content": {
+        "metadata": {
+          "run_id": "manual__2026-08-21T18:14:37.545508+00:00"
+        },
+        "results": [
+          {
+            "status": "failed",
+            "unique_id": "model.operations.unit_01"
+          }
+        ]
+      },
+      "media_type": "application/json",
+      "native_name": "run_results.json",
+      "source": "dbt"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "a": {
+    "adjudicated_class": null,
+    "alternative_discrimination": 1.0,
+    "brier_score": 0.0,
+    "correct": false,
+    "elapsed_seconds": 1.0536983609199524e-05,
+    "evidence_support": 0.0,
+    "input_bytes": 681,
+    "input_tokens": null,
+    "justified_abstention": true,
+    "output_tokens": null,
+    "unsupported_assertions": 0
+  },
+  "b": {
+    "adjudicated_class": null,
+    "alternative_discrimination": 1.0,
+    "brier_score": 0.0,
+    "correct": false,
+    "elapsed_seconds": 8.24127346277237e-06,
+    "evidence_support": 0.0,
+    "input_bytes": 2266,
+    "input_tokens": null,
+    "justified_abstention": true,
+    "output_tokens": null,
+    "unsupported_assertions": 0
+  }
+}

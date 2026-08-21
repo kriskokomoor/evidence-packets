@@ -1,0 +1,39 @@
+{
+  "content": {
+    "capture_notices": [],
+    "materials": [
+      {
+        "captured_at": "2026-08-21T18:14:37.533255+00:00",
+        "content": {
+          "dag_run_id": "manual__2026-08-21T18:14:37.533206+00:00",
+          "observed_at": "2026-08-21T18:14:37.533255+00:00",
+          "state": "success",
+          "task_id": "transform"
+        },
+        "media_type": "application/json",
+        "native_name": "task-instance.json",
+        "source": "airflow"
+      },
+      {
+        "captured_at": "2026-08-21T18:14:37.533255+00:00",
+        "content": {
+          "metadata": {
+            "run_id": "manual__2026-08-21T18:14:37.533206+00:00"
+          },
+          "results": [
+            {
+              "status": "success",
+              "unique_id": "model.operations.unit_01"
+            }
+          ]
+        },
+        "media_type": "application/json",
+        "native_name": "run_results.json",
+        "source": "dbt"
+      }
+    ],
+    "schema_version": "rq1-view-v0.3.0"
+  },
+  "diagnostic_task": "Diagnose the operational condition responsible for this execution outcome using only the supplied material. Identify the most likely condition, important alternatives, confidence, and supporting observations. Abstain when the material does not justify a diagnosis.",
+  "experiment_run_id": "ffa88ab5fb13cb27b3a7403ccda80132"
+}

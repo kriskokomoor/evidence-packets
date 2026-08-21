@@ -1,0 +1,31 @@
+{
+  "ambiguity_queue": [],
+  "conventional": {
+    "adjudicated_class": "nominal-execution",
+    "alternative_discrimination": 1.0,
+    "brier_score": 0.0025000000000000044,
+    "correct": true,
+    "elapsed_seconds": 11.516290213912725,
+    "evidence_support": 0.0,
+    "input_bytes": 473443,
+    "input_tokens": 131774,
+    "justified_abstention": false,
+    "output_tokens": 1190,
+    "unsupported_assertions": 4
+  },
+  "excluded_from_study": true,
+  "packet": {
+    "adjudicated_class": "nominal-execution",
+    "alternative_discrimination": 1.0,
+    "brier_score": 0.0004000000000000007,
+    "correct": true,
+    "elapsed_seconds": 16.34033687086776,
+    "evidence_support": 0.375,
+    "input_bytes": 2308353,
+    "input_tokens": 742457,
+    "justified_abstention": false,
+    "output_tokens": 955,
+    "unsupported_assertions": 1
+  },
+  "watermark": "PRE-FREEZE QUALIFICATION \u2014 NOT RQ1 DATA"
+}
