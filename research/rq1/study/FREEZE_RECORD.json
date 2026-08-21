@@ -1,0 +1,16 @@
+{
+  "change_policy": "No study-critical changes. Mechanical failures invalidate affected run under frozen rules.",
+  "freeze_attestation_commit": "cd634700866db82d7bd82efd4b3a6a233ed8f4a6",
+  "freeze_candidate_hash": "sha256:458e45d6b69e2ed6285d5bbf59b7e2898c59ab9355c05bc4ad9f51f40cfbde6c",
+  "freeze_gate_hash": "sha256:51fdba7af338c5323ef8b7fa5468f1ff851cddc53a00d71a6eed8d90ad34e603",
+  "freeze_schema_version": "rq1-experiment-freeze-v1",
+  "frozen_at": "2026-08-21T21:18:40.978560+00:00",
+  "git_attestation_hash": "sha256:bd5c5ec24e062808a3724078a943f733f62ed2be7419e16b0dbe1a7c64e7deaa",
+  "planned_diagnostic_trials": 120,
+  "planned_execution_pairs": 60,
+  "private_truth_hash": "sha256:4d9c9cdf1cfec1eefbb209407feda9ffe93f556ac26bf17cd96baddf371f1235",
+  "randomization_seed": 436674742746313743,
+  "status": "RQ1_FROZEN",
+  "study_content_commit": "023afae15e9f52f41d500e393579a7d135c87945",
+  "study_plan_hash": "sha256:c0fb71e358841c52e84601498869465f49b7bd730ae79aaa7a226d4fc88d14ce"
+}

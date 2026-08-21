@@ -1,0 +1,11 @@
+{
+  "candidate_gate": "PASS",
+  "candidate_status": "FREEZE_CANDIDATE_READY_NOT_FROZEN",
+  "commit_topology_verified": true,
+  "component_count": 25,
+  "private_truth_hash_verified": true,
+  "resolved_components": 25,
+  "study_executed_at_validation": false,
+  "study_plan_hash_verified": true,
+  "validation": "PASS"
+}

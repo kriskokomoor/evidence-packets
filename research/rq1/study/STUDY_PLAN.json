@@ -1,0 +1,669 @@
+{
+  "planned_diagnostic_trials": 120,
+  "planned_pairs": 60,
+  "plans": [
+    {
+      "experiment_run_id": "ce9179b739b6d8386da63848fa9fbc23",
+      "implementation_id": "impl-005",
+      "ordinal": 0,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 2
+    },
+    {
+      "experiment_run_id": "dcacc8ba33ca8303303b521fd5cf2436",
+      "implementation_id": "impl-005",
+      "ordinal": 1,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 3
+    },
+    {
+      "experiment_run_id": "4628172bd7bef042af191da24d9d57c7",
+      "implementation_id": "impl-005",
+      "ordinal": 2,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 1
+    },
+    {
+      "experiment_run_id": "c09bd72caaf62689a5ab3ceb8828a7a0",
+      "implementation_id": "impl-010",
+      "ordinal": 3,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 1
+    },
+    {
+      "experiment_run_id": "85178e051e5a672a0180f6a4a0c67eaf",
+      "implementation_id": "impl-008",
+      "ordinal": 4,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 0
+    },
+    {
+      "experiment_run_id": "5156fe5dc2255c6078a5dbe058726193",
+      "implementation_id": "impl-008",
+      "ordinal": 5,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 1
+    },
+    {
+      "experiment_run_id": "4dadb40e9d6b5c4b2ba96d521cedce80",
+      "implementation_id": "impl-006",
+      "ordinal": 6,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 3
+    },
+    {
+      "experiment_run_id": "ac474166e4dec96f63a23d12d4c2c135",
+      "implementation_id": "impl-009",
+      "ordinal": 7,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 4
+    },
+    {
+      "experiment_run_id": "2effc8efcf85dca771615f46cf278283",
+      "implementation_id": "impl-005",
+      "ordinal": 8,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 0
+    },
+    {
+      "experiment_run_id": "dfa00719b1f8b46f28aa93dc8af82eb9",
+      "implementation_id": "impl-012",
+      "ordinal": 9,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 2
+    },
+    {
+      "experiment_run_id": "9adcf6b6c06cb7c6c796a55f20442bf9",
+      "implementation_id": "impl-009",
+      "ordinal": 10,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 1
+    },
+    {
+      "experiment_run_id": "6788a87521dc8b9b509388e6b759f200",
+      "implementation_id": "impl-001",
+      "ordinal": 11,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 4
+    },
+    {
+      "experiment_run_id": "4245812d1ec22ec31fa2ecbb96aed40b",
+      "implementation_id": "impl-002",
+      "ordinal": 12,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 2
+    },
+    {
+      "experiment_run_id": "f81903a7efad88b300a8c6fd8a511069",
+      "implementation_id": "impl-009",
+      "ordinal": 13,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 0
+    },
+    {
+      "experiment_run_id": "5ec5e0c5efc6eb65adcbc98e91d60a86",
+      "implementation_id": "impl-012",
+      "ordinal": 14,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 1
+    },
+    {
+      "experiment_run_id": "8fcef80fd254d7dcff2c64919de8085d",
+      "implementation_id": "impl-011",
+      "ordinal": 15,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 4
+    },
+    {
+      "experiment_run_id": "ccda35f496be14055e9e21da71425156",
+      "implementation_id": "impl-007",
+      "ordinal": 16,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 4
+    },
+    {
+      "experiment_run_id": "9d7fb6d37d69ebb3dd1fc85c85fca4b5",
+      "implementation_id": "impl-004",
+      "ordinal": 17,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 2
+    },
+    {
+      "experiment_run_id": "2d149ed081373f1bbf255af31aa9fda5",
+      "implementation_id": "impl-003",
+      "ordinal": 18,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 1
+    },
+    {
+      "experiment_run_id": "6ae13d079e95aade9ff302e016d14b68",
+      "implementation_id": "impl-012",
+      "ordinal": 19,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 4
+    },
+    {
+      "experiment_run_id": "3911251781710342bb6a93cfcac5a011",
+      "implementation_id": "impl-001",
+      "ordinal": 20,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 3
+    },
+    {
+      "experiment_run_id": "e810fc705adabf67328b3f35ee7a5f88",
+      "implementation_id": "impl-001",
+      "ordinal": 21,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 1
+    },
+    {
+      "experiment_run_id": "c2a0293130421184baf3d5c8d3041f1b",
+      "implementation_id": "impl-010",
+      "ordinal": 22,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 3
+    },
+    {
+      "experiment_run_id": "b32e124e1a72773466df92846bb7bf4b",
+      "implementation_id": "impl-002",
+      "ordinal": 23,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 4
+    },
+    {
+      "experiment_run_id": "d19927de241ca61fb87aa6d42f8c9e57",
+      "implementation_id": "impl-011",
+      "ordinal": 24,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 0
+    },
+    {
+      "experiment_run_id": "6d454d60a34e0084a8120ef7cfcd944e",
+      "implementation_id": "impl-009",
+      "ordinal": 25,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 2
+    },
+    {
+      "experiment_run_id": "dc59ec23ed31c679fd30f62d5ab86c67",
+      "implementation_id": "impl-012",
+      "ordinal": 26,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 0
+    },
+    {
+      "experiment_run_id": "c601c971bf43a09843b5ba4e8f89ebbe",
+      "implementation_id": "impl-011",
+      "ordinal": 27,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 2
+    },
+    {
+      "experiment_run_id": "dbc7cf0d76efa822b6a69cbe37265431",
+      "implementation_id": "impl-004",
+      "ordinal": 28,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 1
+    },
+    {
+      "experiment_run_id": "e07801db0f5f2962c2ece2048707d9d0",
+      "implementation_id": "impl-008",
+      "ordinal": 29,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 2
+    },
+    {
+      "experiment_run_id": "c0f9351c8eaa73b6f0a69ca4c9db946c",
+      "implementation_id": "impl-006",
+      "ordinal": 30,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 0
+    },
+    {
+      "experiment_run_id": "9d12117c7ec36fd6b7c5a70e094ae922",
+      "implementation_id": "impl-001",
+      "ordinal": 31,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 2
+    },
+    {
+      "experiment_run_id": "4d3bcc486289b04405549081be59fc8d",
+      "implementation_id": "impl-010",
+      "ordinal": 32,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 4
+    },
+    {
+      "experiment_run_id": "599517d3bcb4888394872174fd3a4ff4",
+      "implementation_id": "impl-008",
+      "ordinal": 33,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 3
+    },
+    {
+      "experiment_run_id": "096a83cbf93643e753c5a2d839d9106e",
+      "implementation_id": "impl-002",
+      "ordinal": 34,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 0
+    },
+    {
+      "experiment_run_id": "4011ae6a676d7e8e7677b77735c550c2",
+      "implementation_id": "impl-004",
+      "ordinal": 35,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 4
+    },
+    {
+      "experiment_run_id": "d45689b16c7f5a060866c6361d565fa8",
+      "implementation_id": "impl-003",
+      "ordinal": 36,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 4
+    },
+    {
+      "experiment_run_id": "72b8744418f0dccb2cf86c98306c04ab",
+      "implementation_id": "impl-007",
+      "ordinal": 37,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 3
+    },
+    {
+      "experiment_run_id": "8dcf2acf4a50a0f0f546eeef801c72f9",
+      "implementation_id": "impl-011",
+      "ordinal": 38,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 3
+    },
+    {
+      "experiment_run_id": "5875632bff6396bd1ac9dd02b2488ecd",
+      "implementation_id": "impl-010",
+      "ordinal": 39,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 0
+    },
+    {
+      "experiment_run_id": "fa7737e24a94828f4eab3cc1710dddf8",
+      "implementation_id": "impl-004",
+      "ordinal": 40,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 3
+    },
+    {
+      "experiment_run_id": "fddd0125a34bff49e47025ee4760d636",
+      "implementation_id": "impl-006",
+      "ordinal": 41,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 4
+    },
+    {
+      "experiment_run_id": "c225b639d0ad7078088bd853722bbb3d",
+      "implementation_id": "impl-012",
+      "ordinal": 42,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 3
+    },
+    {
+      "experiment_run_id": "f5c099acea70542a585c70f778129418",
+      "implementation_id": "impl-007",
+      "ordinal": 43,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 1
+    },
+    {
+      "experiment_run_id": "6e427e8d2da15d2e48f6d48c94706f32",
+      "implementation_id": "impl-003",
+      "ordinal": 44,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 0
+    },
+    {
+      "experiment_run_id": "5e745cbd3dae7bdb65582ff2f038ec70",
+      "implementation_id": "impl-002",
+      "ordinal": 45,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 1
+    },
+    {
+      "experiment_run_id": "0a8c5ee78a94d66e4ee2d39accef9ff4",
+      "implementation_id": "impl-003",
+      "ordinal": 46,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 3
+    },
+    {
+      "experiment_run_id": "446d2da57a63b108f6171b25762b79e9",
+      "implementation_id": "impl-006",
+      "ordinal": 47,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 1
+    },
+    {
+      "experiment_run_id": "76546bf91098f27b2d9d38ee0b9b5b3e",
+      "implementation_id": "impl-011",
+      "ordinal": 48,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 1
+    },
+    {
+      "experiment_run_id": "616423cb718de623a7f0eba04f5629d0",
+      "implementation_id": "impl-007",
+      "ordinal": 49,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 0
+    },
+    {
+      "experiment_run_id": "dd02014d5fff7d4988f0c74f72207b23",
+      "implementation_id": "impl-007",
+      "ordinal": 50,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 2
+    },
+    {
+      "experiment_run_id": "a5901f6afb13a885278e388587974595",
+      "implementation_id": "impl-003",
+      "ordinal": 51,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 2
+    },
+    {
+      "experiment_run_id": "370b6d00aea81dbbf0397629d430abe3",
+      "implementation_id": "impl-006",
+      "ordinal": 52,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 2
+    },
+    {
+      "experiment_run_id": "ea76b0df416e5f0cf6d2f84e1755b3c4",
+      "implementation_id": "impl-001",
+      "ordinal": 53,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 0
+    },
+    {
+      "experiment_run_id": "1a9917a78d0e32da6a17bcd7b5dbeee8",
+      "implementation_id": "impl-010",
+      "ordinal": 54,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 2
+    },
+    {
+      "experiment_run_id": "808abe72ff2c4d6ab4d6f837ee4d5394",
+      "implementation_id": "impl-004",
+      "ordinal": 55,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 0
+    },
+    {
+      "experiment_run_id": "55b532552dc5fe748aebb6fd3185adc5",
+      "implementation_id": "impl-009",
+      "ordinal": 56,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 3
+    },
+    {
+      "experiment_run_id": "4bfbbb488af0b1fd0b7ca5e3aced0820",
+      "implementation_id": "impl-002",
+      "ordinal": 57,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 3
+    },
+    {
+      "experiment_run_id": "f5f8d1db8ba1bb60c0acfce997e53442",
+      "implementation_id": "impl-005",
+      "ordinal": 58,
+      "presentation_order": [
+        "raw",
+        "packet"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 4
+    },
+    {
+      "experiment_run_id": "cb45ca6a87bcdedb2b6f07abd082c8b0",
+      "implementation_id": "impl-008",
+      "ordinal": 59,
+      "presentation_order": [
+        "packet",
+        "raw"
+      ],
+      "randomization_seed": 436674742746313743,
+      "repetition": 4
+    }
+  ],
+  "schema_version": "rq1-frozen-study-plan-v1",
+  "seed": 436674742746313743,
+  "status": "FROZEN_NOT_EXECUTED"
+}
