@@ -1,0 +1,18 @@
+{
+  "attestation_identity_rule": "The attestation commit is the commit containing this file; it must have study_content_commit as its sole parent and change exactly attestation_paths_required.",
+  "attestation_parent_required": "023afae15e9f52f41d500e393579a7d135c87945",
+  "attestation_paths_required": [
+    "research/rq1/freeze_candidate/FREEZE_CANDIDATE.json",
+    "research/rq1/freeze_candidate/FREEZE_GATE_VALIDATION.json",
+    "research/rq1/freeze_candidate/git-state.json"
+  ],
+  "pre_attestation_porcelain": [],
+  "pre_attestation_study_scope_clean": true,
+  "schema_version": "rq1-two-stage-git-attestation-v1",
+  "study_content_commit": "023afae15e9f52f41d500e393579a7d135c87945",
+  "study_scope": [
+    "research/rq1",
+    "src/evidence_packets/rq1",
+    "tests/unit/test_rq1.py"
+  ]
+}

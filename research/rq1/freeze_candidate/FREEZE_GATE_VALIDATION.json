@@ -1,0 +1,10 @@
+{
+  "attestation_commit_check": "Verify containing commit parent and exact path diff using git-state.json.",
+  "component_hashes_verified_from_study_commit": true,
+  "error": null,
+  "required_components": 25,
+  "resolved_components": 25,
+  "study_content_commit": "023afae15e9f52f41d500e393579a7d135c87945",
+  "study_scope_clean_before_attestation": true,
+  "validation": "PASS"
+}

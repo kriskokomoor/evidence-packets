@@ -1,0 +1,187 @@
+{
+  "attestation_commit_identity": "commit-containing-this-record",
+  "components": [
+    {
+      "component_name": "protocol",
+      "content_hash": "sha256:cd2ba1d5317f00d7b1c6f72bb7f81c398ec7209c68fe4b46a8fc0221c2d40056",
+      "source_reference": "research/rq1/METHODOLOGY.md",
+      "status": "RESOLVED",
+      "version": "rq1-protocol-v0.4.0"
+    },
+    {
+      "component_name": "scenario_corpus",
+      "content_hash": "sha256:a459a6ffcc9b6a4f11edf67f01783bcd12e2c5ff09619f3b76644a18fc2da0f7",
+      "source_reference": "src/evidence_packets/rq1/scenarios.py",
+      "status": "RESOLVED",
+      "version": "rq1-scenarios-v0.2.0"
+    },
+    {
+      "component_name": "scenario_drivers",
+      "content_hash": "sha256:4535222ad468bbf46b9d561739fe9743306ec8a1b2eb46f75e5605bbb145bb0f",
+      "source_reference": "src/evidence_packets/rq1/qualification.py",
+      "status": "RESOLVED",
+      "version": "rq1-real-stack-drivers-v1"
+    },
+    {
+      "component_name": "collector",
+      "content_hash": "sha256:aee08878c19546d4e397e4eef80ca5081e48073f362a3f92be83719228dceb7d",
+      "source_reference": "src/evidence_packets/rq1/collector.py",
+      "status": "RESOLVED",
+      "version": "rq1-collector-v0.3.0"
+    },
+    {
+      "component_name": "factual_decomposition",
+      "content_hash": "sha256:74049a3822411e69366b75ac2a991ec0ecc4dbfe12302dbe889308b81e3f0bd9",
+      "source_reference": "src/evidence_packets/rq1/canonical.py",
+      "status": "RESOLVED",
+      "version": "json-pointer-leaves-v0.3.0"
+    },
+    {
+      "component_name": "conventional_builder",
+      "content_hash": "sha256:86a35d3fe4a2ca3eb000aeb5d0b111504dee3aa337b09faadaadb346cf76dd44",
+      "source_reference": "src/evidence_packets/rq1/presentations.py",
+      "status": "RESOLVED",
+      "version": "rq1-view-v0.3.0"
+    },
+    {
+      "component_name": "packet_builder",
+      "content_hash": "sha256:86a35d3fe4a2ca3eb000aeb5d0b111504dee3aa337b09faadaadb346cf76dd44",
+      "source_reference": "src/evidence_packets/rq1/presentations.py",
+      "status": "RESOLVED",
+      "version": "rq1-view-v0.4.0-grouped"
+    },
+    {
+      "component_name": "relationship_rules",
+      "content_hash": "sha256:74049a3822411e69366b75ac2a991ec0ecc4dbfe12302dbe889308b81e3f0bd9",
+      "source_reference": "src/evidence_packets/rq1/canonical.py",
+      "status": "RESOLVED",
+      "version": "equal-source-native-id-v0.3.0"
+    },
+    {
+      "component_name": "equivalence_verifier",
+      "content_hash": "sha256:0ffe731b1b49a339c02a1b946743bc06b24d054a4a31ae59bc7518557744c70d",
+      "source_reference": "src/evidence_packets/rq1/equivalence.py",
+      "status": "RESOLVED",
+      "version": "rq1-lossless-equivalence-v0.3.0"
+    },
+    {
+      "component_name": "leakage_scanner",
+      "content_hash": "sha256:00e4c9914d8a390af213f1e0c2a05f39a88872634b8ce0c273a07a5e073b692c",
+      "source_reference": "src/evidence_packets/rq1/leakage.py",
+      "status": "RESOLVED",
+      "version": "rq1-leakage-v0.2.0"
+    },
+    {
+      "component_name": "diagnostic_provider_model_config",
+      "content_hash": "sha256:b053f28431408b196b1ee250b071ee3a5629a49080d8f9ce53d3e4f40c880b84",
+      "source_reference": "research/rq1/freeze_candidate/diagnostic-config.json",
+      "status": "RESOLVED",
+      "version": "openai-responses-gpt-5.4-2026-03-05-rq1-v1"
+    },
+    {
+      "component_name": "system_prompt",
+      "content_hash": "sha256:86bd9289d25b2fb45977b6da27e5a16b0bfbcfd51fd9dd552addc9fc62504e28",
+      "source_reference": "research/rq1/freeze_candidate/system-prompt.txt",
+      "status": "RESOLVED",
+      "version": "rq1-system-prompt-v1"
+    },
+    {
+      "component_name": "task_prompt",
+      "content_hash": "sha256:eaabaf236b98f734abcc7462876e18da0c75b3a78e5ae2665e1bbc55f3459a84",
+      "source_reference": "research/rq1/freeze_candidate/task-prompt.txt",
+      "status": "RESOLVED",
+      "version": "rq1-neutral-task-v1"
+    },
+    {
+      "component_name": "context_isolation",
+      "content_hash": "sha256:d0223500394a521081229bac3468efa5c961cec553bac14c5cd8afbef27cf1ae",
+      "source_reference": "research/rq1/freeze_candidate/PROVIDER_QUALIFICATION.json",
+      "status": "RESOLVED",
+      "version": "rq1-stateless-context-v04"
+    },
+    {
+      "component_name": "grader",
+      "content_hash": "sha256:0be2a41fdc5a407ee0e28b661c06ea5296324e34aa964bde1c4cde97e3ec5e5c",
+      "source_reference": "src/evidence_packets/rq1/grading.py",
+      "status": "RESOLVED",
+      "version": "rq1-grader-v0.2.0"
+    },
+    {
+      "component_name": "reference_resolver",
+      "content_hash": "sha256:29209b3974a57f45710f8c8421051288e517abef4981d30c9c40b1ed26fd5080",
+      "source_reference": "src/evidence_packets/rq1/references.py",
+      "status": "RESOLVED",
+      "version": "rq1-reference-resolver-v1"
+    },
+    {
+      "component_name": "ontology",
+      "content_hash": "sha256:9ff76089ded63b43527200251b9769e06455a89108e13e66b995ca79e6afa308",
+      "source_reference": "research/rq1/freeze_candidate/ONTOLOGY.json",
+      "status": "RESOLVED",
+      "version": "rq1-ontology-v1"
+    },
+    {
+      "component_name": "ambiguity_adjudication",
+      "content_hash": "sha256:24f467bbf7fe7ccac72211a64f6fa834bebab091cfbd5fd797fa7daf5273975e",
+      "source_reference": "research/rq1/freeze_candidate/ADJUDICATION.md",
+      "status": "RESOLVED",
+      "version": "rq1-blinded-human-adjudication-v1"
+    },
+    {
+      "component_name": "metrics",
+      "content_hash": "sha256:cd2ba1d5317f00d7b1c6f72bb7f81c398ec7209c68fe4b46a8fc0221c2d40056",
+      "source_reference": "research/rq1/METHODOLOGY.md",
+      "status": "RESOLVED",
+      "version": "rq1-metrics-v0.4.0-size-disclosed"
+    },
+    {
+      "component_name": "effect_threshold",
+      "content_hash": "sha256:cd2ba1d5317f00d7b1c6f72bb7f81c398ec7209c68fe4b46a8fc0221c2d40056",
+      "source_reference": "research/rq1/METHODOLOGY.md",
+      "status": "RESOLVED",
+      "version": "symmetric-absolute-0.10-v1"
+    },
+    {
+      "component_name": "repetition_policy",
+      "content_hash": "sha256:cd2ba1d5317f00d7b1c6f72bb7f81c398ec7209c68fe4b46a8fc0221c2d40056",
+      "source_reference": "research/rq1/METHODOLOGY.md",
+      "status": "RESOLVED",
+      "version": "rq1-five-real-repetitions-v1"
+    },
+    {
+      "component_name": "seed_policy",
+      "content_hash": "sha256:a6e2ab871d458ee50015ee7fb025f0b5c7b443af98de58c88fbb9dd02a53b911",
+      "source_reference": "research/rq1/EXPERIMENT_MANIFEST.md",
+      "status": "RESOLVED",
+      "version": "rq1-recorded-seed-v1"
+    },
+    {
+      "component_name": "invalidation_rules",
+      "content_hash": "sha256:cd2ba1d5317f00d7b1c6f72bb7f81c398ec7209c68fe4b46a8fc0221c2d40056",
+      "source_reference": "research/rq1/METHODOLOGY.md",
+      "status": "RESOLVED",
+      "version": "rq1-invalidation-v0.3.0"
+    },
+    {
+      "component_name": "software_versions",
+      "content_hash": "sha256:4cda5aa7d8de016de36fee8d4b85db8f3da84e32f2dea72a4e02b13d53b8315f",
+      "source_reference": "research/rq1/freeze_candidate/software-versions.json",
+      "status": "RESOLVED",
+      "version": "rq1-software-stack-v1"
+    },
+    {
+      "component_name": "git_commit",
+      "content_hash": "sha256:e628d556cf19260a08f97db39d85e501a0cc3047a4cc4fd310122345f4916f8d",
+      "source_reference": "git-object:023afae15e9f52f41d500e393579a7d135c87945",
+      "status": "RESOLVED",
+      "version": "023afae15e9f52f41d500e393579a7d135c87945"
+    }
+  ],
+  "experiment_frozen": false,
+  "freeze_schema_version": "rq1-freeze-candidate-v2-two-stage",
+  "status": "FREEZE_CANDIDATE_READY_NOT_FROZEN",
+  "study_content_commit": "023afae15e9f52f41d500e393579a7d135c87945",
+  "study_executed": false,
+  "validation": "PASS",
+  "validation_error": null
+}
