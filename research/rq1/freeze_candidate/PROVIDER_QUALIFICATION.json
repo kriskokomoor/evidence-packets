@@ -11,24 +11,24 @@
   "tools": [],
   "model_returned": ["gpt-5.4-2026-03-05", "gpt-5.4-2026-03-05"],
   "response_ids": [
-    "resp_01af8363860f5eee016a88b032ce9087d2931a048516023f76",
-    "resp_0d595c1a6be626f5016a88b03e476887d2a6277d14ab34ef12"
+    "resp_0bfb2e8c252605d4016a88bbd85ad887d2a4e22b2dcca0f54f",
+    "resp_0399051dfc344488016a88bbe5159487d2a9cd2a451711e3df"
   ],
   "http_request_ids": [
-    "req_8cfcfab0eeea44719667f0943557e636",
-    "req_e97fc722d9cc4f7a91495ff6acef21cc"
+    "req_2614bdb9acb245bc80e6d893bbd26df5",
+    "req_f35871632bb747cc93301bdfc127cd3d"
   ],
   "requested_at": [
-    "2026-08-21T20:08:18.229819+00:00",
-    "2026-08-21T20:08:29.759305+00:00"
+    "2026-08-21T20:57:59.188411+00:00",
+    "2026-08-21T20:58:12.465572+00:00"
   ],
   "received_at": [
-    "2026-08-21T20:08:29.745435+00:00",
-    "2026-08-21T20:08:46.097399+00:00"
+    "2026-08-21T20:58:12.454360+00:00",
+    "2026-08-21T20:58:24.901646+00:00"
   ],
   "token_usage": [
-    {"input_tokens": 131774, "output_tokens": 1190},
-    {"input_tokens": 742457, "output_tokens": 955}
+    {"input_tokens": 131774, "output_tokens": 1436},
+    {"input_tokens": 269148, "output_tokens": 1516}
   ],
   "structured_outputs_parsed": true,
   "reference_resolver_completed": true,
@@ -36,5 +36,5 @@
   "comparative_quality_computed": false,
   "prompt_tuned": false,
   "excluded_from_study": true,
-  "evidence": "research/rq1/qualification/provider/impl-001-run-2/PROVIDER_ISOLATION.json"
+  "evidence": "research/rq1/qualification/provider-v04/impl-001-run-2/PROVIDER_ISOLATION.json"
 }

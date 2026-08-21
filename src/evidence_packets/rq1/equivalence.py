@@ -92,7 +92,8 @@ def verify_equivalence(
     public_expected = Counter(
         _expected_public_key(canonical, x) for x in expected_facts
     )
-    public_actual = Counter(_packet_key(x) for x in packet.materials)
+    public_actual = Counter(_packet_key(group, fact) for group in packet.materials
+                            for fact in group.get("facts", ()))
     packet_missing = public_expected - public_actual
     packet_extra = public_actual - public_expected
     duplicate_mappings = sum((public_actual - Counter(public_expected.keys())).values())
@@ -145,11 +146,18 @@ def verify_equivalence(
                 "captured-artifact",
             )
         )
-    for index, fact in enumerate(canonical.factual_inventory):
+    fact_indexes: dict[str, int] = {}
+    for fact in canonical.factual_inventory:
+        fact_index = fact_indexes.get(fact.artifact_id, 0)
+        fact_indexes[fact.artifact_id] = fact_index + 1
+        artifact_index = next(
+            index for index, item in enumerate(canonical.source_artifacts)
+            if item.artifact_id == fact.artifact_id
+        )
         derivations.append(
             DerivationRecord(
                 "packet",
-                f"materials[{index}]",
+                f"materials[{artifact_index}].facts[{fact_index}]",
                 fact.artifact_id,
                 (fact.fact_id,),
                 "lossless-normalized-datum",
@@ -172,7 +180,8 @@ def verify_equivalence(
     )
     if not notices_equal:
         failures.append("capture notices differ")
-    source_count, packet_count = sum(source_keys.values()), len(packet.materials)
+    source_count = sum(source_keys.values())
+    packet_count = sum(len(group.get("facts", ())) for group in packet.materials)
     mapped = max(0, source_count - unmapped)
     source_coverage = mapped / source_count if source_count else 1.0
     traceable_count = max(0, packet_count - untraceable - duplicate_mappings)
@@ -250,15 +259,15 @@ def _expected_public_key(canonical: CanonicalEvidenceSet, fact: Any) -> tuple[An
     )
 
 
-def _packet_key(value: dict[str, Any]) -> tuple[Any, ...]:
+def _packet_key(group: dict[str, Any], fact: dict[str, Any]) -> tuple[Any, ...]:
     return (
-        value.get("artifact_ref"),
-        value.get("source"),
-        value.get("media_type"),
-        value.get("captured_at"),
-        value.get("native_name"),
-        value.get("pointer"),
-        _stable(value.get("value")),
+        group.get("artifact_ref"),
+        group.get("source"),
+        group.get("media_type"),
+        group.get("captured_at"),
+        group.get("native_name"),
+        fact.get("pointer"),
+        _stable(fact.get("value")),
     )
 
 

@@ -41,22 +41,28 @@ def build_conventional(canonical: CanonicalEvidenceSet) -> ConventionalPresentat
 
 
 def build_packet(canonical: CanonicalEvidenceSet) -> PacketPresentation:
-    artifacts = {x.artifact_id: x for x in canonical.source_artifacts}
     artifact_refs = {
         item.artifact_id: f"source-{index:04d}"
         for index, item in enumerate(canonical.source_artifacts)
     }
+    facts_by_artifact = {
+        artifact.artifact_id: tuple(
+            {"pointer": fact.pointer, "value": fact.semantic_value}
+            for fact in canonical.factual_inventory
+            if fact.artifact_id == artifact.artifact_id
+        )
+        for artifact in canonical.source_artifacts
+    }
     rows = tuple(
         {
-            "artifact_ref": artifact_refs[x.artifact_id],
-            "source": artifacts[x.artifact_id].source,
-            "media_type": artifacts[x.artifact_id].media_type,
-            "captured_at": artifacts[x.artifact_id].captured_at,
-            "native_name": artifacts[x.artifact_id].native_name,
-            "pointer": x.pointer,
-            "value": x.semantic_value,
+            "artifact_ref": artifact_refs[artifact.artifact_id],
+            "source": artifact.source,
+            "media_type": artifact.media_type,
+            "captured_at": artifact.captured_at,
+            "native_name": artifact.native_name,
+            "facts": facts_by_artifact[artifact.artifact_id],
         }
-        for x in canonical.factual_inventory
+        for artifact in canonical.source_artifacts
     )
     relationships = tuple(
         {
@@ -73,15 +79,12 @@ def build_packet(canonical: CanonicalEvidenceSet) -> PacketPresentation:
         "sources": sorted({x.source for x in canonical.source_artifacts}),
     }
     return PacketPresentation(
-        "rq1-view-v0.3.0", rows, canonical.capture_notices, relationships, organization
+        "rq1-view-v0.4.0", rows, canonical.capture_notices, relationships, organization
     )
 
 
 def _public_fact(canonical: CanonicalEvidenceSet, fact_id: str) -> dict[str, str]:
     fact = next(x for x in canonical.factual_inventory if x.fact_id == fact_id)
-    artifact = next(
-        x for x in canonical.source_artifacts if x.artifact_id == fact.artifact_id
-    )
     artifact_index = next(
         index
         for index, item in enumerate(canonical.source_artifacts)
@@ -89,9 +92,6 @@ def _public_fact(canonical: CanonicalEvidenceSet, fact_id: str) -> dict[str, str
     )
     return {
         "artifact_ref": f"source-{artifact_index:04d}",
-        "source": artifact.source,
-        "captured_at": artifact.captured_at,
-        "native_name": artifact.native_name,
         "pointer": fact.pointer,
     }
 

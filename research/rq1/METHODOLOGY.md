@@ -50,3 +50,11 @@ bytes, and provider token usage. They cannot replace correctness post hoc.
 Repetitions must be real executions with unique start times, operational run IDs, and
 capture hashes; fixture replay invalidates independence. Dry runs carry
 `excluded_from_study: true` and are never eligible for analysis.
+
+Lossless equivalence constrains information content but does not by itself prevent
+pathological serialization amplification. Representation sizes are therefore measured,
+disclosed, and inspected for obvious avoidable duplication before freeze; no arbitrary
+ratio threshold is imposed. Artifact-invariant provenance (`artifact_ref`, source, media
+type, capture time, and native name) is emitted once at artifact scope. Deterministically
+ordered facts retain their JSON Pointer and semantic value within that scope, preserving
+exact traceability without per-leaf metadata repetition.

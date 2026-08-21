@@ -42,7 +42,7 @@
         "airflow-log:root"
       ],
       "presentation": "packet",
-      "public_locator": "materials[0]"
+      "public_locator": "materials[0].facts[0]"
     },
     {
       "artifact_id": "airflow-state",
@@ -51,7 +51,7 @@
         "airflow-state:000000"
       ],
       "presentation": "packet",
-      "public_locator": "materials[1]"
+      "public_locator": "materials[1].facts[0]"
     },
     {
       "artifact_id": "airflow-state",
@@ -60,7 +60,7 @@
         "airflow-state:000001"
       ],
       "presentation": "packet",
-      "public_locator": "materials[2]"
+      "public_locator": "materials[1].facts[1]"
     },
     {
       "artifact_id": "airflow-state",
@@ -69,7 +69,7 @@
         "airflow-state:000002"
       ],
       "presentation": "packet",
-      "public_locator": "materials[3]"
+      "public_locator": "materials[1].facts[2]"
     },
     {
       "artifact_id": "airflow-state",
@@ -78,7 +78,7 @@
         "airflow-state:000003"
       ],
       "presentation": "packet",
-      "public_locator": "materials[4]"
+      "public_locator": "materials[1].facts[3]"
     },
     {
       "artifact_id": "postgres-probe",
@@ -87,7 +87,7 @@
         "postgres-probe:000000"
       ],
       "presentation": "packet",
-      "public_locator": "materials[5]"
+      "public_locator": "materials[2].facts[0]"
     },
     {
       "artifact_id": "postgres-probe",
@@ -96,7 +96,7 @@
         "postgres-probe:000001"
       ],
       "presentation": "packet",
-      "public_locator": "materials[6]"
+      "public_locator": "materials[2].facts[1]"
     },
     {
       "artifact_id": "postgres-probe",
@@ -105,7 +105,7 @@
         "postgres-probe:000002"
       ],
       "presentation": "packet",
-      "public_locator": "materials[7]"
+      "public_locator": "materials[2].facts[2]"
     },
     {
       "artifact_id": "postgres-probe",
@@ -114,7 +114,7 @@
         "postgres-probe:000003"
       ],
       "presentation": "packet",
-      "public_locator": "materials[8]"
+      "public_locator": "materials[2].facts[3]"
     },
     {
       "artifact_id": "postgres-probe",
@@ -123,7 +123,7 @@
         "postgres-probe:000004"
       ],
       "presentation": "packet",
-      "public_locator": "materials[9]"
+      "public_locator": "materials[2].facts[4]"
     }
   ],
   "derived_relationships": 0,

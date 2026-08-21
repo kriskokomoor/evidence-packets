@@ -148,6 +148,12 @@ OPENAI_MODEL_SNAPSHOT = "gpt-5.4-2026-03-05"
 OPENAI_SUBJECT_VERSION = "openai-responses-gpt-5.4-2026-03-05-rq1-v1"
 
 
+def render_provider_input(task: str, content: Any) -> str:
+    return task + "\n\nSUPPLIED MATERIAL:\n" + json.dumps(
+        content, default=lambda value: value.__dict__, sort_keys=True
+    )
+
+
 class OpenAIResponsesBackend:
     """Frozen stateless Responses API subject: no tools, conversation, or storage."""
 
@@ -166,9 +172,7 @@ class OpenAIResponsesBackend:
         payload = {
             "model": OPENAI_MODEL_SNAPSHOT,
             "instructions": OPENAI_SYSTEM_PROMPT,
-            "input": task
-            + "\n\nSUPPLIED MATERIAL:\n"
-            + json.dumps(content, default=lambda value: value.__dict__, sort_keys=True),
+            "input": render_provider_input(task, content),
             "store": False,
             "tools": [],
             "tool_choice": "none",

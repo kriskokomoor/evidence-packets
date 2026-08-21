@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -79,6 +80,60 @@ def validate_freeze_components(components: tuple[FreezeComponent, ...]) -> None:
         or "alias" in provider.version.casefold()
     ):
         raise ValueError("freeze gate failed: diagnostic model must be snapshot-pinned")
+
+
+def validate_component_hashes(
+    components: tuple[FreezeComponent, ...], content_by_reference: dict[str, bytes]
+) -> None:
+    stale = [
+        item.component_name
+        for item in components
+        if item.source_reference in content_by_reference
+        and item.content_hash
+        != "sha256:" + hashlib.sha256(
+            content_by_reference[item.source_reference]
+        ).hexdigest()
+    ]
+    if stale:
+        raise ValueError(f"freeze gate failed: stale hashes={sorted(stale)}")
+
+
+def validate_study_scope_status(porcelain_lines: tuple[str, ...]) -> None:
+    if porcelain_lines:
+        raise ValueError(
+            "freeze gate failed: study-critical worktree is not clean: "
+            + repr(porcelain_lines)
+        )
+
+
+def validate_attestation_commit(
+    root: Path,
+    attestation_commit: str,
+    study_content_commit: str,
+    required_paths: tuple[str, ...],
+) -> None:
+    parent = subprocess.run(
+        ["git", "rev-parse", f"{attestation_commit}^"], cwd=root, check=True,
+        capture_output=True, text=True,
+    ).stdout.strip()
+    changed = tuple(
+        sorted(
+            subprocess.run(
+                [
+                    "git", "diff-tree", "--no-commit-id", "--name-only", "-r",
+                    attestation_commit,
+                ],
+                cwd=root, check=True, capture_output=True, text=True,
+            ).stdout.splitlines()
+        )
+    )
+    if parent != study_content_commit or changed != tuple(sorted(required_paths)):
+        raise ValueError("freeze gate failed: invalid two-stage attestation topology")
+    for path in required_paths:
+        subprocess.run(
+            ["git", "cat-file", "-e", f"{attestation_commit}:{path}"],
+            cwd=root, check=True, capture_output=True,
+        )
 
 
 def validate_equivalence_gate(results: tuple[EquivalenceResult, ...]) -> None:

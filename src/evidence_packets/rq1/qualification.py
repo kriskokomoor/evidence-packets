@@ -458,9 +458,10 @@ def reprocess_qualification(target: Path, driver: DriverDefinition) -> None:
         old_inventory["collected_at"],
         max(item.captured_at for item in corrected),
     )
-    inventory = ScenarioBlindCollector((_CapturedSource(tuple(corrected)),)).collect(
-        request
-    )
+    preserved_collection_time = datetime.fromisoformat(old_inventory["collected_at"])
+    inventory = ScenarioBlindCollector(
+        (_CapturedSource(tuple(corrected)),), lambda: preserved_collection_time
+    ).collect(request)
     conventional, packet = build_conventional(inventory), build_packet(inventory)
     equivalence = verify_equivalence(inventory, conventional, packet)
     leakage = scan_artifacts(

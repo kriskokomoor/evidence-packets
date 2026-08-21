@@ -29,7 +29,7 @@ from .references import ReferenceResolver
 
 WATERMARK = "PRE-FREEZE QUALIFICATION — NOT RQ1 DATA"
 SOURCE = Path("research/rq1/qualification/impl-001/run-2")
-OUTPUT = Path("research/rq1/qualification/provider/impl-001-run-2")
+OUTPUT = Path("research/rq1/qualification/provider-v04/impl-001-run-2")
 
 
 def _inventory(value: dict[str, Any]) -> CanonicalEvidenceSet:

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import inspect
 import json
+import subprocess
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -34,8 +35,11 @@ from evidence_packets.rq1.freeze import (
     REQUIRED_COMPONENTS,
     FreezeComponent,
     ResolutionStatus,
+    validate_attestation_commit,
+    validate_component_hashes,
     validate_equivalence_gate,
     validate_freeze_components,
+    validate_study_scope_status,
 )
 from evidence_packets.rq1.grading import (
     AdjudicationRubric,
@@ -113,6 +117,27 @@ def canonical() -> CanonicalEvidenceSet:
     )
 
 
+def packet_facts(packet):
+    return tuple(
+        fact for artifact in packet.materials for fact in artifact["facts"]
+    )
+
+
+def without_packet_pointer(packet, pointer: str):
+    return replace(
+        packet,
+        materials=tuple(
+            {
+                **artifact,
+                "facts": tuple(
+                    fact for fact in artifact["facts"] if fact["pointer"] != pointer
+                ),
+            }
+            for artifact in packet.materials
+        ),
+    )
+
+
 def test_bookkeeping_does_not_leak_automatically_and_conventional_is_native() -> None:
     evidence = canonical()
     conventional = build_conventional(evidence)
@@ -133,7 +158,8 @@ def test_packet_adds_no_observation_and_relationships_trace_to_native_facts() ->
         x for x in result.derivations if x.classification == "derived-relationship"
     )
     assert len(relation.fact_ids) == 2
-    assert conventional.schema_version == packet.schema_version
+    assert conventional.schema_version == "rq1-view-v0.3.0"
+    assert packet.schema_version == "rq1-view-v0.4.0"
     assert conventional.capture_notices == packet.capture_notices
 
 
@@ -143,13 +169,10 @@ def test_equivalence_rejects_dropped_raw_and_invented_packet_fact() -> None:
     assert not verify_equivalence(
         evidence, replace(conventional, materials=()), packet
     ).valid
-    invented = packet.materials + (
-        {
-            "source": "postgresql",
-            "native_name": "x",
-            "pointer": "/claim",
-            "value": "invented",
-        },
+    first = packet.materials[0]
+    invented = (
+        {**first, "facts": first["facts"] + ({"pointer": "/claim", "value": "invented"},)},
+        *packet.materials[1:],
     )
     assert not verify_equivalence(
         evidence, conventional, replace(packet, materials=invented)
@@ -194,12 +217,7 @@ def test_adversarial_missing_task_id_and_unique_id_fail_equivalence() -> None:
     )
     assert not result.valid and result.unmapped_source_datums == 1
     packet = build_packet(evidence)
-    missing_unique = replace(
-        packet,
-        materials=tuple(
-            row for row in packet.materials if row["pointer"] != "/results/0/unique_id"
-        ),
-    )
+    missing_unique = without_packet_pointer(packet, "/results/0/unique_id")
     result = verify_equivalence(evidence, build_conventional(evidence), missing_unique)
     assert not result.valid and result.source_to_packet_coverage < 1
 
@@ -231,7 +249,12 @@ def test_adversarial_duplicate_mapping_and_collapsed_equal_leaf_fail() -> None:
     assert not verify_equivalence(
         equal,
         build_conventional(equal),
-        replace(packet, materials=(packet.materials[0],)),
+        replace(
+            packet,
+            materials=(
+                {**packet.materials[0], "facts": (packet.materials[0]["facts"][0],)},
+            ),
+        ),
     ).valid
 
 
@@ -251,12 +274,7 @@ def test_adversarial_nested_loss_null_false_zero_and_relationship_reference_fail
     )
     packet = build_packet(evidence)
     for pointer in ("/rows/0/value", "/rows/1/value", "/rows/2/value"):
-        lossy = replace(
-            packet,
-            materials=tuple(
-                row for row in packet.materials if row["pointer"] != pointer
-            ),
-        )
+        lossy = without_packet_pointer(packet, pointer)
         assert not verify_equivalence(
             evidence, build_conventional(evidence), lossy
         ).valid
@@ -279,6 +297,24 @@ def test_integrity_is_private_and_not_in_either_diagnostic_view() -> None:
     assert evidence.private_inventory_hash.startswith("sha256:")
     for view in (build_conventional(evidence), build_packet(evidence)):
         assert "integrity" not in json.dumps(view, default=lambda x: x.__dict__).lower()
+
+
+def test_packet_groups_provenance_once_for_thousands_of_facts() -> None:
+    artifact = SourceArtifact(
+        "large", "dbt", "application/json", NOW.isoformat(), "manifest.json",
+        {"rows": list(range(10_000))},
+    )
+    evidence = CanonicalEvidenceSet.from_artifacts(
+        RUN_ID, NOW.isoformat(), "test", (artifact,)
+    )
+    packet = build_packet(evidence)
+    assert len(packet.materials) == 1
+    assert len(packet.materials[0]["facts"]) == 10_000
+    assert len({fact["pointer"] for fact in packet.materials[0]["facts"]}) == 10_000
+    rendered = json.dumps(packet, default=lambda value: value.__dict__)
+    for metadata in ("artifact_ref", "source", "media_type", "captured_at", "native_name"):
+        assert rendered.count(f'"{metadata}"') == 1
+    assert verify_equivalence(evidence, build_conventional(evidence), packet).valid
 
 
 def test_cross_condition_context_reuse_fails_and_distinct_contexts_pass() -> None:
@@ -456,6 +492,50 @@ def test_freeze_accepts_only_complete_concrete_component_records() -> None:
                 for x in components
             )
         )
+
+
+def test_freeze_rejects_stale_hash_and_dirty_study_scope() -> None:
+    component = FreezeComponent(
+        "protocol", "v1", "sha256:" + "0" * 64,
+        ResolutionStatus.RESOLVED, "protocol.md",
+    )
+    with pytest.raises(ValueError, match="stale hashes"):
+        validate_component_hashes((component,), {"protocol.md": b"changed"})
+    for status in (("?? research/rq1/freeze_candidate/new.json",),
+                   (" M src/evidence_packets/rq1/presentations.py",)):
+        with pytest.raises(ValueError, match="not clean"):
+            validate_study_scope_status(status)
+    validate_study_scope_status(())
+
+
+def test_two_stage_attestation_is_committed_and_retrievable(tmp_path: Path) -> None:
+    subprocess.run(["git", "init", "-q"], cwd=tmp_path, check=True)
+    subprocess.run(
+        ["git", "config", "user.email", "test@example.invalid"],
+        cwd=tmp_path, check=True,
+    )
+    subprocess.run(
+        ["git", "config", "user.name", "Test"], cwd=tmp_path, check=True
+    )
+    (tmp_path / "content.txt").write_text("content\n")
+    subprocess.run(["git", "add", "content.txt"], cwd=tmp_path, check=True)
+    subprocess.run(["git", "commit", "-qm", "content"], cwd=tmp_path, check=True)
+    content_commit = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=tmp_path, check=True,
+        capture_output=True, text=True,
+    ).stdout.strip()
+    paths = (
+        "FREEZE_CANDIDATE.json", "FREEZE_GATE_VALIDATION.json", "git-state.json"
+    )
+    for path in paths:
+        (tmp_path / path).write_text("{}\n")
+    subprocess.run(["git", "add", *paths], cwd=tmp_path, check=True)
+    subprocess.run(["git", "commit", "-qm", "attestation"], cwd=tmp_path, check=True)
+    attestation = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=tmp_path, check=True,
+        capture_output=True, text=True,
+    ).stdout.strip()
+    validate_attestation_commit(tmp_path, attestation, content_commit, paths)
 
 
 def test_presentation_neutral_references_resolve_symmetrically() -> None:
