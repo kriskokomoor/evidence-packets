@@ -26,7 +26,11 @@ def main() -> None:
         raise RuntimeError("complete validated execution corpus required")
     apparatus_files = sorted(
         p for p in ROOT.rglob("*")
-        if p.is_file() and p.name not in {"NEW_FREEZE_CANDIDATE.json"} and "__pycache__" not in p.parts
+        if p.is_file()
+        and p.name not in {"NEW_FREEZE_CANDIDATE.json"}
+        and "__pycache__" not in p.parts
+        and not ("work" in p.parts and "target" in p.parts)
+        and not ("dbt_project" in p.parts and "logs" in p.parts)
     )
     prior_files = [
         PRIOR / "FREEZE_CANDIDATE.json",
