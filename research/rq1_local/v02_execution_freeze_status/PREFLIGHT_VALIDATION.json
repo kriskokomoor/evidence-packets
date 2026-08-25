@@ -1,0 +1,27 @@
+{
+  "candidate_components": {
+    "required": 623,
+    "verified": 623
+  },
+  "checks": {
+    "candidate_gate": "PASS",
+    "execution_corpus": "PASS",
+    "loopback_validation": "PASS",
+    "model_runtime_pins": "PASS",
+    "prior_methodology_unchanged": "PASS"
+  },
+  "diagnostic_state": {
+    "automatic_semantic_retries": 0,
+    "completed_requests": 0,
+    "eligible_pairs": 60,
+    "eligible_trials": 120,
+    "external_inference_requests": 0,
+    "hard_request_limit": 120,
+    "next_trial_id": "trial-pair-rq1l-008-03-conventional",
+    "paid_inference_requests": 0,
+    "remaining_requests": 120
+  },
+  "experiment_frozen": true,
+  "schema_version": "rq1-local-execution-complete-preflight-v0.2.1",
+  "status": "PASS"
+}

@@ -1,0 +1,28 @@
+{
+  "authoritative_execution_apparatus_corpus_commit": "cd5a4e0fbe4c7c6bb4a808987b3c2faf442e7f54",
+  "authoritative_final_candidate_commit": "0c10feffc71981988c12a6328733ccf06530a5ad",
+  "diagnostic_execution": {
+    "completed_requests": 0,
+    "eligible_pairs": 60,
+    "next_trial_id": "trial-pair-rq1l-008-03-conventional",
+    "planned_requests": 120,
+    "remaining_requests": 120
+  },
+  "execution_corpus_sha256": "d21cbe1f0de104c4780c0826ee5dceec97f2dc965c1fc1caf1d40ddabd976e86",
+  "formal_status": "RQ1 LOCAL V0.2 EXECUTION-COMPLETE — FROZEN",
+  "frozen_at_utc": "2026-08-25T15:09:59Z",
+  "frozen_limitations": {
+    "hosted_lineage": "historical research/rq1 dirty state remains out of scope",
+    "postgresql_relation_observations": "empty; typed observation-not-returned/unavailable state is preserved symmetrically",
+    "projected_diagnostic_runtime": "approximately 10 hours serial",
+    "reference_stack_regeneration_pinning": "documented versions/images; generation-time enforcement is weaker than diagnostic GGUF/llama.cpp pinning"
+  },
+  "new_freeze_candidate_sha256": "bad68565bf39ac308c8b2b67cf38579212deca703e5c8dd2420b9c985b135af8",
+  "runtime_identity": {
+    "gguf_sha256": "a97e1fcc11b0d93c1a87758365019841fe2ca100ef044c4fc7eadf9966d20026",
+    "llama_cpp_build": 10593,
+    "llama_cpp_commit": "b0539c43ed13b16bf0d8a0840646faea65469702",
+    "llama_server_sha256": "e6b0cf9505f0fd1764c6aa1750cb4546ebfb82c7aeed02ab0dea9b5c35f1ba05"
+  },
+  "schema_version": "rq1-local-execution-complete-formal-freeze-v0.2.1"
+}
