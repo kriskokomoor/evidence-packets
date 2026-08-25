@@ -1,0 +1,30 @@
+{
+  "approved_freeze_attestation": {
+    "commit": "6fb01836fc4699a3ae83e8529ea66f2fcde1a862",
+    "sha256": "a96f22f6fb07603037ee5a39970c93bc0823cfdaec285bcc6fede8d5258a3a47"
+  },
+  "approved_study_content_commit": "353443c62aacb61a0bb15a4a63c65624a89a6a4a",
+  "component_identity": {
+    "freeze_candidate_sha256": "2ee9803b22a558db941dd9d110e93c541026b3ac3c7f4f8d97777f3287cdb0d3",
+    "freeze_gate_validation_sha256": "9ea47cf66473eef5e2f9023b8795583cc069e8412949415110eb6fe95258f033",
+    "trial_manifest_sha256": "1df0df7ba144a6a0486d2dd6331c4eaae9097ac82551a11c0de491cbb42518b5"
+  },
+  "external_inference_requests_at_freeze": 0,
+  "formal_status": "RQ1 LOCAL V0.2 — FROZEN",
+  "frozen_at_utc": "2026-08-25T12:32:33Z",
+  "paid_inference_requests_at_freeze": 0,
+  "runtime_identity": {
+    "gguf_sha256": "a97e1fcc11b0d93c1a87758365019841fe2ca100ef044c4fc7eadf9966d20026",
+    "llama_cpp_build": 10593,
+    "llama_cpp_commit": "b0539c43ed13b16bf0d8a0840646faea65469702",
+    "llama_server_sha256": "e6b0cf9505f0fd1764c6aa1750cb4546ebfb82c7aeed02ab0dea9b5c35f1ba05"
+  },
+  "schema_version": "rq1-local-formal-freeze-v0.2",
+  "study_execution": {
+    "completed_requests": 0,
+    "next_trial_id": "trial-pair-rq1l-008-03-conventional",
+    "planned_requests": 120,
+    "remaining_requests": 120,
+    "status": "NOT_STARTED"
+  }
+}
