@@ -1,0 +1,33 @@
+[0m13:31:53  Running with dbt=1.11.5
+[0m13:31:53  [[33mWARNING[0m]: Deprecated functionality
+The `target-path` config in `dbt_project.yml` has been deprecated, and will no
+longer be supported in a future version of dbt-core. If you wish to write dbt
+artifacts to a custom directory, please use the --target-path CLI flag or
+DBT_TARGET_PATH env var instead.
+[0m13:31:54  Registered adapter: postgres=1.10.0
+[0m13:31:54  Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m13:31:58  Found 1 model, 3 data tests, 1 source, 475 macros
+[0m13:31:58  
+[0m13:31:58  Concurrency: 1 threads (target='subject')
+[0m13:31:58  
+[0m13:31:58  1 of 4 START sql table model study_output.subject_model ........................ [RUN]
+[0m13:31:58  1 of 4 OK created sql table model study_output.subject_model ................... [[32mSELECT 3[0m in 0.27s]
+[0m13:31:58  2 of 4 START test not_null_subject_model_record_id ............................. [RUN]
+[0m13:31:58  2 of 4 PASS not_null_subject_model_record_id ................................... [[32mPASS[0m in 0.13s]
+[0m13:31:58  3 of 4 START test not_null_subject_model_required_value ........................ [RUN]
+[0m13:31:58  3 of 4 PASS not_null_subject_model_required_value .............................. [[32mPASS[0m in 0.05s]
+[0m13:31:58  4 of 4 START test unique_subject_model_record_id ............................... [RUN]
+[0m13:31:58  4 of 4 PASS unique_subject_model_record_id ..................................... [[32mPASS[0m in 0.06s]
+[0m13:31:58  
+[0m13:31:58  Finished running 1 table model, 3 data tests in 0 hours 0 minutes and 0.80 seconds (0.80s).
+[0m13:31:58  
+[0m13:31:58  [32mCompleted successfully[0m
+[0m13:31:58  
+[0m13:31:58  Done. PASS=4 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=4
+[0m13:31:58  [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- ConfigTargetPathDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.

@@ -1,0 +1,78 @@
+2026-08-25T13:34:32.026817Z [warning  ] The secret_key option in [webserver] has been moved to the secret_key option in [api] - the old setting has been used, but please update your config. [py.warnings] category=DeprecationWarning filename=/home/airflow/.local/lib/python3.12/site-packages/airflow/configuration.py lineno=446
+2026-08-25T13:34:32.909129Z [info     ] setup plugin alembic.autogenerate.schemas [alembic.runtime.plugins] loc=plugins.py:37
+2026-08-25T13:34:32.909490Z [info     ] setup plugin alembic.autogenerate.tables [alembic.runtime.plugins] loc=plugins.py:37
+2026-08-25T13:34:32.909763Z [info     ] setup plugin alembic.autogenerate.types [alembic.runtime.plugins] loc=plugins.py:37
+2026-08-25T13:34:32.909945Z [info     ] setup plugin alembic.autogenerate.constraints [alembic.runtime.plugins] loc=plugins.py:37
+2026-08-25T13:34:32.910145Z [info     ] setup plugin alembic.autogenerate.defaults [alembic.runtime.plugins] loc=plugins.py:37
+2026-08-25T13:34:32.910387Z [info     ] setup plugin alembic.autogenerate.comments [alembic.runtime.plugins] loc=plugins.py:37
+2026-08-25T13:34:33.334330Z [warning  ] The max_num_rendered_ti_fields_per_task option in [core] has been renamed to num_dag_runs_to_retain_rendered_fields - the old setting has been used, but please update your config. [py.warnings] category=DeprecationWarning filename=/home/airflow/.local/lib/python3.12/site-packages/airflow/models/renderedtifields.py lineno=256
+2026-08-25T13:34:34.104851Z [info     ] DAG bundles loaded: dags-folder [airflow.dag_processing.bundles.manager.DagBundlesManager] loc=manager.py:209
+2026-08-25T13:34:34.126082Z [info     ] Filling up the DagBag from /opt/airflow/evidence-packets/research/rq1_local/v02_execution_apparatus [airflow.dag_processing.dagbag.BundleDagBag] loc=dagbag.py:469
+2026-08-25T13:34:34.505011Z [info     ] Bulk-writing dags to db        [airflow.serialization.definitions.dag] count=1 loc=dag.py:197
+2026-08-25T13:34:35.485855Z [info     ] get next_dagrun_info_v2        [airflow.serialization.definitions.dag] last_automated_run_info=None loc=dag.py:420 next_info=None
+2026-08-25T13:34:35.486466Z [info     ] setting next dagrun info       [airflow.models.dag] loc=dag.py:792 next_dagrun=None next_dagrun_create_after=None next_dagrun_data_interval_end=None next_dagrun_data_interval_start=None next_dagrun_partition_date=None next_dagrun_partition_key=None
+2026-08-25T13:34:37.501471Z [info     ] creating dag run               [airflow.serialization.definitions.dag] loc=dag.py:526 logical_date=DateTime(2026, 8, 25, 13, 34, 28, tzinfo=FixedTimezone(0, name="+00:00")) partition_key=None run_after=DateTime(2026, 8, 25, 13, 34, 37, 490953, tzinfo=Timezone('UTC')) run_id=manual__2026-08-25T13:34:37.490953+00:00
+2026-08-25T13:34:37.537936Z [info     ] Created dag run.               [airflow.models.dagrun] dagrun=<DagRun rq1_local_v02_subject_execution @ 2026-08-25 13:34:28+00:00: manual__2026-08-25T13:34:37.490953+00:00, state:running, queued_at: None. run_type: manual> loc=dagrun.py:2223
+2026-08-25T13:34:37.593558Z [info     ] [DAG TEST] starting task_id=preflight map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1435
+2026-08-25T13:34:37.594591Z [info     ] [DAG TEST] running task <TaskInstance: rq1_local_v02_subject_execution.preflight manual__2026-08-25T13:34:37.490953+00:00 [TaskInstanceState.SCHEDULED] ti_id=01a03921-47de-708c-b9c6-34e1d1926d78> [airflow.sdk.definitions.dag] loc=dag.py:1438
+2026-08-25T13:34:44.159734Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a03921-4bd4-76c3-9ab3-c0f12f8b13a0 hostname=ab5ed63a188c loc=task_instances.py:216 previous_state=queued ti_id=01a03921-47de-708c-b9c6-34e1d1926d78
+2026-08-25T13:34:44.165027Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a03921-4bd4-76c3-9ab3-c0f12f8b13a0 loc=task_instances.py:242 rows_affected=1 ti_id=01a03921-47de-708c-b9c6-34e1d1926d78
+2026-08-25T13:34:44.232208Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a03921-61fd-7a49-b9a2-01cf9757e057 field_count=3 loc=task_instances.py:828 ti_id=01a03921-47de-708c-b9c6-34e1d1926d78
+2026-08-25T13:34:44.278404Z [info     ] ::endgroup::                   [task] loc=task_runner.py:1727
+2026-08-25T13:34:44.279228Z [info     ] Tmp dir root location: /tmp    [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:78
+2026-08-25T13:34:44.279603Z [info     ] Running command: ['/usr/bin/bash', '-c', "python /opt/airflow/evidence-packets/research/rq1_local/v02_execution_apparatus/scenario_task.py preflight --scenario-id 'rq1l-010' --execution-id 'exec-2555784330015b7fb658'"] [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:80
+2026-08-25T13:34:44.280598Z [info     ] Output:                        [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:92
+2026-08-25T13:34:44.381297Z [info     ] Command exited with return code 1 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:103
+2026-08-25T13:34:44.382461Z [error    ] Task failed with exception     [task] loc=task_runner.py:1356
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/sdk/execution_time/task_runner.py", line 1287, in run
+    result = _execute_task(context=context, ti=ti, log=log)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/sdk/execution_time/task_runner.py", line 1745, in _execute_task
+    result = ctx.run(execute, context=context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/sdk/bases/operator.py", line 443, in wrapper
+    return func(self, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/airflow/.local/lib/python3.12/site-packages/airflow/providers/standard/operators/bash.py", line 226, in execute
+    raise AirflowException(
+airflow.sdk.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.
+2026-08-25T13:34:44.384598Z [info     ] ::group::Post Execute          [task] loc=task_runner.py:1357
+2026-08-25T13:34:44.454348Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a03921-62a1-71fb-99e9-7606e393919a loc=task_instances.py:432 new_state=up_for_retry rows_affected=1 ti_id=01a03921-47de-708c-b9c6-34e1d1926d78
+2026-08-25T13:34:44.477031Z [info     ] ::endgroup::                   [task] loc=task_runner.py:1896
+2026-08-25T13:34:44.505596Z [info     ] [DAG TEST] end task task_id=preflight map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1497
+2026-08-25T13:34:44.530220Z [warning  ] No tasks to run. unrunnable tasks: {<TaskInstance: rq1_local_v02_subject_execution.transform manual__2026-08-25T13:34:37.490953+00:00 [None] ti_id=01a03921-47df-7816-8370-7008ebb70384>, <TaskInstance: rq1_local_v02_subject_execution.preflight manual__2026-08-25T13:34:37.490953+00:00 [up_for_retry] ti_id=01a03921-62e2-7b16-8b83-9beaa612d4f0>} [airflow.sdk.definitions.dag] loc=dag.py:1358
+2026-08-25T13:34:45.563311Z [info     ] [DAG TEST] starting task_id=preflight map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1435
+2026-08-25T13:34:45.563611Z [info     ] [DAG TEST] running task <TaskInstance: rq1_local_v02_subject_execution.preflight manual__2026-08-25T13:34:37.490953+00:00 [TaskInstanceState.SCHEDULED] ti_id=01a03921-62e2-7b16-8b83-9beaa612d4f0> [airflow.sdk.definitions.dag] loc=dag.py:1438
+2026-08-25T13:34:51.358855Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a03921-6849-7337-b638-ce11a7a230e5 hostname=ab5ed63a188c loc=task_instances.py:216 previous_state=queued ti_id=01a03921-62e2-7b16-8b83-9beaa612d4f0
+2026-08-25T13:34:51.361851Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a03921-6849-7337-b638-ce11a7a230e5 loc=task_instances.py:242 rows_affected=1 ti_id=01a03921-62e2-7b16-8b83-9beaa612d4f0
+2026-08-25T13:34:51.407527Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a03921-7e03-71eb-8401-62a39b51637a field_count=3 loc=task_instances.py:828 ti_id=01a03921-62e2-7b16-8b83-9beaa612d4f0
+2026-08-25T13:34:51.425837Z [info     ] ::endgroup::                   [task] loc=task_runner.py:1727
+2026-08-25T13:34:51.426725Z [info     ] Tmp dir root location: /tmp    [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:78
+2026-08-25T13:34:51.427124Z [info     ] Running command: ['/usr/bin/bash', '-c', "python /opt/airflow/evidence-packets/research/rq1_local/v02_execution_apparatus/scenario_task.py preflight --scenario-id 'rq1l-010' --execution-id 'exec-2555784330015b7fb658'"] [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:80
+2026-08-25T13:34:51.428133Z [info     ] Output:                        [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:92
+2026-08-25T13:34:51.539406Z [info     ] Command exited with return code 0 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:103
+2026-08-25T13:34:51.539930Z [info     ] ::group::Post Execute          [task] loc=task_runner.py:1288
+2026-08-25T13:34:51.540262Z [info     ] Pushing xcom                   [task] loc=task_runner.py:1791 ti=RuntimeTaskInstance(id=UUID('01a03921-62e2-7b16-8b83-9beaa612d4f0'), task_id='preflight', dag_id='rq1_local_v02_subject_execution', run_id='manual__2026-08-25T13:34:37.490953+00:00', try_number=2, dag_version_id=UUID('01a038f8-d8fa-7388-a4d8-200e336a8456'), map_index=-1, hostname='ab5ed63a188c', context_carrier=None, task=<Task(BashOperator): preflight>, max_tries=1, start_date=datetime.datetime(2026, 8, 25, 13, 34, 45, 832514, tzinfo=datetime.timezone.utc), end_date=None, state=<TaskInstanceState.RUNNING: 'running'>, is_mapped=False, rendered_map_index=None, sentry_integration='')
+[] []
+2026-08-25T13:34:51.616093Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a03921-7eba-78e2-a757-858218832f79 loc=task_instances.py:432 new_state=success rows_affected=1 ti_id=01a03921-62e2-7b16-8b83-9beaa612d4f0
+2026-08-25T13:34:51.628355Z [info     ] ::endgroup::                   [task] loc=task_runner.py:1896
+2026-08-25T13:34:51.652006Z [info     ] [DAG TEST] end task task_id=preflight map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1497
+2026-08-25T13:34:51.678785Z [info     ] [DAG TEST] starting task_id=transform map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1435
+2026-08-25T13:34:51.679011Z [info     ] [DAG TEST] running task <TaskInstance: rq1_local_v02_subject_execution.transform manual__2026-08-25T13:34:37.490953+00:00 [TaskInstanceState.SCHEDULED] ti_id=01a03921-47df-7816-8370-7008ebb70384> [airflow.sdk.definitions.dag] loc=dag.py:1438
+2026-08-25T13:34:56.907783Z [info     ] Task started                   [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a03921-8093-765a-b268-7699c5856fee hostname=ab5ed63a188c loc=task_instances.py:216 previous_state=queued ti_id=01a03921-47df-7816-8370-7008ebb70384
+2026-08-25T13:34:56.910613Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a03921-8093-765a-b268-7699c5856fee loc=task_instances.py:242 rows_affected=1 ti_id=01a03921-47df-7816-8370-7008ebb70384
+2026-08-25T13:34:56.952896Z [info     ] Updating RenderedTaskInstanceFields [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a03921-93af-7142-a49c-3cdcb2d8414a field_count=3 loc=task_instances.py:828 ti_id=01a03921-47df-7816-8370-7008ebb70384
+2026-08-25T13:34:56.975699Z [info     ] ::endgroup::                   [task] loc=task_runner.py:1727
+2026-08-25T13:34:56.976771Z [info     ] Tmp dir root location: /tmp    [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:78
+2026-08-25T13:34:56.977087Z [info     ] Running command: ['/usr/bin/bash', '-c', "python /opt/airflow/evidence-packets/research/rq1_local/v02_execution_apparatus/scenario_task.py dbt --scenario-id 'rq1l-010' --execution-id 'exec-2555784330015b7fb658' --subject-host 'rq1-subject-exec-2555784330015b7fb658'"] [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:80
+2026-08-25T13:34:56.977952Z [info     ] Output:                        [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:92
+2026-08-25T13:35:08.525248Z [info     ] Command exited with return code 0 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:103
+2026-08-25T13:35:08.526005Z [info     ] ::group::Post Execute          [task] loc=task_runner.py:1288
+2026-08-25T13:35:08.526284Z [info     ] Pushing xcom                   [task] loc=task_runner.py:1791 ti=RuntimeTaskInstance(id=UUID('01a03921-47df-7816-8370-7008ebb70384'), task_id='transform', dag_id='rq1_local_v02_subject_execution', run_id='manual__2026-08-25T13:34:37.490953+00:00', try_number=1, dag_version_id=UUID('01a038f8-d8fa-7388-a4d8-200e336a8456'), map_index=-1, hostname='ab5ed63a188c', context_carrier=None, task=<Task(BashOperator): transform>, max_tries=0, start_date=datetime.datetime(2026, 8, 25, 13, 34, 52, 50270, tzinfo=datetime.timezone.utc), end_date=None, state=<TaskInstanceState.RUNNING: 'running'>, is_mapped=False, rendered_map_index=None, sentry_integration='')
+[] []
+2026-08-25T13:35:08.586761Z [info     ] Task instance state updated    [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a03921-c10a-7a28-8712-70c024fe96bd loc=task_instances.py:432 new_state=success rows_affected=1 ti_id=01a03921-47df-7816-8370-7008ebb70384
+2026-08-25T13:35:08.597458Z [info     ] ::endgroup::                   [task] loc=task_runner.py:1896
+2026-08-25T13:35:08.616304Z [info     ] [DAG TEST] end task task_id=transform map_index=-1 [airflow.sdk.definitions.dag] loc=dag.py:1497
+2026-08-25T13:35:08.624698Z [info     ] Marking run <DagRun rq1_local_v02_subject_execution @ 2026-08-25 13:34:28+00:00: manual__2026-08-25T13:34:37.490953+00:00, state:running, queued_at: None. run_type: manual> successful [airflow.models.dagrun.DagRun] loc=dagrun.py:1165
+2026-08-25T13:35:08.626420Z [info     ] DagRun Finished: dag_id=rq1_local_v02_subject_execution, logical_date=2026-08-25 13:34:28+00:00, run_id=manual__2026-08-25T13:34:37.490953+00:00, run_start_date=2026-08-25 13:34:28+00:00, run_end_date=2026-08-25 13:35:08.624938+00:00, run_duration=40.624938, state=success, run_type=manual, data_interval_start=2026-08-25 13:34:28+00:00, data_interval_end=2026-08-25 13:34:28+00:00, [airflow.models.dagrun.DagRun] loc=dagrun.py:1231

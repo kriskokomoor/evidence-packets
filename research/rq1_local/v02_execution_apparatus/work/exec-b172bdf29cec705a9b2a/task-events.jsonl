@@ -1,0 +1,2 @@
+{"state": "success", "task_id": "preflight"}
+{"returncode": 0, "state": "success", "task_id": "transform"}

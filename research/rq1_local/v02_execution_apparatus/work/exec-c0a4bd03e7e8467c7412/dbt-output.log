@@ -1,0 +1,25 @@
+[0m13:05:45  Running with dbt=1.11.5
+[0m13:05:45  [[33mWARNING[0m]: Deprecated functionality
+The `target-path` config in `dbt_project.yml` has been deprecated, and will no
+longer be supported in a future version of dbt-core. If you wish to write dbt
+artifacts to a custom directory, please use the --target-path CLI flag or
+DBT_TARGET_PATH env var instead.
+[0m13:05:46  Registered adapter: postgres=1.10.0
+[0m13:05:46  Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m13:05:51  Found 1 model, 3 data tests, 1 source, 475 macros
+[0m13:05:51  
+[0m13:05:51  Concurrency: 1 threads (target='subject')
+[0m13:05:51  
+[0m13:05:51  
+[0m13:05:51  Finished running  in 0 hours 0 minutes and 0.17 seconds (0.17s).
+[0m13:05:51  Encountered an error:
+Database Error
+  could not translate host name "rq1-subject-exec-c0a4bd03e7e8467c7412" to address: Temporary failure in name resolution
+  
+[0m13:05:51  [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- ConfigTargetPathDeprecation: 1 occurrence
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.

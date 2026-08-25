@@ -1,0 +1,22 @@
+{
+  "airflow": {
+    "container_image_id": "sha256:68d88105a9c0901fd74b13e8a38b4f1572c611dc5af0e3c4b4458c5da5aaecfe",
+    "container_image_name": "airflow-airflow-worker",
+    "version": "3.2.2"
+  },
+  "database_setup_identity": "fresh ephemeral PostgreSQL container per pair; fixed setup_sql mapping in pinned subject_apparatus.py",
+  "dbt": {
+    "core_version": "1.11.5",
+    "postgres_adapter_version": "1.10.0",
+    "threads": 1
+  },
+  "local_only": true,
+  "postgresql": {
+    "container_image": "postgres:16.2-alpine3.19",
+    "container_image_id": "sha256:9a510ccf1de48ea42deda2ba725003ee6afe292ee768d7af30051eefdc2e0572",
+    "version": "16.2"
+  },
+  "prior_frozen_repository_commit": "7579364120859cb6090199299ec1570da47904ec",
+  "prior_frozen_repository_tree": "7b042fedd40183ecbe96f5ffde590fd255a48ab8",
+  "schema_version": "rq1-local-reference-stack-v0.2.1"
+}

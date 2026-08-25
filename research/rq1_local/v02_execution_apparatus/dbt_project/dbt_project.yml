@@ -1,0 +1,10 @@
+name: rq1_local_subject
+version: 1.0.0
+config-version: 2
+profile: rq1_local_subject
+model-paths: ["models"]
+target-path: "{{ env_var('RQ1_TARGET_PATH') }}"
+clean-targets: ["{{ env_var('RQ1_TARGET_PATH') }}"]
+models:
+  rq1_local_subject:
+    +materialized: table

@@ -1,0 +1,11 @@
+{
+  "classification": "FROZEN CANDIDATE FAILED PRE-INFERENCE",
+  "comparative_outcomes_observed": "none",
+  "completed_diagnostic_requests": 0,
+  "freeze_attestation_commit": "6fb01836fc4699a3ae83e8529ea66f2fcde1a862",
+  "formal_status_commit": "7579364120859cb6090199299ec1570da47904ec",
+  "reason": "missing subject-execution binding apparatus",
+  "schema_version": "rq1-local-prior-freeze-failure-v0.2.1",
+  "study_content_commit": "353443c62aacb61a0bb15a4a63c65624a89a6a4a",
+  "study_result": false
+}

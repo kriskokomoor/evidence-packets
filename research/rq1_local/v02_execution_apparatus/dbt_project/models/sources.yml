@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: subject_source
+    schema: study_input
+    tables:
+      - name: observations
+models:
+  - name: subject_model
+    columns:
+      - name: record_id
+        data_tests:
+          - unique
+          - not_null
+      - name: required_value
+        data_tests:
+          - not_null

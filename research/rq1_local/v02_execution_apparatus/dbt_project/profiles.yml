@@ -1,0 +1,14 @@
+rq1_local_subject:
+  target: subject
+  outputs:
+    subject:
+      type: postgres
+      host: "{{ env_var('RQ1_SUBJECT_HOST') }}"
+      port: 5432
+      user: "{{ env_var('RQ1_SUBJECT_USER', 'rq1_subject') }}"
+      password: "{{ env_var('RQ1_SUBJECT_PASSWORD', 'rq1-local-only') }}"
+      dbname: rq1_subject
+      schema: study_output
+      threads: 1
+      connect_timeout: 3
+      retries: 0
