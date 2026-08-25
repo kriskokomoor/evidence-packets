@@ -1,0 +1,16 @@
+{
+  "treatment": "packet",
+  "input_tokens": 5256,
+  "output_tokens": 321,
+  "wall_seconds": 523.434835994,
+  "prompt_ms": 356544.844,
+  "predicted_ms": 166413.322,
+  "prompt_tokens_per_second": 14.741483682765022,
+  "generation_tokens_per_second": 1.9229229736787539,
+  "parse_status": "valid",
+  "schema_valid": true,
+  "repair_attempts": 0,
+  "diagnostic_correct": true,
+  "grounding_matches": 2,
+  "raw_output": "{\n  \"classification\": \"dbt SQL/execution failure\",\n  \"confidence\": 0.98,\n  \"abstain\": false,\n  \"important_alternative\": \"missing PostgreSQL relation\",\n  \"supporting_observations\": [\n    \"The dbt run result explicitly reports a 'syntax error at or near FROM' in the compiled SQL code for model 'customer_daily' (fact-0063).\",\n    \"The compiled SQL code contains a duplicate 'FROM' keyword: 'from from raw.customer_events' (fact-0025).\",\n    \"The dbt task state is 'failed' with a return code of 1 (fact-0017, fact-0020, fact-0021).\",\n    \"The PostgreSQL relation 'customer_daily' in schema 'analytics' does not exist (fact-0073), but this is a consequence of the compilation failure, not the root cause.\",\n    \"The source relation 'customer_events' exists in the database (fact-0083), confirming the data source is available.\"\n  ],\n  \"reasoning_summary\": \"The evidence indicates a syntax error within the dbt compilation process where the generated SQL contains a duplicate 'FROM' keyword. While the target table does not exist in PostgreSQL, the error occurs during the SQL generation phase, preventing the execution from ever attempting to query the database. Therefore, the primary condition is a dbt SQL failure, not a missing relation.\"\n}"
+}

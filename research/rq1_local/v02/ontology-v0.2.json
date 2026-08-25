@@ -1,0 +1,18 @@
+{
+  "version": "rq1-local-causal-ontology-v0.2",
+  "mapping": {
+    "nominal-execution": {"execution_outcome": "nominal-execution", "root_cause": "none-identified"},
+    "relation-absence": {"execution_outcome": "dbt-sql-execution-failure", "root_cause": "missing-postgresql-relation"},
+    "database-unavailable": {"execution_outcome": "dbt-sql-execution-failure", "root_cause": "database-unavailable"},
+    "invalid-sql": {"execution_outcome": "dbt-sql-execution-failure", "root_cause": "invalid-sql"},
+    "upstream-schema-change": {"execution_outcome": "dbt-sql-execution-failure", "root_cause": "source-schema-incompatibility"},
+    "data-quality-null": {"execution_outcome": "dbt-test-failure", "root_cause": "source-data-null-anomaly"},
+    "data-quality-unique": {"execution_outcome": "dbt-test-failure", "root_cause": "source-data-uniqueness-anomaly"},
+    "orchestration-preflight-stop": {"execution_outcome": "not-executed", "root_cause": "orchestration-preflight-stop"},
+    "execution-time-limit": {"execution_outcome": "dbt-sql-execution-failure", "root_cause": "execution-time-limit"},
+    "transient-retry-recovery": {"execution_outcome": "nominal-execution", "root_cause": "transient-failure-recovered"},
+    "numeric-computation-error": {"execution_outcome": "dbt-sql-execution-failure", "root_cause": "numeric-computation-error"},
+    "permission-denied": {"execution_outcome": "dbt-sql-execution-failure", "root_cause": "permission-denied"}
+  },
+  "causal_chain_rule": "Outcome records terminal execution manifestation. Root cause records the deepest supported causal condition. Intermediate failures do not replace a supported deeper cause. Unsupported depth requires abstention, never inference from scenario identity."
+}

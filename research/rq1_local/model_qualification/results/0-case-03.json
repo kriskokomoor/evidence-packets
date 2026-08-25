@@ -1,0 +1,15 @@
+{
+  "case_id": "case-03",
+  "input_tokens": 5334,
+  "output_tokens": 256,
+  "elapsed_wall_seconds": 177.05742097692564,
+  "output_status": "malformed",
+  "structured_output_valid": false,
+  "schema_repair_required": false,
+  "diagnostic_correct": false,
+  "grounding_quality": "poor",
+  "legitimate_support": false,
+  "major_unsupported_claim": false,
+  "raw_output": "{\n  \"classification\": \"dbt SQL/execution failure\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"important_alternative\": \"PostgreSQL relation 'customer_events' does not exist\",\n  \"supporting_observations\": [\n    \"The Airflow task log explicitly states: 'Database Error in model customer_daily (models/customer_daily.sql) ... relation \\\"raw.customer_events\\\" does not exist'\",\n    \"The dbt run result confirms this error: 'relation \\\"raw.customer_events\\\" does not exist'\",\n    \"The PostgreSQL catalog observation confirms the absence of the relation: 'pg_class lookup for schema=raw relname=customer_events returned zero rows'\",\n    \"The compiled SQL code attempts to select from 'raw.customer_events', which is a direct reference to the non-existent relation\",\n    \"The Airflow task state record indicates the task failed with an error status (exit status 1)\",\n    \"The execution timeout was 300s, suggesting the failure was not due to a timeout but rather a database object missing\",\n    \"The reference field guide explicitly states: 'An absent database object is reported by PostgreSQL as a relation that does not",
+  "error": null
+}

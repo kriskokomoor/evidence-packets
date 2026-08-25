@@ -1,0 +1,15 @@
+{
+  "case_id": "case-01",
+  "input_tokens": 5291,
+  "output_tokens": 512,
+  "elapsed_wall_seconds": 217.4372212709859,
+  "output_status": "malformed",
+  "structured_output_valid": false,
+  "schema_repair_required": false,
+  "diagnostic_correct": false,
+  "grounding_quality": "poor",
+  "legitimate_support": false,
+  "major_unsupported_claim": false,
+  "raw_output": "",
+  "error": null
+}

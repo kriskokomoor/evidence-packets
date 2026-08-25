@@ -1,0 +1,16 @@
+{
+  "treatment": "conventional",
+  "input_tokens": 2020,
+  "output_tokens": 346,
+  "wall_seconds": 273.9159069369998,
+  "prompt_ms": 128979.039,
+  "predicted_ms": 144524.031,
+  "prompt_tokens_per_second": 15.66145953374641,
+  "generation_tokens_per_second": 2.387146259434184,
+  "parse_status": "valid",
+  "schema_valid": true,
+  "repair_attempts": 0,
+  "diagnostic_correct": true,
+  "grounding_matches": 1,
+  "raw_output": "{\n  \"classification\": \"dbt SQL/execution failure\",\n  \"confidence\": 0.98,\n  \"abstain\": false,\n  \"important_alternative\": \"missing PostgreSQL relation\",\n  \"supporting_observations\": [\n    \"The Airflow task `dbt_build` returned a state of `failed` with a return code of 1.\",\n    \"The dbt run results explicitly report an adapter response code of `error` with the message: `relation raw.customer_events does not exist`.\",\n    \"The PostgreSQL material confirms that the relation `raw.customer_events` does not exist (`exists: false`) in the `qualification` database schema `raw`.\",\n    \"The dbt manifest indicates the model `customer_daily` depends on the source `local_capture.customer_events`.\",\n    \"The compiled code for `customer_daily` attempts to query `raw.customer_events`.\"\n  ],\n  \"reasoning_summary\": \"The evidence clearly indicates a dbt execution failure caused by a missing upstream relation. The Airflow log and task instance show a failed state. The dbt run results provide the specific error message stating the relation `raw.customer_events` does not exist. The PostgreSQL material corroborates this by confirming the non-existence of the `raw.customer_events` relation. While the target model `customer_daily` also does not exist in the database (which is expected before execution), the root cause preventing the build is the missing dependency `raw.customer_events`. The classification is a dbt execution failure because the build process attempted to run and failed due to the missing relation, rather than simply missing the final output table.\"\n}"
+}

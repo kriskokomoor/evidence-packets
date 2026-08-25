@@ -1,0 +1,16 @@
+{
+  "treatment": "packet",
+  "input_tokens": 5536,
+  "output_tokens": 274,
+  "wall_seconds": 634.2228495850002,
+  "prompt_ms": 490512.843,
+  "predicted_ms": 143364.416,
+  "prompt_tokens_per_second": 11.286146895036548,
+  "generation_tokens_per_second": 1.9042382176620452,
+  "parse_status": "valid",
+  "schema_valid": true,
+  "repair_attempts": 0,
+  "diagnostic_correct": true,
+  "grounding_matches": 1,
+  "raw_output": "{\n  \"classification\": \"nominal successful execution\",\n  \"confidence\": 0.98,\n  \"abstain\": false,\n  \"important_alternative\": \"dbt SQL/execution failure\",\n  \"supporting_observations\": [\n    \"The Airflow task `dbt_build` returned a state of `success` with a return code of 0.\",\n    \"The dbt run results indicate a status of `success` with no failures or error messages.\",\n    \"The PostgreSQL relation `qualification.analytics.customer_daily` exists (observation.exists=true) and matches the compiled model schema.\",\n    \"The source relation `qualification.raw.customer_events` also exists and matches the dbt manifest.\",\n    \"The dbt build command completed with PASS=3, WARN=0, ERROR=0, and SKIP=0.\"\n  ],\n  \"reasoning_summary\": \"The evidence confirms a nominal successful execution. The Airflow task state is 'success' with a return code of 0. The dbt run results explicitly show a 'success' status with no failures. Crucially, the PostgreSQL evidence confirms the existence of both the target model (`customer_daily`) and the source table (`customer_events`), validating that the data pipeline executed without generating missing relations or SQL errors.\"\n}"
+}

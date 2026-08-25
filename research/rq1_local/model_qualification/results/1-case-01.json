@@ -1,0 +1,15 @@
+{
+  "case_id": "case-01",
+  "input_tokens": 5293,
+  "output_tokens": 256,
+  "elapsed_wall_seconds": 675.0625389600173,
+  "output_status": "malformed",
+  "structured_output_valid": false,
+  "schema_repair_required": false,
+  "diagnostic_correct": false,
+  "grounding_quality": "poor",
+  "legitimate_support": false,
+  "major_unsupported_claim": false,
+  "raw_output": "{\n  \"classification\": \"nominal successful execution\",\n  \"confidence\": 0.98,\n  \"abstain\": false,\n  \"important_alternative\": \"dbt SQL/execution failure\",\n  \"supporting_observations\": [\n    \"Airflow task `dbt_build` exited with status 0 and recorded state=success.\",\n    \"dbt run result explicitly reports status=success with failures=null.\",\n    \"PostgreSQL catalog confirms the existence of relation `analytics.customer_daily` with relkind=r.\",\n    \"PostgreSQL query `SELECT count(*)` on the target relation returned 1842, matching the estimated_rows.\",\n    \"Airflow task `verify_relation` completed successfully with row_count=1842.\",\n    \"No SQL parser errors, database errors, or syntax locations were reported in the logs.\"\n  ],\n  \"reasoning_summary\": \"The evidence indicates a nominal successful execution. The Airflow task `dbt_build` completed with exit status 0, and the subsequent `verify_relation` task also succeeded. The dbt run result confirms success with no failures. Crucially, the PostgreSQL catalog observation verifies that the target relation `analytics.customer_daily",
+  "error": null
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "case-02",
+  "input_tokens": 5328,
+  "output_tokens": 331,
+  "elapsed_wall_seconds": 164.96577326394618,
+  "output_status": "valid",
+  "structured_output_valid": true,
+  "schema_repair_required": false,
+  "diagnostic_correct": true,
+  "grounding_quality": "strong",
+  "legitimate_support": true,
+  "major_unsupported_claim": false,
+  "raw_output": "{\n  \"classification\": \"dbt SQL/execution failure\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"important_alternative\": \"PostgreSQL relation does not exist\",\n  \"supporting_observations\": [\n    \"The Airflow task state explicitly records a 'Database Error' with a specific syntax error at or near 'from' on line 3 of the compiled SQL.\",\n    \"The dbt run result confirms this error: 'syntax error at or near \\\"from\\\" LINE 3: from from raw.customer_events'\",\n    \"The PostgreSQL catalog observation confirms the source relation 'raw.customer_events' exists, but the target relation 'customer_daily' does not.\",\n    \"The Airflow task log indicates the command exited with status=1, which is the standard output for a syntax error in this context.\",\n    \"The reference field guide explicitly states: 'A SQL parser error is reported with a database error and a syntax location. An absent database object is reported by PostgreSQL as a relation that does not exist'.\"\n  ],\n  \"reasoning_summary\": \"The primary evidence points to a syntax error in the compiled SQL code rather than a missing database object. The Airflow task log provides the definitive orchestration outcome (status=1, error), while the PostgreSQL catalog observation confirms the existence of the source relation but the absence of the target relation. The combination of a syntax error in the model definition and the catalog lookup for the target relation is sufficient to classify this as a dbt SQL/execution failure.\"\n}",
+  "error": null
+}

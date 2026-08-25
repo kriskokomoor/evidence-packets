@@ -1,0 +1,133 @@
+{
+  "token_estimation": "UTF-8 bytes / 4; qualification runner records exact llama.cpp tokens",
+  "historical_example": "research/rq1/qualification/impl-001/run-2/source-artifacts.json",
+  "historical_source_breakdown": [
+    {
+      "source": "airflow",
+      "artifact": "dag-run.log",
+      "bytes": 14205,
+      "approx_tokens_bytes_div_4": 3551,
+      "percent": 3.12,
+      "run_specific": true
+    },
+    {
+      "source": "airflow",
+      "artifact": "dag-run-state.json",
+      "bytes": 145,
+      "approx_tokens_bytes_div_4": 36,
+      "percent": 0.03,
+      "run_specific": true
+    },
+    {
+      "source": "dbt",
+      "artifact": "manifest.json",
+      "bytes": 437732,
+      "approx_tokens_bytes_div_4": 109433,
+      "percent": 96.14,
+      "run_specific": false
+    },
+    {
+      "source": "dbt",
+      "artifact": "run_results.json",
+      "bytes": 3096,
+      "approx_tokens_bytes_div_4": 774,
+      "percent": 0.68,
+      "run_specific": true
+    },
+    {
+      "source": "postgresql",
+      "artifact": "runtime-observation.json",
+      "bytes": 148,
+      "approx_tokens_bytes_div_4": 37,
+      "percent": 0.03,
+      "run_specific": true
+    }
+  ],
+  "historical_materialized_total_bytes": 455326,
+  "qualification_presentations": [
+    {
+      "case_id": "case-01",
+      "treatment": "conventional",
+      "prior_qualification": {
+        "bytes": 28267,
+        "approx_tokens_bytes_div_4": 7067
+      },
+      "new_bounded": {
+        "bytes": 4212,
+        "approx_tokens_bytes_div_4": 1053
+      },
+      "absolute_byte_reduction": 24055,
+      "percent_byte_reduction": 85.1
+    },
+    {
+      "case_id": "case-01",
+      "treatment": "packet",
+      "prior_qualification": {
+        "bytes": 28267,
+        "approx_tokens_bytes_div_4": 7067
+      },
+      "new_bounded": {
+        "bytes": 12573,
+        "approx_tokens_bytes_div_4": 3143
+      },
+      "absolute_byte_reduction": 15694,
+      "percent_byte_reduction": 55.52
+    },
+    {
+      "case_id": "case-02",
+      "treatment": "conventional",
+      "prior_qualification": {
+        "bytes": 28405,
+        "approx_tokens_bytes_div_4": 7101
+      },
+      "new_bounded": {
+        "bytes": 4214,
+        "approx_tokens_bytes_div_4": 1054
+      },
+      "absolute_byte_reduction": 24191,
+      "percent_byte_reduction": 85.16
+    },
+    {
+      "case_id": "case-02",
+      "treatment": "packet",
+      "prior_qualification": {
+        "bytes": 28405,
+        "approx_tokens_bytes_div_4": 7101
+      },
+      "new_bounded": {
+        "bytes": 12016,
+        "approx_tokens_bytes_div_4": 3004
+      },
+      "absolute_byte_reduction": 16389,
+      "percent_byte_reduction": 57.7
+    },
+    {
+      "case_id": "case-03",
+      "treatment": "conventional",
+      "prior_qualification": {
+        "bytes": 28433,
+        "approx_tokens_bytes_div_4": 7108
+      },
+      "new_bounded": {
+        "bytes": 4135,
+        "approx_tokens_bytes_div_4": 1034
+      },
+      "absolute_byte_reduction": 24298,
+      "percent_byte_reduction": 85.46
+    },
+    {
+      "case_id": "case-03",
+      "treatment": "packet",
+      "prior_qualification": {
+        "bytes": 28433,
+        "approx_tokens_bytes_div_4": 7108
+      },
+      "new_bounded": {
+        "bytes": 11937,
+        "approx_tokens_bytes_div_4": 2984
+      },
+      "absolute_byte_reduction": 16496,
+      "percent_byte_reduction": 58.02
+    }
+  ]
+}

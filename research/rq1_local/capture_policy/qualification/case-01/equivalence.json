@@ -1,0 +1,12 @@
+{
+  "capture_hash_equal": true,
+  "captured_source_datum_count": 98,
+  "equivalence_scope": "bounded captured evidence set",
+  "packet_fact_count": 98,
+  "packet_to_source_coverage": 1.0,
+  "presentation_source_queries": {
+    "conventional": 0,
+    "packet": 0
+  },
+  "source_to_packet_coverage": 1.0
+}

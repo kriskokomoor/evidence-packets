@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["execution_outcome", "root_cause", "confidence", "abstain", "supporting_observations", "reasoning_summary"],
+  "properties": {
+    "execution_outcome": {"enum": ["nominal-execution", "airflow-task-failure", "dbt-sql-execution-failure", "dbt-test-failure", "not-executed"]},
+    "root_cause": {"enum": ["none-identified", "invalid-sql", "missing-postgresql-relation", "database-unavailable", "source-schema-incompatibility", "source-data-null-anomaly", "source-data-uniqueness-anomaly", "orchestration-preflight-stop", "execution-time-limit", "transient-failure-recovered", "numeric-computation-error", "permission-denied"]},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "abstain": {"type": "boolean"},
+    "supporting_observations": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "string"}},
+    "reasoning_summary": {"type": "string"}
+  }
+}

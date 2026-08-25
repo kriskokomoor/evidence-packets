@@ -1,0 +1,4 @@
+{
+  "case_id": "case-02",
+  "intended_condition": "dbt-sql-execution-failure"
+}

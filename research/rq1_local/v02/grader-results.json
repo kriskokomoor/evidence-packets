@@ -1,0 +1,99 @@
+{
+  "grader_version": "rq1-local-grader-v0.2",
+  "free_text_used_for_correctness": false,
+  "cases": [
+    {
+      "qualification_id": "q-a7f3",
+      "expected": {
+        "execution_outcome": "nominal-execution",
+        "root_cause": "none-identified"
+      },
+      "treatments": [
+        {
+          "treatment": "conventional",
+          "schema_valid": true,
+          "execution_outcome_correct": true,
+          "root_cause_correct": true,
+          "contract_correct": true,
+          "grounded": true,
+          "repair_attempts": 0,
+          "timeout": false,
+          "fresh_context": true
+        },
+        {
+          "treatment": "packet",
+          "schema_valid": true,
+          "execution_outcome_correct": true,
+          "root_cause_correct": true,
+          "contract_correct": true,
+          "grounded": true,
+          "repair_attempts": 0,
+          "timeout": false,
+          "fresh_context": true
+        }
+      ]
+    },
+    {
+      "qualification_id": "q-b91c",
+      "expected": {
+        "execution_outcome": "dbt-sql-execution-failure",
+        "root_cause": "invalid-sql"
+      },
+      "treatments": [
+        {
+          "treatment": "conventional",
+          "schema_valid": true,
+          "execution_outcome_correct": true,
+          "root_cause_correct": true,
+          "contract_correct": true,
+          "grounded": true,
+          "repair_attempts": 0,
+          "timeout": false,
+          "fresh_context": true
+        },
+        {
+          "treatment": "packet",
+          "schema_valid": true,
+          "execution_outcome_correct": true,
+          "root_cause_correct": true,
+          "contract_correct": true,
+          "grounded": true,
+          "repair_attempts": 0,
+          "timeout": false,
+          "fresh_context": true
+        }
+      ]
+    },
+    {
+      "qualification_id": "q-c28d",
+      "expected": {
+        "execution_outcome": "dbt-sql-execution-failure",
+        "root_cause": "missing-postgresql-relation"
+      },
+      "treatments": [
+        {
+          "treatment": "conventional",
+          "schema_valid": true,
+          "execution_outcome_correct": true,
+          "root_cause_correct": true,
+          "contract_correct": true,
+          "grounded": true,
+          "repair_attempts": 0,
+          "timeout": false,
+          "fresh_context": true
+        },
+        {
+          "treatment": "packet",
+          "schema_valid": true,
+          "execution_outcome_correct": true,
+          "root_cause_correct": true,
+          "contract_correct": true,
+          "grounded": true,
+          "repair_attempts": 0,
+          "timeout": false,
+          "fresh_context": true
+        }
+      ]
+    }
+  ]
+}

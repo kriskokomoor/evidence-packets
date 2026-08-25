@@ -1,0 +1,18 @@
+{
+  "treatment": "packet",
+  "input_tokens": 4091,
+  "output_tokens": 260,
+  "wall_seconds": 404.60105988599753,
+  "prompt_tokens_per_second": 14.793406569651692,
+  "generation_tokens_per_second": 2.0276711823817264,
+  "schema_valid": true,
+  "parse_status": "valid",
+  "repair_attempts": 0,
+  "timeout": false,
+  "fresh_context": true,
+  "grounded": true,
+  "execution_outcome_correct": true,
+  "root_cause_correct": true,
+  "contract_correct": true,
+  "raw_output": "{\n  \"execution_outcome\": \"dbt-sql-execution-failure\",\n  \"root_cause\": \"invalid-sql\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow task log explicitly reports: 'Database Error: syntax error at or near FROM; compiled SQL contains FROM FROM'\",\n    \"DBT run results confirm status 'error' with message: 'syntax error at or near FROM; compiled SQL contains FROM FROM'\",\n    \"DBT manifest slice reveals the compiled code for model `customer_daily` is: 'select ... from from raw.customer_events ...'\",\n    \"The SQL contains a duplicate 'FROM' keyword, which is a syntax error preventing execution.\"\n  ],\n  \"reasoning_summary\": \"The execution failed because the generated SQL for the `customer_daily` model contains a syntax error ('FROM FROM'). The DBT manifest shows the compiled code explicitly includes 'from from', indicating an invalid SQL statement was constructed, likely due to a macro or Jinja template rendering issue where 'FROM' was duplicated. The database and source data were available, but the query could not be parsed.\"\n}"
+}

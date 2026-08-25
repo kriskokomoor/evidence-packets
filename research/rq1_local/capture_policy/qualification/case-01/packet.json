@@ -1,0 +1,496 @@
+{
+  "capture_hash": "7aedf5721ee49434284123fd5121b5643e5269ecd6eb3d5cb09b99d60e62a27e",
+  "facts": [
+    {
+      "fact_id": "fact-0001",
+      "source_path": "$.evidence.airflow_log.byte_limit",
+      "value": 32768
+    },
+    {
+      "fact_id": "fact-0002",
+      "source_path": "$.evidence.airflow_log.captured_byte_count",
+      "value": 630
+    },
+    {
+      "fact_id": "fact-0003",
+      "source_path": "$.evidence.airflow_log.captured_line_count",
+      "value": 4
+    },
+    {
+      "fact_id": "fact-0004",
+      "source_path": "$.evidence.airflow_log.content",
+      "value": "2026-08-24T12:00:00Z run_id=local-capture-qualification-2026-08-24-case-01 task_id=dbt_build try_number=1 state=running command='dbt build --select customer_daily --target qualification'\n2026-08-24T12:00:01Z run_id=local-capture-qualification-2026-08-24-case-01 task_id=dbt_build try_number=1 Found 1 model, 2 tests\n2026-08-24T12:00:02Z run_id=local-capture-qualification-2026-08-24-case-01 task_id=dbt_build try_number=1 Completed successfully PASS=3 WARN=0 ERROR=0 SKIP=0 TOTAL=3\n2026-08-24T12:00:03Z run_id=local-capture-qualification-2026-08-24-case-01 task_id=dbt_build try_number=1 command exited returncode=0 state=success\n"
+    },
+    {
+      "fact_id": "fact-0005",
+      "source_path": "$.evidence.airflow_log.line_limit",
+      "value": 400
+    },
+    {
+      "fact_id": "fact-0006",
+      "source_path": "$.evidence.airflow_log.log_truncated",
+      "value": false
+    },
+    {
+      "fact_id": "fact-0007",
+      "source_path": "$.evidence.airflow_log.matching_line_count",
+      "value": 4
+    },
+    {
+      "fact_id": "fact-0008",
+      "source_path": "$.evidence.airflow_log.original_byte_count",
+      "value": 5580
+    },
+    {
+      "fact_id": "fact-0009",
+      "source_path": "$.evidence.airflow_log.run_id",
+      "value": "local-capture-qualification-2026-08-24-case-01"
+    },
+    {
+      "fact_id": "fact-0010",
+      "source_path": "$.evidence.airflow_log.selection",
+      "value": "exact run-id match within run start/end plus fixed 60-second margins"
+    },
+    {
+      "fact_id": "fact-0011",
+      "source_path": "$.evidence.airflow_log.window_after_seconds",
+      "value": 60
+    },
+    {
+      "fact_id": "fact-0012",
+      "source_path": "$.evidence.airflow_log.window_before_seconds",
+      "value": 60
+    },
+    {
+      "fact_id": "fact-0013",
+      "source_path": "$.evidence.airflow_run.dag_id",
+      "value": "local_capture_qualification"
+    },
+    {
+      "fact_id": "fact-0014",
+      "source_path": "$.evidence.airflow_run.end_date",
+      "value": "2026-08-24T12:00:06Z"
+    },
+    {
+      "fact_id": "fact-0015",
+      "source_path": "$.evidence.airflow_run.run_id",
+      "value": "local-capture-qualification-2026-08-24-case-01"
+    },
+    {
+      "fact_id": "fact-0016",
+      "source_path": "$.evidence.airflow_run.start_date",
+      "value": "2026-08-24T12:00:00Z"
+    },
+    {
+      "fact_id": "fact-0017",
+      "source_path": "$.evidence.airflow_run.state",
+      "value": "success"
+    },
+    {
+      "fact_id": "fact-0018",
+      "source_path": "$.evidence.airflow_task_instances[0].duration_seconds",
+      "value": 6
+    },
+    {
+      "fact_id": "fact-0019",
+      "source_path": "$.evidence.airflow_task_instances[0].max_tries",
+      "value": 0
+    },
+    {
+      "fact_id": "fact-0020",
+      "source_path": "$.evidence.airflow_task_instances[0].returncode",
+      "value": 0
+    },
+    {
+      "fact_id": "fact-0021",
+      "source_path": "$.evidence.airflow_task_instances[0].state",
+      "value": "success"
+    },
+    {
+      "fact_id": "fact-0022",
+      "source_path": "$.evidence.airflow_task_instances[0].task_id",
+      "value": "dbt_build"
+    },
+    {
+      "fact_id": "fact-0023",
+      "source_path": "$.evidence.airflow_task_instances[0].try_number",
+      "value": 1
+    },
+    {
+      "fact_id": "fact-0024",
+      "source_path": "$.evidence.dbt_manifest_slice.child_depth",
+      "value": 0
+    },
+    {
+      "fact_id": "fact-0025",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.model.local_capture.customer_daily.compiled_code",
+      "value": "select customer_id, date_trunc('day', event_at) event_day, count(*) event_count from raw.customer_events group by 1, 2"
+    },
+    {
+      "fact_id": "fact-0026",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.model.local_capture.customer_daily.compiled_path",
+      "value": "target/compiled/local_capture/models/customer_daily.sql"
+    },
+    {
+      "fact_id": "fact-0027",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.model.local_capture.customer_daily.config.materialized",
+      "value": "table"
+    },
+    {
+      "fact_id": "fact-0028",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.model.local_capture.customer_daily.database",
+      "value": "qualification"
+    },
+    {
+      "fact_id": "fact-0029",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.model.local_capture.customer_daily.depends_on.nodes[0]",
+      "value": "source.local_capture.customer_events"
+    },
+    {
+      "fact_id": "fact-0030",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.model.local_capture.customer_daily.identifier",
+      "value": "customer_daily"
+    },
+    {
+      "fact_id": "fact-0031",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.model.local_capture.customer_daily.name",
+      "value": "customer_daily"
+    },
+    {
+      "fact_id": "fact-0032",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.model.local_capture.customer_daily.original_file_path",
+      "value": "models/customer_daily.sql"
+    },
+    {
+      "fact_id": "fact-0033",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.model.local_capture.customer_daily.resource_type",
+      "value": "model"
+    },
+    {
+      "fact_id": "fact-0034",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.model.local_capture.customer_daily.schema",
+      "value": "analytics"
+    },
+    {
+      "fact_id": "fact-0035",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.model.local_capture.customer_daily.unique_id",
+      "value": "model.local_capture.customer_daily"
+    },
+    {
+      "fact_id": "fact-0036",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.source.local_capture.customer_events.columns.customer_id.data_type",
+      "value": "bigint"
+    },
+    {
+      "fact_id": "fact-0037",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.source.local_capture.customer_events.columns.customer_id.name",
+      "value": "customer_id"
+    },
+    {
+      "fact_id": "fact-0038",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.source.local_capture.customer_events.columns.event_at.data_type",
+      "value": "timestamp"
+    },
+    {
+      "fact_id": "fact-0039",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.source.local_capture.customer_events.columns.event_at.name",
+      "value": "event_at"
+    },
+    {
+      "fact_id": "fact-0040",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.source.local_capture.customer_events.database",
+      "value": "qualification"
+    },
+    {
+      "fact_id": "fact-0041",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.source.local_capture.customer_events.identifier",
+      "value": "customer_events"
+    },
+    {
+      "fact_id": "fact-0042",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.source.local_capture.customer_events.name",
+      "value": "customer_events"
+    },
+    {
+      "fact_id": "fact-0043",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.source.local_capture.customer_events.resource_type",
+      "value": "source"
+    },
+    {
+      "fact_id": "fact-0044",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.source.local_capture.customer_events.schema",
+      "value": "raw"
+    },
+    {
+      "fact_id": "fact-0045",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.source.local_capture.customer_events.source_name",
+      "value": "raw"
+    },
+    {
+      "fact_id": "fact-0046",
+      "source_path": "$.evidence.dbt_manifest_slice.entries.source.local_capture.customer_events.unique_id",
+      "value": "source.local_capture.customer_events"
+    },
+    {
+      "fact_id": "fact-0047",
+      "source_path": "$.evidence.dbt_manifest_slice.executed_unique_ids[0]",
+      "value": "model.local_capture.customer_daily"
+    },
+    {
+      "fact_id": "fact-0048",
+      "source_path": "$.evidence.dbt_manifest_slice.metadata.dbt_schema_version",
+      "value": "https://schemas.getdbt.com/dbt/manifest/v12.json"
+    },
+    {
+      "fact_id": "fact-0049",
+      "source_path": "$.evidence.dbt_manifest_slice.metadata.dbt_version",
+      "value": "1.11.5"
+    },
+    {
+      "fact_id": "fact-0050",
+      "source_path": "$.evidence.dbt_manifest_slice.metadata.project_name",
+      "value": "local_capture_qualification"
+    },
+    {
+      "fact_id": "fact-0051",
+      "source_path": "$.evidence.dbt_manifest_slice.parent_depth",
+      "value": 1
+    },
+    {
+      "fact_id": "fact-0052",
+      "source_path": "$.evidence.dbt_run_results.args.select[0]",
+      "value": "customer_daily"
+    },
+    {
+      "fact_id": "fact-0053",
+      "source_path": "$.evidence.dbt_run_results.args.target",
+      "value": "qualification"
+    },
+    {
+      "fact_id": "fact-0054",
+      "source_path": "$.evidence.dbt_run_results.args.which",
+      "value": "build"
+    },
+    {
+      "fact_id": "fact-0055",
+      "source_path": "$.evidence.dbt_run_results.elapsed_time",
+      "value": 4.2
+    },
+    {
+      "fact_id": "fact-0056",
+      "source_path": "$.evidence.dbt_run_results.metadata.dbt_schema_version",
+      "value": "https://schemas.getdbt.com/dbt/run-results/v6.json"
+    },
+    {
+      "fact_id": "fact-0057",
+      "source_path": "$.evidence.dbt_run_results.metadata.dbt_version",
+      "value": "1.11.5"
+    },
+    {
+      "fact_id": "fact-0058",
+      "source_path": "$.evidence.dbt_run_results.metadata.invocation_id",
+      "value": "local-capture-qualification-2026-08-24-case-01"
+    },
+    {
+      "fact_id": "fact-0059",
+      "source_path": "$.evidence.dbt_run_results.results[0].adapter_response.code",
+      "value": "success"
+    },
+    {
+      "fact_id": "fact-0060",
+      "source_path": "$.evidence.dbt_run_results.results[0].adapter_response.rows_affected",
+      "value": 1842
+    },
+    {
+      "fact_id": "fact-0061",
+      "source_path": "$.evidence.dbt_run_results.results[0].execution_time",
+      "value": 2.81
+    },
+    {
+      "fact_id": "fact-0062",
+      "source_path": "$.evidence.dbt_run_results.results[0].failures",
+      "value": null
+    },
+    {
+      "fact_id": "fact-0063",
+      "source_path": "$.evidence.dbt_run_results.results[0].message",
+      "value": null
+    },
+    {
+      "fact_id": "fact-0064",
+      "source_path": "$.evidence.dbt_run_results.results[0].status",
+      "value": "success"
+    },
+    {
+      "fact_id": "fact-0065",
+      "source_path": "$.evidence.dbt_run_results.results[0].timing[0].completed_at",
+      "value": "2026-08-24T12:00:02Z"
+    },
+    {
+      "fact_id": "fact-0066",
+      "source_path": "$.evidence.dbt_run_results.results[0].timing[0].name",
+      "value": "compile"
+    },
+    {
+      "fact_id": "fact-0067",
+      "source_path": "$.evidence.dbt_run_results.results[0].timing[0].started_at",
+      "value": "2026-08-24T12:00:01Z"
+    },
+    {
+      "fact_id": "fact-0068",
+      "source_path": "$.evidence.dbt_run_results.results[0].timing[1].completed_at",
+      "value": "2026-08-24T12:00:04Z"
+    },
+    {
+      "fact_id": "fact-0069",
+      "source_path": "$.evidence.dbt_run_results.results[0].timing[1].name",
+      "value": "execute"
+    },
+    {
+      "fact_id": "fact-0070",
+      "source_path": "$.evidence.dbt_run_results.results[0].timing[1].started_at",
+      "value": "2026-08-24T12:00:02Z"
+    },
+    {
+      "fact_id": "fact-0071",
+      "source_path": "$.evidence.dbt_run_results.results[0].unique_id",
+      "value": "model.local_capture.customer_daily"
+    },
+    {
+      "fact_id": "fact-0072",
+      "source_path": "$.evidence.postgresql[0].observation.catalog_lookup_rows",
+      "value": 1
+    },
+    {
+      "fact_id": "fact-0073",
+      "source_path": "$.evidence.postgresql[0].observation.columns[0].name",
+      "value": "customer_id"
+    },
+    {
+      "fact_id": "fact-0074",
+      "source_path": "$.evidence.postgresql[0].observation.columns[0].type",
+      "value": "bigint"
+    },
+    {
+      "fact_id": "fact-0075",
+      "source_path": "$.evidence.postgresql[0].observation.columns[1].name",
+      "value": "event_day"
+    },
+    {
+      "fact_id": "fact-0076",
+      "source_path": "$.evidence.postgresql[0].observation.columns[1].type",
+      "value": "timestamp without time zone"
+    },
+    {
+      "fact_id": "fact-0077",
+      "source_path": "$.evidence.postgresql[0].observation.columns[2].name",
+      "value": "event_count"
+    },
+    {
+      "fact_id": "fact-0078",
+      "source_path": "$.evidence.postgresql[0].observation.columns[2].type",
+      "value": "bigint"
+    },
+    {
+      "fact_id": "fact-0079",
+      "source_path": "$.evidence.postgresql[0].observation.exists",
+      "value": true
+    },
+    {
+      "fact_id": "fact-0080",
+      "source_path": "$.evidence.postgresql[0].observation.observed_at",
+      "value": "2026-08-24T12:00:06Z"
+    },
+    {
+      "fact_id": "fact-0081",
+      "source_path": "$.evidence.postgresql[0].relation.database",
+      "value": "qualification"
+    },
+    {
+      "fact_id": "fact-0082",
+      "source_path": "$.evidence.postgresql[0].relation.identifier",
+      "value": "customer_daily"
+    },
+    {
+      "fact_id": "fact-0083",
+      "source_path": "$.evidence.postgresql[0].relation.schema",
+      "value": "analytics"
+    },
+    {
+      "fact_id": "fact-0084",
+      "source_path": "$.evidence.postgresql[1].observation.catalog_lookup_rows",
+      "value": 1
+    },
+    {
+      "fact_id": "fact-0085",
+      "source_path": "$.evidence.postgresql[1].observation.columns[0].name",
+      "value": "customer_id"
+    },
+    {
+      "fact_id": "fact-0086",
+      "source_path": "$.evidence.postgresql[1].observation.columns[0].type",
+      "value": "bigint"
+    },
+    {
+      "fact_id": "fact-0087",
+      "source_path": "$.evidence.postgresql[1].observation.columns[1].name",
+      "value": "event_at"
+    },
+    {
+      "fact_id": "fact-0088",
+      "source_path": "$.evidence.postgresql[1].observation.columns[1].type",
+      "value": "timestamp without time zone"
+    },
+    {
+      "fact_id": "fact-0089",
+      "source_path": "$.evidence.postgresql[1].observation.exists",
+      "value": true
+    },
+    {
+      "fact_id": "fact-0090",
+      "source_path": "$.evidence.postgresql[1].observation.observed_at",
+      "value": "2026-08-24T12:00:06Z"
+    },
+    {
+      "fact_id": "fact-0091",
+      "source_path": "$.evidence.postgresql[1].relation.database",
+      "value": "qualification"
+    },
+    {
+      "fact_id": "fact-0092",
+      "source_path": "$.evidence.postgresql[1].relation.identifier",
+      "value": "customer_events"
+    },
+    {
+      "fact_id": "fact-0093",
+      "source_path": "$.evidence.postgresql[1].relation.schema",
+      "value": "raw"
+    },
+    {
+      "fact_id": "fact-0094",
+      "source_path": "$.evidence.runtime_metadata.adapter",
+      "value": "postgres=1.10.0"
+    },
+    {
+      "fact_id": "fact-0095",
+      "source_path": "$.evidence.runtime_metadata.dbt_version",
+      "value": "1.11.5"
+    },
+    {
+      "fact_id": "fact-0096",
+      "source_path": "$.evidence.runtime_metadata.postgres_server_version",
+      "value": "16"
+    },
+    {
+      "fact_id": "fact-0097",
+      "source_path": "$.evidence.runtime_metadata.target",
+      "value": "qualification"
+    },
+    {
+      "fact_id": "fact-0098",
+      "source_path": "$.evidence.runtime_metadata.threads",
+      "value": 1
+    }
+  ],
+  "treatment": "packet"
+}

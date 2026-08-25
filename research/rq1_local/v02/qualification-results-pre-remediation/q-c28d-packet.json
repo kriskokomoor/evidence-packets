@@ -1,0 +1,18 @@
+{
+  "treatment": "packet",
+  "input_tokens": 4092,
+  "output_tokens": 268,
+  "wall_seconds": 403.17347329300173,
+  "prompt_tokens_per_second": 14.84825992762932,
+  "generation_tokens_per_second": 2.0979717115937615,
+  "schema_valid": true,
+  "parse_status": "valid",
+  "repair_attempts": 0,
+  "timeout": false,
+  "fresh_context": true,
+  "grounded": true,
+  "execution_outcome_correct": true,
+  "root_cause_correct": true,
+  "contract_correct": true,
+  "raw_output": "{\n  \"execution_outcome\": \"dbt-sql-execution-failure\",\n  \"root_cause\": \"missing-postgresql-relation\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow task log explicitly states: 'Database Error: relation raw.customer_events does not exist'\",\n    \"PostgreSQL catalog queries for 'qualification.raw.customer_events' returned 0 rows and 'exists': false\",\n    \"DBT execution result status is 'error' with message: 'relation raw.customer_events does not exist'\",\n    \"DBT manifest confirms the model 'customer_daily' depends on source 'customer_events' from schema 'raw'\",\n    \"No evidence of transient failure recovery or preflight orchestration stops; failure occurred during SQL compilation/execution.\"\n  ],\n  \"reasoning_summary\": \"The execution failed because the source table `raw.customer_events` was missing in the PostgreSQL database. This is confirmed by the direct error message from both Airflow and DBT, and verified by PostgreSQL catalog checks which returned false for the existence of the relation. The root cause is the absence of the required source relation, not a schema mismatch or data anomaly.\"\n}"
+}

@@ -1,0 +1,197 @@
+{
+  "canonical_evidence_sha256": "54901e594f842c37108c7e2ad1cce9c434cdd3b1e8e0ead6402a420faf293577",
+  "capture_audit": {
+    "manifest": {
+      "captured_nodes": 4,
+      "content_sha256": "9c39b3b954badf82e4ead95b3528b4bd739919e589f1141f239ebaefc18ddf12",
+      "cycle_handling": "visited unique_id set",
+      "excluded_nodes": 1,
+      "max_depth": 8,
+      "max_nodes": 64,
+      "notices": [],
+      "original_bytes": 5107,
+      "seed_ids": [
+        "model.ops.customer_daily"
+      ],
+      "traversal": "breadth-first sorted upstream until source boundary"
+    }
+  },
+  "capture_decided_at": "2026-08-25T00:00:00Z",
+  "capture_gaps": [],
+  "capture_version": "rq1-local-capture-v0.2-remediation-1",
+  "designation": "LOCAL RQ1 V0.2 QUALIFICATION \u2014 NOT RQ1 STUDY DATA",
+  "evidence": {
+    "airflow": {
+      "dag_run": {
+        "dag_id": "qualification_pipeline",
+        "run_id": "run-8f14e45f",
+        "state": "success"
+      },
+      "task_instances": [
+        {
+          "returncode": 0,
+          "state": "success",
+          "task_id": "dbt_build",
+          "try_number": 1
+        }
+      ],
+      "task_log": {
+        "captured_lines": 4,
+        "content": "2026-08-25T00:00:00Z run_id=run-8f14e45f task=dbt_build state=running\n2026-08-25T00:00:01Z run_id=run-8f14e45f task=dbt_build Found 1 model\n2026-08-25T00:00:02Z run_id=run-8f14e45f task=dbt_build Completed successfully PASS=1 ERROR=0\n2026-08-25T00:00:03Z run_id=run-8f14e45f task=dbt_build returncode=0 state=success\n",
+        "log_truncated": false,
+        "matching_lines": 4,
+        "max_bytes": 32768,
+        "max_lines": 400,
+        "original_bytes": 317,
+        "run_id": "run-8f14e45f"
+      }
+    },
+    "dbt": {
+      "manifest_slice": {
+        "entries": {
+          "model.ops.customer_daily": {
+            "compiled_code": "select customer_id, date_trunc('day', event_at) event_day, count(*) event_count from raw.customer_events group by 1,2",
+            "database": "qualification",
+            "depends_on": {
+              "nodes": [
+                "model.ops.customer_events_int"
+              ]
+            },
+            "identifier": "customer_daily",
+            "name": "customer_daily",
+            "resource_type": "model",
+            "schema": "analytics",
+            "unique_id": "model.ops.customer_daily"
+          },
+          "model.ops.customer_events_int": {
+            "compiled_code": "select * from {{ ref('customer_events_stg') }}",
+            "database": "qualification",
+            "depends_on": {
+              "nodes": [
+                "model.ops.customer_events_stg"
+              ]
+            },
+            "identifier": "customer_events_int",
+            "name": "customer_events_int",
+            "resource_type": "model",
+            "schema": "intermediate",
+            "unique_id": "model.ops.customer_events_int"
+          },
+          "model.ops.customer_events_stg": {
+            "compiled_code": "select * from {{ source('raw','customer_events') }}",
+            "database": "qualification",
+            "depends_on": {
+              "nodes": [
+                "source.ops.customer_events"
+              ]
+            },
+            "identifier": "customer_events_stg",
+            "name": "customer_events_stg",
+            "resource_type": "model",
+            "schema": "staging",
+            "unique_id": "model.ops.customer_events_stg"
+          },
+          "source.ops.customer_events": {
+            "columns": {
+              "customer_id": {
+                "data_type": "bigint"
+              },
+              "event_at": {
+                "data_type": "timestamp"
+              }
+            },
+            "database": "qualification",
+            "depends_on": {
+              "nodes": []
+            },
+            "identifier": "customer_events",
+            "name": "customer_events",
+            "resource_type": "source",
+            "schema": "raw",
+            "unique_id": "source.ops.customer_events"
+          }
+        },
+        "executed_unique_ids": [
+          "model.ops.customer_daily"
+        ],
+        "metadata": {
+          "dbt_version": "1.11.5",
+          "project_name": "qualification"
+        },
+        "traversal_notices": []
+      },
+      "run_results": {
+        "args": {
+          "select": [
+            "customer_daily"
+          ],
+          "target": "qualification",
+          "which": "build"
+        },
+        "metadata": {
+          "dbt_version": "1.11.5",
+          "invocation_id": "run-8f14e45f"
+        },
+        "results": [
+          {
+            "adapter_response": {
+              "rows_affected": 1842
+            },
+            "execution_time": 2.1,
+            "message": null,
+            "status": "success",
+            "unique_id": "model.ops.customer_daily"
+          }
+        ]
+      }
+    },
+    "execution": {
+      "command": "dbt build --select customer_daily --target qualification",
+      "ended_at": "2026-08-25T00:00:06Z",
+      "run_id": "run-8f14e45f",
+      "started_at": "2026-08-25T00:00:00Z"
+    },
+    "postgresql": {
+      "observations": [
+        {
+          "observation": {
+            "catalog_lookup_rows": 1,
+            "exists": true,
+            "observed_at": "2026-08-25T00:00:06Z"
+          },
+          "relation_ref": "qualification.analytics.customer_daily"
+        },
+        {
+          "observation": {
+            "catalog_lookup_rows": 1,
+            "exists": true,
+            "observed_at": "2026-08-25T00:00:06Z"
+          },
+          "relation_ref": "qualification.intermediate.customer_events_int"
+        },
+        {
+          "observation": {
+            "catalog_lookup_rows": 1,
+            "exists": true,
+            "observed_at": "2026-08-25T00:00:06Z"
+          },
+          "relation_ref": "qualification.raw.customer_events"
+        },
+        {
+          "observation": {
+            "catalog_lookup_rows": 1,
+            "exists": true,
+            "observed_at": "2026-08-25T00:00:06Z"
+          },
+          "relation_ref": "qualification.staging.customer_events_stg"
+        }
+      ]
+    },
+    "runtime": {
+      "adapter": "postgres=1.10.0",
+      "dbt": "1.11.5",
+      "postgres": "16",
+      "threads": 1
+    }
+  }
+}

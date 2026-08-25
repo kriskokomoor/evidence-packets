@@ -1,0 +1,15 @@
+{
+  "case_id": "case-01",
+  "input_tokens": 5282,
+  "output_tokens": null,
+  "elapsed_wall_seconds": 900.1051702187397,
+  "output_status": "timeout",
+  "structured_output_valid": false,
+  "schema_repair_required": false,
+  "diagnostic_correct": false,
+  "grounding_quality": "poor",
+  "legitimate_support": false,
+  "major_unsupported_claim": false,
+  "raw_output": "",
+  "error": "timed out"
+}

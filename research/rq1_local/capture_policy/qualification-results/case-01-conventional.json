@@ -1,0 +1,16 @@
+{
+  "treatment": "conventional",
+  "input_tokens": 2094,
+  "output_tokens": 264,
+  "wall_seconds": 305.0366627819999,
+  "prompt_ms": 179034.295,
+  "predicted_ms": 125976.511,
+  "prompt_tokens_per_second": 11.696083144293667,
+  "generation_tokens_per_second": 2.0876907759415566,
+  "parse_status": "valid",
+  "schema_valid": true,
+  "repair_attempts": 0,
+  "diagnostic_correct": true,
+  "grounding_matches": 3,
+  "raw_output": "{\n  \"classification\": \"nominal successful execution\",\n  \"confidence\": 0.98,\n  \"abstain\": false,\n  \"important_alternative\": \"dbt SQL/execution failure\",\n  \"supporting_observations\": [\n    \"The Airflow task `dbt_build` returned `state=success` with `returncode=0`.\",\n    \"The dbt run results indicate `status: success` for the model `model.local_capture.customer_daily` with `rows_affected: 1842`.\",\n    \"The PostgreSQL relation `qualification.analytics.customer_daily` exists and contains the expected columns (`customer_id`, `event_day`, `event_count`).\",\n    \"The source relation `qualification.raw.customer_events` also exists as expected by the model dependencies.\",\n    \"The compiled code matches the SQL logic defined in the manifest.\"\n  ],\n  \"reasoning_summary\": \"The evidence indicates a fully successful pipeline execution. The Airflow DAG and task states confirm success, the dbt run results show no failures and successful row insertion, and the PostgreSQL material confirms the existence of the target table with the correct schema. There is no evidence of missing relations, compilation errors, or execution failures.\"\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "case_id": "case-02",
+  "input_tokens": 5328,
+  "output_tokens": 246,
+  "elapsed_wall_seconds": 634.8524812739342,
+  "output_status": "valid",
+  "structured_output_valid": true,
+  "schema_repair_required": false,
+  "diagnostic_correct": true,
+  "grounding_quality": "strong",
+  "legitimate_support": true,
+  "major_unsupported_claim": false,
+  "raw_output": "{\n  \"classification\": \"dbt SQL/execution failure\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"important_alternative\": \"Missing PostgreSQL relation (specifically a syntax error masking the absence of the source table or a typo in the query)\",\n  \"supporting_observations\": [\n    \"The Airflow task `dbt_build` exited with status=1 and state=failed.\",\n    \"The dbt run result explicitly reports `status=error` with the message `syntax error at or near 'from'`.\",\n    \"The Airflow task log shows a specific error line: `syntax error at or near \"\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t],\"reasoning_summary\": \"The evidence points to a SQL syntax error within the compiled model `customer_daily`. The dbt run result and Airflow logs both confirm a failure state (`status=error`, `exit status=1`) caused by a parser error (`syntax error at or near \"\n    \t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t}",
+  "error": null
+}

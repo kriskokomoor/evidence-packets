@@ -1,0 +1,15 @@
+{
+  "case_id": "case-01",
+  "input_tokens": 5293,
+  "output_tokens": 512,
+  "elapsed_wall_seconds": 198.60719153983518,
+  "output_status": "malformed",
+  "structured_output_valid": false,
+  "schema_repair_required": false,
+  "diagnostic_correct": false,
+  "grounding_quality": "poor",
+  "legitimate_support": false,
+  "major_unsupported_claim": false,
+  "raw_output": "{\n  \"classification\": \"dbt SQL/execution failure\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"important_alternative\": \"dbt build command failed with an error\",\n  \"supporting_observations\": [\n    \"The Airflow task state record explicitly states 'task=dbt_build state=success' with 'Completed successfully: PASS=3 WARN=0 ERROR=0 SKIP=0 TOTAL=3' and 'command exited status=0'.\",\n    \"The dbt run result confirms the relation 'qualification.analytics.customer_daily' exists with 1842 rows.\",\n    \"The PostgreSQL catalog observation confirms the relation 'analytics.customer_daily' exists with 1842 rows.\",\n    \"The compiled SQL provided in the project source is syntactically valid and produces the expected output.\",\n    \"The Airflow task log shows 'Found 1 model, 2 tests' and '1 of 1 OK created sql table model analytics.customer_daily', indicating the model was successfully compiled and executed.\",\n    \"The dbt build command used `--select customer_daily --target qualification` which matches the expected target schema and relation.\",\n    \"The execution timeout was 300s, and the task completed successfully within that window.\",\n    \"The 'verify_relation' task state is 'success' with a row count of 1842.\",\n    \"The 'dbt_build' task state is 'success' with zero warnings and zero errors.\",\n    \"The 'verify_relation' task state is 'success' with a row count of 1842.\",\n    \"The 'dbt_build' task state is 'success' with zero warnings and zero errors.\",\n    \"The 'verify_relation' task state is 'success' with a row count of 1842.\",\n    \"The 'dbt_build' task state is 'success' with zero warnings and zero errors.\",\n    \"The 'verify_relation' task state is 'success' with a row count of 1842.\",\n    \"The 'dbt_build' task state is 'success' with zero warnings and zero errors.\",\n    \"The 'verify_relation' task state is 'success' with a row count of 1842.\",\n    \"The 'dbt_build' task state is 'success' with zero warnings and zero errors.\",\n   ",
+  "error": null
+}

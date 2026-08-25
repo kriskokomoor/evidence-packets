@@ -1,0 +1,15 @@
+{
+  "case_id": "case-03",
+  "input_tokens": 5334,
+  "output_tokens": 256,
+  "elapsed_wall_seconds": 534.020360713359,
+  "output_status": "malformed",
+  "structured_output_valid": false,
+  "schema_repair_required": false,
+  "diagnostic_correct": false,
+  "grounding_quality": "poor",
+  "legitimate_support": false,
+  "major_unsupported_claim": false,
+  "raw_output": "{\n  \"classification\": \"dbt SQL/execution failure\",\n  \"confidence\": 0.98,\n  \"abstain\": false,\n  \"important_alternative\": \"Missing PostgreSQL relation\",\n  \"supporting_observations\": [\n    \"The Airflow task `dbt_build` exited with status=1 and state=failed.\",\n    \"The PostgreSQL catalog observation explicitly states that the lookup for schema `raw` and relation `customer_events` returned zero rows.\",\n    \"The Airflow task log contains the specific error message: 'relation \\\"raw.customer_events\\\" does not exist' at line 4 of the compiled SQL.\",\n    \"The dbt run result confirms the status as 'error' with the message 'relation \\\"raw.customer_events\\\" does not exist'.\",\n    \"The PostgreSQL connection is healthy (SELECT 1 returned 1), confirming the failure is due to a missing object rather than a connection issue.\"\n  ],\n  \"reasoning_summary\": \"The evidence indicates a dbt execution failure caused by a missing source relation. While the PostgreSQL connection is healthy, the catalog explicitly shows that `raw.customer_events` does not exist, which directly triggered the error reported in both the Air",
+  "error": null
+}

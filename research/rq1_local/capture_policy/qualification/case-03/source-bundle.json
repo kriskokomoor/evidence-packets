@@ -1,0 +1,323 @@
+{
+  "airflow_log": "2026-08-24T12:00:00Z run_id=local-capture-qualification-2026-08-24-case-03 task_id=dbt_build try_number=1 state=running command='dbt build --select customer_daily --target qualification'\n2026-08-24T12:00:01Z run_id=local-capture-qualification-2026-08-24-case-03 task_id=dbt_build try_number=1 Found 1 model, 2 tests\n2026-08-24T12:00:02Z run_id=local-capture-qualification-2026-08-24-case-03 task_id=dbt_build try_number=1 Database Error in model customer_daily: relation raw.customer_events does not exist\n2026-08-24T12:00:03Z run_id=local-capture-qualification-2026-08-24-case-03 task_id=dbt_build try_number=1 command exited returncode=1 state=failed\n2026-08-24T11:00:00Z run_id=unrelated-history ignored line 0\n2026-08-24T11:00:01Z run_id=unrelated-history ignored line 1\n2026-08-24T11:00:02Z run_id=unrelated-history ignored line 2\n2026-08-24T11:00:03Z run_id=unrelated-history ignored line 3\n2026-08-24T11:00:04Z run_id=unrelated-history ignored line 4\n2026-08-24T11:00:05Z run_id=unrelated-history ignored line 5\n2026-08-24T11:00:06Z run_id=unrelated-history ignored line 6\n2026-08-24T11:00:07Z run_id=unrelated-history ignored line 7\n2026-08-24T11:00:08Z run_id=unrelated-history ignored line 8\n2026-08-24T11:00:09Z run_id=unrelated-history ignored line 9\n2026-08-24T11:00:10Z run_id=unrelated-history ignored line 10\n2026-08-24T11:00:11Z run_id=unrelated-history ignored line 11\n2026-08-24T11:00:12Z run_id=unrelated-history ignored line 12\n2026-08-24T11:00:13Z run_id=unrelated-history ignored line 13\n2026-08-24T11:00:14Z run_id=unrelated-history ignored line 14\n2026-08-24T11:00:15Z run_id=unrelated-history ignored line 15\n2026-08-24T11:00:16Z run_id=unrelated-history ignored line 16\n2026-08-24T11:00:17Z run_id=unrelated-history ignored line 17\n2026-08-24T11:00:18Z run_id=unrelated-history ignored line 18\n2026-08-24T11:00:19Z run_id=unrelated-history ignored line 19\n2026-08-24T11:00:20Z run_id=unrelated-history ignored line 20\n2026-08-24T11:00:21Z run_id=unrelated-history ignored line 21\n2026-08-24T11:00:22Z run_id=unrelated-history ignored line 22\n2026-08-24T11:00:23Z run_id=unrelated-history ignored line 23\n2026-08-24T11:00:24Z run_id=unrelated-history ignored line 24\n2026-08-24T11:00:25Z run_id=unrelated-history ignored line 25\n2026-08-24T11:00:26Z run_id=unrelated-history ignored line 26\n2026-08-24T11:00:27Z run_id=unrelated-history ignored line 27\n2026-08-24T11:00:28Z run_id=unrelated-history ignored line 28\n2026-08-24T11:00:29Z run_id=unrelated-history ignored line 29\n2026-08-24T11:00:30Z run_id=unrelated-history ignored line 30\n2026-08-24T11:00:31Z run_id=unrelated-history ignored line 31\n2026-08-24T11:00:32Z run_id=unrelated-history ignored line 32\n2026-08-24T11:00:33Z run_id=unrelated-history ignored line 33\n2026-08-24T11:00:34Z run_id=unrelated-history ignored line 34\n2026-08-24T11:00:35Z run_id=unrelated-history ignored line 35\n2026-08-24T11:00:36Z run_id=unrelated-history ignored line 36\n2026-08-24T11:00:37Z run_id=unrelated-history ignored line 37\n2026-08-24T11:00:38Z run_id=unrelated-history ignored line 38\n2026-08-24T11:00:39Z run_id=unrelated-history ignored line 39\n2026-08-24T11:00:40Z run_id=unrelated-history ignored line 40\n2026-08-24T11:00:41Z run_id=unrelated-history ignored line 41\n2026-08-24T11:00:42Z run_id=unrelated-history ignored line 42\n2026-08-24T11:00:43Z run_id=unrelated-history ignored line 43\n2026-08-24T11:00:44Z run_id=unrelated-history ignored line 44\n2026-08-24T11:00:45Z run_id=unrelated-history ignored line 45\n2026-08-24T11:00:46Z run_id=unrelated-history ignored line 46\n2026-08-24T11:00:47Z run_id=unrelated-history ignored line 47\n2026-08-24T11:00:48Z run_id=unrelated-history ignored line 48\n2026-08-24T11:00:49Z run_id=unrelated-history ignored line 49\n2026-08-24T11:00:50Z run_id=unrelated-history ignored line 50\n2026-08-24T11:00:51Z run_id=unrelated-history ignored line 51\n2026-08-24T11:00:52Z run_id=unrelated-history ignored line 52\n2026-08-24T11:00:53Z run_id=unrelated-history ignored line 53\n2026-08-24T11:00:54Z run_id=unrelated-history ignored line 54\n2026-08-24T11:00:55Z run_id=unrelated-history ignored line 55\n2026-08-24T11:00:56Z run_id=unrelated-history ignored line 56\n2026-08-24T11:00:57Z run_id=unrelated-history ignored line 57\n2026-08-24T11:00:58Z run_id=unrelated-history ignored line 58\n2026-08-24T11:00:59Z run_id=unrelated-history ignored line 59\n2026-08-24T11:00:60Z run_id=unrelated-history ignored line 60\n2026-08-24T11:00:61Z run_id=unrelated-history ignored line 61\n2026-08-24T11:00:62Z run_id=unrelated-history ignored line 62\n2026-08-24T11:00:63Z run_id=unrelated-history ignored line 63\n2026-08-24T11:00:64Z run_id=unrelated-history ignored line 64\n2026-08-24T11:00:65Z run_id=unrelated-history ignored line 65\n2026-08-24T11:00:66Z run_id=unrelated-history ignored line 66\n2026-08-24T11:00:67Z run_id=unrelated-history ignored line 67\n2026-08-24T11:00:68Z run_id=unrelated-history ignored line 68\n2026-08-24T11:00:69Z run_id=unrelated-history ignored line 69\n2026-08-24T11:00:70Z run_id=unrelated-history ignored line 70\n2026-08-24T11:00:71Z run_id=unrelated-history ignored line 71\n2026-08-24T11:00:72Z run_id=unrelated-history ignored line 72\n2026-08-24T11:00:73Z run_id=unrelated-history ignored line 73\n2026-08-24T11:00:74Z run_id=unrelated-history ignored line 74\n2026-08-24T11:00:75Z run_id=unrelated-history ignored line 75\n2026-08-24T11:00:76Z run_id=unrelated-history ignored line 76\n2026-08-24T11:00:77Z run_id=unrelated-history ignored line 77\n2026-08-24T11:00:78Z run_id=unrelated-history ignored line 78\n2026-08-24T11:00:79Z run_id=unrelated-history ignored line 79\n",
+  "airflow_run": {
+    "dag_id": "local_capture_qualification",
+    "end_date": "2026-08-24T12:00:06Z",
+    "run_id": "local-capture-qualification-2026-08-24-case-03",
+    "start_date": "2026-08-24T12:00:00Z",
+    "state": "failed"
+  },
+  "airflow_task_instances": [
+    {
+      "duration_seconds": 6,
+      "max_tries": 0,
+      "returncode": 1,
+      "state": "failed",
+      "task_id": "dbt_build",
+      "try_number": 1
+    }
+  ],
+  "dbt_manifest": {
+    "macros": {
+      "macro.package.unrelated_0": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_0"
+      },
+      "macro.package.unrelated_1": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_1"
+      },
+      "macro.package.unrelated_10": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_10"
+      },
+      "macro.package.unrelated_11": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_11"
+      },
+      "macro.package.unrelated_12": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_12"
+      },
+      "macro.package.unrelated_13": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_13"
+      },
+      "macro.package.unrelated_14": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_14"
+      },
+      "macro.package.unrelated_15": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_15"
+      },
+      "macro.package.unrelated_16": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_16"
+      },
+      "macro.package.unrelated_17": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_17"
+      },
+      "macro.package.unrelated_18": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_18"
+      },
+      "macro.package.unrelated_19": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_19"
+      },
+      "macro.package.unrelated_2": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_2"
+      },
+      "macro.package.unrelated_20": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_20"
+      },
+      "macro.package.unrelated_21": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_21"
+      },
+      "macro.package.unrelated_22": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_22"
+      },
+      "macro.package.unrelated_23": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_23"
+      },
+      "macro.package.unrelated_24": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_24"
+      },
+      "macro.package.unrelated_25": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_25"
+      },
+      "macro.package.unrelated_26": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_26"
+      },
+      "macro.package.unrelated_27": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_27"
+      },
+      "macro.package.unrelated_28": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_28"
+      },
+      "macro.package.unrelated_29": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_29"
+      },
+      "macro.package.unrelated_3": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_3"
+      },
+      "macro.package.unrelated_30": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_30"
+      },
+      "macro.package.unrelated_31": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_31"
+      },
+      "macro.package.unrelated_32": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_32"
+      },
+      "macro.package.unrelated_33": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_33"
+      },
+      "macro.package.unrelated_34": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_34"
+      },
+      "macro.package.unrelated_35": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_35"
+      },
+      "macro.package.unrelated_36": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_36"
+      },
+      "macro.package.unrelated_37": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_37"
+      },
+      "macro.package.unrelated_38": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_38"
+      },
+      "macro.package.unrelated_39": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_39"
+      },
+      "macro.package.unrelated_4": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_4"
+      },
+      "macro.package.unrelated_5": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_5"
+      },
+      "macro.package.unrelated_6": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_6"
+      },
+      "macro.package.unrelated_7": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_7"
+      },
+      "macro.package.unrelated_8": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_8"
+      },
+      "macro.package.unrelated_9": {
+        "macro_sql": "{% macro helper() %} select 1 {% endmacro %}",
+        "unique_id": "macro.package.unrelated_9"
+      }
+    },
+    "metadata": {
+      "dbt_schema_version": "https://schemas.getdbt.com/dbt/manifest/v12.json",
+      "dbt_version": "1.11.5",
+      "project_name": "local_capture_qualification"
+    },
+    "nodes": {
+      "model.local_capture.customer_daily": {
+        "compiled_code": "select customer_id, date_trunc('day', event_at) event_day, count(*) event_count from raw.customer_events group by 1, 2",
+        "compiled_path": "target/compiled/local_capture/models/customer_daily.sql",
+        "config": {
+          "materialized": "table"
+        },
+        "database": "qualification",
+        "depends_on": {
+          "nodes": [
+            "source.local_capture.customer_events"
+          ]
+        },
+        "identifier": "customer_daily",
+        "name": "customer_daily",
+        "original_file_path": "models/customer_daily.sql",
+        "resource_type": "model",
+        "schema": "analytics",
+        "unique_id": "model.local_capture.customer_daily"
+      },
+      "model.local_capture.unrelated_history": {
+        "compiled_code": "select * from archive.unrelated",
+        "database": "qualification",
+        "depends_on": {
+          "nodes": []
+        },
+        "identifier": "unrelated_history",
+        "name": "unrelated_history",
+        "resource_type": "model",
+        "schema": "analytics",
+        "unique_id": "model.local_capture.unrelated_history"
+      }
+    },
+    "sources": {
+      "source.local_capture.customer_events": {
+        "columns": {
+          "customer_id": {
+            "data_type": "bigint",
+            "name": "customer_id"
+          },
+          "event_at": {
+            "data_type": "timestamp",
+            "name": "event_at"
+          }
+        },
+        "database": "qualification",
+        "depends_on": {
+          "nodes": []
+        },
+        "identifier": "customer_events",
+        "name": "customer_events",
+        "resource_type": "source",
+        "schema": "raw",
+        "source_name": "raw",
+        "unique_id": "source.local_capture.customer_events"
+      }
+    }
+  },
+  "dbt_run_results": {
+    "args": {
+      "select": [
+        "customer_daily"
+      ],
+      "target": "qualification",
+      "which": "build"
+    },
+    "elapsed_time": 4.2,
+    "metadata": {
+      "dbt_schema_version": "https://schemas.getdbt.com/dbt/run-results/v6.json",
+      "dbt_version": "1.11.5",
+      "invocation_id": "local-capture-qualification-2026-08-24-case-03"
+    },
+    "results": [
+      {
+        "adapter_response": {
+          "code": "error",
+          "rows_affected": -1
+        },
+        "execution_time": 0.31,
+        "failures": null,
+        "message": "relation raw.customer_events does not exist",
+        "status": "error",
+        "timing": [
+          {
+            "completed_at": "2026-08-24T12:00:02Z",
+            "name": "compile",
+            "started_at": "2026-08-24T12:00:01Z"
+          },
+          {
+            "completed_at": "2026-08-24T12:00:04Z",
+            "name": "execute",
+            "started_at": "2026-08-24T12:00:02Z"
+          }
+        ],
+        "unique_id": "model.local_capture.customer_daily"
+      }
+    ]
+  },
+  "designation": "LOCAL CAPTURE POLICY QUALIFICATION \u2014 NOT RQ1 STUDY DATA",
+  "execution": {
+    "command": "dbt build --select customer_daily --target qualification",
+    "ended_at": "2026-08-24T12:00:06Z",
+    "run_id": "local-capture-qualification-2026-08-24-case-03",
+    "started_at": "2026-08-24T12:00:00Z"
+  },
+  "postgres_observations": {
+    "qualification.analytics.customer_daily": {
+      "catalog_lookup_rows": 0,
+      "columns": [],
+      "exists": false,
+      "observed_at": "2026-08-24T12:00:06Z"
+    },
+    "qualification.raw.customer_events": {
+      "catalog_lookup_rows": 0,
+      "columns": [
+        {
+          "name": "customer_id",
+          "type": "bigint"
+        },
+        {
+          "name": "event_at",
+          "type": "timestamp without time zone"
+        }
+      ],
+      "exists": false,
+      "observed_at": "2026-08-24T12:00:06Z"
+    }
+  },
+  "runtime_metadata": {
+    "adapter": "postgres=1.10.0",
+    "dbt_version": "1.11.5",
+    "postgres_server_version": "16",
+    "target": "qualification",
+    "threads": 1
+  }
+}

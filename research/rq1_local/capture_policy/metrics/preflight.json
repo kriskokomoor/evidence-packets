@@ -1,0 +1,11 @@
+{
+  "designation": "LOCAL CAPTURE POLICY QUALIFICATION — NOT RQ1 STUDY DATA",
+  "planned_requests": 6,
+  "mean_input_tokens": 2200,
+  "max_input_tokens": 4000,
+  "estimated_wall_clock_runtime": "20-45 minutes",
+  "expected_peak_ram_bytes": 7516192768,
+  "expected_swap_behavior": "swap occupancy may rise; sustained pswpin/pswpout activity is disqualifying",
+  "external_paid_cost_usd": 0,
+  "study_requests": 0
+}

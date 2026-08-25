@@ -1,0 +1,10 @@
+{
+  "policy_id": "rq1-local-bounded-capture-v0.1",
+  "context_envelope_tokens": {"preferred_min": 8000, "preferred_max": 16000, "maximum": 24000},
+  "dbt": {"always_attempt": "run_results.json", "manifest_seed": "run_results.results[].unique_id", "parent_depth": 1, "child_depth": 0, "include_compiled_sql_for_executed_nodes": true},
+  "airflow": {"scope": "dag_run_id", "time_margin_seconds": 60, "log_max_lines": 400, "log_max_bytes": 32768, "truncation_metadata_required": true},
+  "postgresql": {"scope": "relations named by captured dbt nodes and their direct parents", "whole_catalog_capture": false},
+  "gaps": {"explicit": true, "incident_inference": false},
+  "presentation": {"single_canonical_input": true, "independent_source_queries": false, "equivalence_scope": "bounded captured evidence set"},
+  "external_fallback": false
+}

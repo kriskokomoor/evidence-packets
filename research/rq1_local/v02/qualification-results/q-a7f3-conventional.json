@@ -1,0 +1,18 @@
+{
+  "treatment": "conventional",
+  "input_tokens": 1298,
+  "output_tokens": 198,
+  "wall_seconds": 213.9604607680012,
+  "prompt_tokens_per_second": 10.90310127459858,
+  "generation_tokens_per_second": 2.076203804043796,
+  "schema_valid": true,
+  "parse_status": "valid",
+  "repair_attempts": 0,
+  "timeout": false,
+  "fresh_context": true,
+  "grounded": true,
+  "execution_outcome_correct": true,
+  "root_cause_correct": true,
+  "contract_correct": true,
+  "raw_output": "{\n  \"execution_outcome\": \"nominal-execution\",\n  \"root_cause\": \"none-identified\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow DAG run state is 'success' with task returncode 0.\",\n    \"dbt run results show status 'success' with 1842 rows affected and 0 errors.\",\n    \"PostgreSQL catalog lookups for all involved relations (source, staging, intermediate, model) returned exists=true.\",\n    \"No error messages, exceptions, or timeout indicators present in the provided logs or metadata.\"\n  ],\n  \"reasoning_summary\": \"All operational indicators (Airflow state, dbt results, PostgreSQL existence checks) confirm successful completion. No evidence of failure, schema mismatch, data anomalies, or execution limits is present.\"\n}"
+}

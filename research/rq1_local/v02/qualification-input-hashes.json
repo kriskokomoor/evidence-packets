@@ -1,0 +1,27 @@
+{
+  "status": "INPUTS_FROZEN_FOR_ONE_QUALIFICATION_RUN_NOT_EXPERIMENT_FREEZE",
+  "sha256": {
+    "PACKET_TREATMENT_V02.md": "40f0c6aea92304c557c0f06e9b88c26d70e896776e3fc1a0e06ca2dabcfc2d80",
+    "RELATIONSHIP_RULES_V02.md": "e444393f192696541cee4a3303d35e9f905f72cea8ef025c0d6dbd8d2cb3394b",
+    "diagnostic-prompt-v0.2.txt": "bb2e4b95ccefa5a6dcbacfbe03017d1ecaa38fd26dc5daacba0a261e8edd8c24",
+    "diagnostic-schema-v0.2.json": "86062d3877aeea980401569bbd66788eee07206aa88d6bec73e9a7d663d15d3a",
+    "grader-v0.2.json": "4753da3a4dd698f58a28493f4784b4fe0632fe159f6223a68cb133addccf04a9",
+    "ontology-v0.2.json": "b2f0ad868076ae646f3b27d1b2974a88a63b0fca4ac3c359d3be28c441f18d1d",
+    "policy-v0.2.json": "cbdf97e16703b022885231d256835b6eeee2aeaf644c0b14fd875b18decba3da",
+    "protocol.py": "3b28647712bd8f5511f12f6446a7e285ac5c6c0d6b1a0328d534e72c220cf6ba",
+    "qualification-inputs/q-a7f3/canonical.json": "bb41e1b4591532c4019e68101f4d2114ba4617951515b8895d7e71c6aa9b4e50",
+    "qualification-inputs/q-a7f3/conventional.json": "63316a49daaaeeee30e7bad28e54de8ff7cbeba2903dbce06babd03176deb5df",
+    "qualification-inputs/q-a7f3/equivalence.json": "ee6acfc98d2b41f8b27e40cab93fb54c6feeb826178917341bad4f6c3cdbfb69",
+    "qualification-inputs/q-a7f3/packet.json": "ccda6590a739e2fa2d3d027e78df776841898044e1c7df5964d63813d0a321c3",
+    "qualification-inputs/q-b91c/canonical.json": "95f224ccd65b077d378a37b610265c5fc29f880030c894a2b43731f8986beab8",
+    "qualification-inputs/q-b91c/conventional.json": "f371eea7b078210b7da724ed4da7c9c386a784f8eddaff8da0bd88760995ef65",
+    "qualification-inputs/q-b91c/equivalence.json": "ee6acfc98d2b41f8b27e40cab93fb54c6feeb826178917341bad4f6c3cdbfb69",
+    "qualification-inputs/q-b91c/packet.json": "8bfbcb36a35bdca7657e172397ff62c959b772e1ede4d757847ab6fe1e0a995b",
+    "qualification-inputs/q-c28d/canonical.json": "499d74522dd28ec856ece768e98150c23c1736ce4743e733194d865edc8d7025",
+    "qualification-inputs/q-c28d/conventional.json": "cde642a61c06425f98927af299ea9c8ca334c7c5688f4824697ff0d7514a713f",
+    "qualification-inputs/q-c28d/equivalence.json": "ee6acfc98d2b41f8b27e40cab93fb54c6feeb826178917341bad4f6c3cdbfb69",
+    "qualification-inputs/q-c28d/packet.json": "032cefb7c57fb598daa3041ca67ab163ca36b8392bbf0100255bcc3420b723ef",
+    "resource-preflight.json": "502d8d69f19d446cc9ca9998f525cd19422bf89a27dfd2b3da054d46bb5d9e55",
+    "run_qualification.py": "e8662fe7891defe14542111986836d2a772b1ad8ac9c63e6317e0865ec5cf7cf"
+  }
+}

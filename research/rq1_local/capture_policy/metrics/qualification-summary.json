@@ -1,0 +1,37 @@
+{
+  "designation": "LOCAL CAPTURE POLICY QUALIFICATION \u2014 NOT RQ1 STUDY DATA",
+  "qualification": {
+    "correct_cases_both_treatments": 2,
+    "schema_valid_cases_both_treatments": 3,
+    "schema_valid_outputs": 6,
+    "grounded_cases_both_treatments": 3,
+    "mean_wall_seconds": 426.58549625433335,
+    "mean_conventional_input_tokens": 2052.6666666666665,
+    "mean_packet_input_tokens": 5341.333333333333,
+    "max_input_tokens": 5536,
+    "projected_60_pair_seconds": 51190.25955052001,
+    "qualified": false,
+    "blocking_reasons": [
+      "missing-relation case classified as generic dbt SQL/execution failure in both treatments (correctness 2/3)",
+      "peak process RSS was not captured; system-wide RAM telemetry cannot substitute for RSS"
+    ]
+  },
+  "resources": {
+    "ram_before_bytes": 8472850432,
+    "ram_peak_bytes": 11757027328,
+    "swap_before_bytes": 786432,
+    "swap_peak_bytes": 1614282752,
+    "swap_after_bytes": 1623195648,
+    "pswpin_delta_pages": 26230,
+    "pswpout_delta_pages": 399349,
+    "sample_count": 2568,
+    "sample_duration_seconds": 2571.252958059311,
+    "paging_active_interval_fraction": 0.2029606544604597,
+    "longest_consecutive_paging_seconds": 13,
+    "sustained_swap_io_observed": false,
+    "peak_process_rss_bytes": null,
+    "peak_process_rss_measurement_status": "not_recorded; system RAM peak retained; telemetry defect blocks a complete RSS claim"
+  },
+  "external_paid_calls": 0,
+  "local_rq1_study_trials": 0
+}

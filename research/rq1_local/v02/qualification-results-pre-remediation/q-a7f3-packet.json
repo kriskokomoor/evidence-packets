@@ -1,0 +1,18 @@
+{
+  "treatment": "packet",
+  "input_tokens": 4094,
+  "output_tokens": 170,
+  "wall_seconds": 459.9979273760018,
+  "prompt_tokens_per_second": 11.241323258061682,
+  "generation_tokens_per_second": 1.7707307490422626,
+  "schema_valid": true,
+  "parse_status": "valid",
+  "repair_attempts": 0,
+  "timeout": false,
+  "fresh_context": true,
+  "grounded": true,
+  "execution_outcome_correct": true,
+  "root_cause_correct": true,
+  "contract_correct": true,
+  "raw_output": "{\n  \"execution_outcome\": \"nominal-execution\",\n  \"root_cause\": \"none-identified\",\"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow task 'dbt_build' state=success with returncode=0\",\n    \"dbt run_results status=success with rows_affected=1842\",\n    \"PostgreSQL catalog lookups for all referenced relations returned exists=true\",\n    \"No errors, exceptions, or truncations detected in logs or evidence\"\n  ],\"reasoning_summary\": \"All operational indicators (Airflow, dbt, PostgreSQL) report successful completion without errors. The root cause is not identified because the execution was nominal.\"\n}"
+}

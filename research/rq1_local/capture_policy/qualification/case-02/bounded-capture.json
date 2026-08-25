@@ -1,0 +1,215 @@
+{
+  "bounded_evidence_sha256": "62481a28ac14e573e269814f682174d59a9b0cc4d5bcaa7754c08a9c3907a04d",
+  "capture_decided_at": "2026-08-24T12:00:07Z",
+  "capture_parameters": {
+    "log_max_bytes": 32768,
+    "log_max_lines": 400,
+    "log_window_after_seconds": 60,
+    "log_window_before_seconds": 60,
+    "manifest_child_depth": 0,
+    "manifest_parent_depth": 1
+  },
+  "collection_gaps": [],
+  "designation": "LOCAL CAPTURE POLICY QUALIFICATION \u2014 NOT RQ1 STUDY DATA",
+  "evidence": {
+    "airflow_log": {
+      "byte_limit": 32768,
+      "captured_byte_count": 704,
+      "captured_line_count": 4,
+      "content": "2026-08-24T12:00:00Z run_id=local-capture-qualification-2026-08-24-case-02 task_id=dbt_build try_number=1 state=running command='dbt build --select customer_daily --target qualification'\n2026-08-24T12:00:01Z run_id=local-capture-qualification-2026-08-24-case-02 task_id=dbt_build try_number=1 Found 1 model, 2 tests\n2026-08-24T12:00:02Z run_id=local-capture-qualification-2026-08-24-case-02 task_id=dbt_build try_number=1 Database Error in model customer_daily: syntax error at or near FROM; compiled code target/run/local_capture/models/customer_daily.sql\n2026-08-24T12:00:03Z run_id=local-capture-qualification-2026-08-24-case-02 task_id=dbt_build try_number=1 command exited returncode=1 state=failed\n",
+      "line_limit": 400,
+      "log_truncated": false,
+      "matching_line_count": 4,
+      "original_byte_count": 5654,
+      "run_id": "local-capture-qualification-2026-08-24-case-02",
+      "selection": "exact run-id match within run start/end plus fixed 60-second margins",
+      "window_after_seconds": 60,
+      "window_before_seconds": 60
+    },
+    "airflow_run": {
+      "dag_id": "local_capture_qualification",
+      "end_date": "2026-08-24T12:00:06Z",
+      "run_id": "local-capture-qualification-2026-08-24-case-02",
+      "start_date": "2026-08-24T12:00:00Z",
+      "state": "failed"
+    },
+    "airflow_task_instances": [
+      {
+        "duration_seconds": 6,
+        "max_tries": 0,
+        "returncode": 1,
+        "state": "failed",
+        "task_id": "dbt_build",
+        "try_number": 1
+      }
+    ],
+    "dbt_manifest_slice": {
+      "child_depth": 0,
+      "entries": {
+        "model.local_capture.customer_daily": {
+          "compiled_code": "select customer_id, date_trunc('day', event_at) event_day, count(*) event_count from from raw.customer_events group by 1, 2",
+          "compiled_path": "target/compiled/local_capture/models/customer_daily.sql",
+          "config": {
+            "materialized": "table"
+          },
+          "database": "qualification",
+          "depends_on": {
+            "nodes": [
+              "source.local_capture.customer_events"
+            ]
+          },
+          "identifier": "customer_daily",
+          "name": "customer_daily",
+          "original_file_path": "models/customer_daily.sql",
+          "resource_type": "model",
+          "schema": "analytics",
+          "unique_id": "model.local_capture.customer_daily"
+        },
+        "source.local_capture.customer_events": {
+          "columns": {
+            "customer_id": {
+              "data_type": "bigint",
+              "name": "customer_id"
+            },
+            "event_at": {
+              "data_type": "timestamp",
+              "name": "event_at"
+            }
+          },
+          "database": "qualification",
+          "depends_on": {
+            "nodes": []
+          },
+          "identifier": "customer_events",
+          "name": "customer_events",
+          "resource_type": "source",
+          "schema": "raw",
+          "source_name": "raw",
+          "unique_id": "source.local_capture.customer_events"
+        }
+      },
+      "executed_unique_ids": [
+        "model.local_capture.customer_daily"
+      ],
+      "metadata": {
+        "dbt_schema_version": "https://schemas.getdbt.com/dbt/manifest/v12.json",
+        "dbt_version": "1.11.5",
+        "project_name": "local_capture_qualification"
+      },
+      "parent_depth": 1
+    },
+    "dbt_run_results": {
+      "args": {
+        "select": [
+          "customer_daily"
+        ],
+        "target": "qualification",
+        "which": "build"
+      },
+      "elapsed_time": 4.2,
+      "metadata": {
+        "dbt_schema_version": "https://schemas.getdbt.com/dbt/run-results/v6.json",
+        "dbt_version": "1.11.5",
+        "invocation_id": "local-capture-qualification-2026-08-24-case-02"
+      },
+      "results": [
+        {
+          "adapter_response": {
+            "code": "error",
+            "rows_affected": -1
+          },
+          "execution_time": 0.31,
+          "failures": null,
+          "message": "syntax error at or near FROM; LINE 3: FROM FROM raw.customer_events",
+          "status": "error",
+          "timing": [
+            {
+              "completed_at": "2026-08-24T12:00:02Z",
+              "name": "compile",
+              "started_at": "2026-08-24T12:00:01Z"
+            },
+            {
+              "completed_at": "2026-08-24T12:00:04Z",
+              "name": "execute",
+              "started_at": "2026-08-24T12:00:02Z"
+            }
+          ],
+          "unique_id": "model.local_capture.customer_daily"
+        }
+      ]
+    },
+    "postgresql": [
+      {
+        "observation": {
+          "catalog_lookup_rows": 0,
+          "columns": [],
+          "exists": false,
+          "observed_at": "2026-08-24T12:00:06Z"
+        },
+        "relation": {
+          "database": "qualification",
+          "identifier": "customer_daily",
+          "schema": "analytics"
+        }
+      },
+      {
+        "observation": {
+          "catalog_lookup_rows": 1,
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "bigint"
+            },
+            {
+              "name": "event_at",
+              "type": "timestamp without time zone"
+            }
+          ],
+          "exists": true,
+          "observed_at": "2026-08-24T12:00:06Z"
+        },
+        "relation": {
+          "database": "qualification",
+          "identifier": "customer_events",
+          "schema": "raw"
+        }
+      }
+    ],
+    "runtime_metadata": {
+      "adapter": "postgres=1.10.0",
+      "dbt_version": "1.11.5",
+      "postgres_server_version": "16",
+      "target": "qualification",
+      "threads": 1
+    }
+  },
+  "excluded_material_audit": [
+    {
+      "artifact": "manifest.json",
+      "captured_nodes": 2,
+      "content_sha256": "b64f441b378504333cc8b6a71daf2d1c2b650c6668679a6e41c94b42099a71b7",
+      "excluded_nodes": 1,
+      "materialized": false,
+      "materialized_as": "deterministic_manifest_slice",
+      "original_bytes": 6673,
+      "policy": "rq1-local-bounded-capture-v0.1"
+    },
+    {
+      "artifact": "airflow-task.log",
+      "captured_bytes": 704,
+      "content_sha256": "f4fd76ac45a6b9d510e5dbb7f90c2710186f5c6480b9596ae56175cd1c647184",
+      "excluded_bytes": 4950,
+      "log_truncated": false,
+      "materialized": false,
+      "original_bytes": 5654,
+      "policy": "rq1-local-bounded-capture-v0.1"
+    }
+  ],
+  "execution": {
+    "command": "dbt build --select customer_daily --target qualification",
+    "ended_at": "2026-08-24T12:00:06Z",
+    "run_id": "local-capture-qualification-2026-08-24-case-02",
+    "started_at": "2026-08-24T12:00:00Z"
+  },
+  "policy_id": "rq1-local-bounded-capture-v0.1"
+}

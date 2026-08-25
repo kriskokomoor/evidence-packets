@@ -1,0 +1,18 @@
+{
+  "treatment": "conventional",
+  "input_tokens": 1946,
+  "output_tokens": 252,
+  "wall_seconds": 288.12591099400015,
+  "prompt_tokens_per_second": 11.700418797431075,
+  "generation_tokens_per_second": 2.068289292628664,
+  "schema_valid": true,
+  "parse_status": "valid",
+  "repair_attempts": 0,
+  "timeout": false,
+  "fresh_context": true,
+  "grounded": true,
+  "execution_outcome_correct": true,
+  "root_cause_correct": true,
+  "contract_correct": true,
+  "raw_output": "{\n  \"execution_outcome\": \"dbt-sql-execution-failure\",\n  \"root_cause\": \"invalid-sql\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow task log explicitly reports: 'Database Error: syntax error at or near FROM; compiled SQL contains FROM FROM'\",\n    \"DBT run results confirm status 'error' with message: 'syntax error at or near FROM; compiled SQL contains FROM FROM'\",\n    \"DBT manifest shows compiled code for 'customer_daily' as: 'select ... from from raw.customer_events ...'\",\n    \"The SQL contains a duplicate 'FROM' keyword ('from from'), which is a syntax error preventing execution.\"\n  ],\n  \"reasoning_summary\": \"The evidence clearly indicates a syntax error in the generated SQL due to a duplicate 'FROM' keyword ('from from'). This is an invalid SQL construct. The database connection was successful (relations exist), and the error occurred during the compilation/execution phase of the dbt task, not due to missing data, schema mismatches, or orchestration failures.\"\n}"
+}

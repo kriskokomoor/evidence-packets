@@ -1,0 +1,119 @@
+{
+  "token_estimate": "UTF-8 bytes/4 retained as estimate; exact llama.cpp counts recorded after the one frozen run",
+  "cases": [
+    {
+      "qualification_id": "q-a7f3",
+      "conventional": {
+        "input_bytes": 3588,
+        "estimated_tokens_bytes_div_4": 897,
+        "fact_count": 87,
+        "artifact_group_count": 6,
+        "relationship_count": 0,
+        "composition_bytes": {
+          "factual_value_and_empty_payload": 1794,
+          "key_addressing": 1614,
+          "provenance": 0,
+          "relationships": 0,
+          "execution_capture_state_subtree_included_bytes": 196,
+          "structural_json_overhead": 180
+        },
+        "exact_llama_cpp_input_tokens": 1298
+      },
+      "packet": {
+        "input_bytes": 9184,
+        "estimated_tokens_bytes_div_4": 2296,
+        "fact_count": 87,
+        "artifact_group_count": 6,
+        "relationship_count": 3,
+        "composition_bytes": {
+          "fact_payload": 1728,
+          "relative_pointers": 3514,
+          "provenance_organization": 900,
+          "relationships": 604,
+          "execution_capture_state": 157,
+          "structural_json_overhead": 2281
+        },
+        "exact_llama_cpp_input_tokens": 2526
+      },
+      "packet_conventional_byte_ratio": 2.559643255295429,
+      "packet_conventional_estimated_token_ratio": 2.559643255295429,
+      "packet_conventional_exact_token_ratio": 1.9460708782742682
+    },
+    {
+      "qualification_id": "q-b91c",
+      "conventional": {
+        "input_bytes": 3687,
+        "estimated_tokens_bytes_div_4": 922,
+        "fact_count": 87,
+        "artifact_group_count": 6,
+        "relationship_count": 0,
+        "composition_bytes": {
+          "factual_value_and_empty_payload": 1893,
+          "key_addressing": 1614,
+          "provenance": 0,
+          "relationships": 0,
+          "execution_capture_state_subtree_included_bytes": 196,
+          "structural_json_overhead": 180
+        },
+        "exact_llama_cpp_input_tokens": 1299
+      },
+      "packet": {
+        "input_bytes": 9283,
+        "estimated_tokens_bytes_div_4": 2321,
+        "fact_count": 87,
+        "artifact_group_count": 6,
+        "relationship_count": 3,
+        "composition_bytes": {
+          "fact_payload": 1827,
+          "relative_pointers": 3514,
+          "provenance_organization": 900,
+          "relationships": 604,
+          "execution_capture_state": 157,
+          "structural_json_overhead": 2281
+        },
+        "exact_llama_cpp_input_tokens": 2521
+      },
+      "packet_conventional_byte_ratio": 2.5177651206943312,
+      "packet_conventional_estimated_token_ratio": 2.5177651206943312,
+      "packet_conventional_exact_token_ratio": 1.9407236335642801
+    },
+    {
+      "qualification_id": "q-c28d",
+      "conventional": {
+        "input_bytes": 3648,
+        "estimated_tokens_bytes_div_4": 912,
+        "fact_count": 87,
+        "artifact_group_count": 6,
+        "relationship_count": 0,
+        "composition_bytes": {
+          "factual_value_and_empty_payload": 1854,
+          "key_addressing": 1614,
+          "provenance": 0,
+          "relationships": 0,
+          "execution_capture_state_subtree_included_bytes": 196,
+          "structural_json_overhead": 180
+        },
+        "exact_llama_cpp_input_tokens": 1297
+      },
+      "packet": {
+        "input_bytes": 9244,
+        "estimated_tokens_bytes_div_4": 2311,
+        "fact_count": 87,
+        "artifact_group_count": 6,
+        "relationship_count": 3,
+        "composition_bytes": {
+          "fact_payload": 1788,
+          "relative_pointers": 3514,
+          "provenance_organization": 900,
+          "relationships": 604,
+          "execution_capture_state": 157,
+          "structural_json_overhead": 2281
+        },
+        "exact_llama_cpp_input_tokens": 2522
+      },
+      "packet_conventional_byte_ratio": 2.5339912280701755,
+      "packet_conventional_estimated_token_ratio": 2.5339912280701755,
+      "packet_conventional_exact_token_ratio": 1.9444872783346183
+    }
+  ]
+}

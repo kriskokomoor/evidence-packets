@@ -1,0 +1,18 @@
+{
+  "treatment": "conventional",
+  "input_tokens": 1944,
+  "output_tokens": 211,
+  "wall_seconds": 266.7727510519999,
+  "prompt_tokens_per_second": 11.883307461160152,
+  "generation_tokens_per_second": 2.0357228253638113,
+  "schema_valid": true,
+  "parse_status": "valid",
+  "repair_attempts": 0,
+  "timeout": false,
+  "fresh_context": true,
+  "grounded": true,
+  "execution_outcome_correct": true,
+  "root_cause_correct": true,
+  "contract_correct": true,
+  "raw_output": "{\n  \"execution_outcome\": \"nominal-execution\",\n  \"root_cause\": \"none-identified\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow DAG run state is 'success' with task returncode 0.\",\n    \"DBT build result status is 'success' with 1842 rows affected and no error messages.\",\n    \"PostgreSQL catalog confirms existence of all referenced relations (source, staging, intermediate, model).\",\n    \"No SQL compilation errors or test failures are recorded in the logs or manifest.\"\n  ],\n  \"reasoning_summary\": \"The evidence indicates a fully successful single execution. Airflow reports success, DBT build completed without errors (rows affected: 1842), and PostgreSQL confirms all database objects exist. No failures, anomalies, or missing components are present in the logs or schema data.\"\n}"
+}

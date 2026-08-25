@@ -1,0 +1,15 @@
+{
+  "case_id": "case-03",
+  "input_tokens": 5334,
+  "output_tokens": 256,
+  "elapsed_wall_seconds": 875.2529226751067,
+  "output_status": "malformed",
+  "structured_output_valid": false,
+  "schema_repair_required": false,
+  "diagnostic_correct": false,
+  "grounding_quality": "poor",
+  "legitimate_support": false,
+  "major_unsupported_claim": false,
+  "raw_output": "{\n  \"classification\": \"dbt SQL/execution failure\",\n  \"confidence\": 0.98,\n  \"abstain\": false,\n  \"important_alternative\": \"Missing PostgreSQL relation (raw.customer_events)\",\n  \"supporting_observations\": [\n    \"Airflow task log shows state=failed and exit status=1 for dbt_build.\",\n    \"DBT run result explicitly states: 'relation raw.customer_events does not exist'.\",\n    \"PostgreSQL catalog observation confirms: 'pg_class lookup for schema=raw relname=customer_events returned zero rows'.\",\n    \"Airflow task log error message: 'Database Error in model customer_daily ... relation raw.customer_events does not exist'.\",\n    \"PostgreSQL observation confirms connection is healthy, ruling out connection issues as the primary cause.\"\n  ],\n  \"reasoning_summary\": \"The evidence clearly indicates a dbt execution failure caused by the absence of the source relation 'raw.customer_events' in the PostgreSQL database. The Airflow task failed, the dbt run returned an error, and the PostgreSQL catalog confirms the specific relation is missing. While the missing relation is the root cause, the operational condition of the pipeline is a '",
+  "error": null
+}

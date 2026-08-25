@@ -1,0 +1,16 @@
+{
+  "treatment": "conventional",
+  "input_tokens": 2044,
+  "output_tokens": 328,
+  "wall_seconds": 274.2827006530001,
+  "prompt_ms": 135118.95,
+  "predicted_ms": 138777.109,
+  "prompt_tokens_per_second": 15.127411810112495,
+  "generation_tokens_per_second": 2.35629638314486,
+  "parse_status": "valid",
+  "schema_valid": true,
+  "repair_attempts": 0,
+  "diagnostic_correct": true,
+  "grounding_matches": 2,
+  "raw_output": "{\n  \"classification\": \"dbt SQL/execution failure\",\n  \"confidence\": 0.98,\n  \"abstain\": false,\n  \"important_alternative\": \"missing PostgreSQL relation\",\n  \"supporting_observations\": [\n    \"The Airflow task `dbt_build` returned state `failed` with returncode 1.\",\n    \"The dbt run results explicitly report an adapter response code of `error` and status `error`.\",\n    \"The specific error message is `syntax error at or near FROM; LINE 3: FROM FROM raw.customer_events`.\",\n    \"The compiled code in the dbt manifest shows `from from raw.customer_events`, indicating a duplicate `FROM` keyword in the SQL.\",\n    \"The PostgreSQL relation `customer_daily` does not exist (`exists: false`), but this is a consequence of the build failure, not the root cause.\",\n    \"The source relation `customer_events` exists in PostgreSQL (`exists: true`), confirming the database connection is functional.\"\n  ],\n  \"reasoning_summary\": \"The evidence clearly indicates a syntax error within the compiled SQL for the model `customer_daily`. The error message `syntax error at or near FROM` combined with the compiled code showing `from from` confirms a SQL generation or compilation failure. The Airflow and dbt logs confirm the execution state is `failed`. While the target relation `customer_daily` is missing from PostgreSQL, the root cause is the SQL syntax error preventing its creation, not a missing database relation.\"\n}"
+}

@@ -1,0 +1,18 @@
+{
+  "treatment": "conventional",
+  "input_tokens": 1297,
+  "output_tokens": 221,
+  "wall_seconds": 230.10193222100133,
+  "prompt_tokens_per_second": 10.583026346692957,
+  "generation_tokens_per_second": 2.053585072744004,
+  "schema_valid": true,
+  "parse_status": "valid",
+  "repair_attempts": 0,
+  "timeout": false,
+  "fresh_context": true,
+  "grounded": true,
+  "execution_outcome_correct": true,
+  "root_cause_correct": true,
+  "contract_correct": true,
+  "raw_output": "{\n  \"execution_outcome\": \"dbt-sql-execution-failure\",\n  \"root_cause\": \"missing-postgresql-relation\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow task 'dbt_build' returned code 1 with state 'failed'.\",\n    \"Airflow task log explicitly states: 'Database Error: relation raw.customer_events does not exist'.\",\n    \"PostgreSQL catalog lookup for 'qualification.raw.customer_events' returned exists=false.\",\n    \"The dbt manifest shows 'model.ops.customer_events_stg' depends on source 'raw.customer_events', which is missing in the database.\"\n  ],\n  \"reasoning_summary\": \"The execution failed because the dbt model attempted to query a source table ('raw.customer_events') that does not exist in the PostgreSQL database. The Airflow logs confirm the error message, and the PostgreSQL evidence confirms the relation is missing in the catalog.\"\n}"
+}

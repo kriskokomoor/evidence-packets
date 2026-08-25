@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["classification", "confidence", "abstain", "important_alternative", "supporting_observations", "reasoning_summary"],
+  "properties": {
+    "classification": {"type": "string"},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "abstain": {"type": "boolean"},
+    "important_alternative": {"type": "string"},
+    "supporting_observations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "reasoning_summary": {"type": "string"}
+  }
+}

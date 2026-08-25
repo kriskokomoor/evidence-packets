@@ -1,0 +1,4 @@
+Diagnose the operational condition represented by the supplied Airflow, dbt, and PostgreSQL material.
+
+Return the most likely condition, confidence, one important alternative, supporting observations, and whether the evidence is insufficient. Use only the supplied material. Do not infer facts that are not present. The `classification` should distinguish a nominal successful execution, a dbt SQL/execution failure, and a missing PostgreSQL relation when the evidence supports one of those conditions.
+

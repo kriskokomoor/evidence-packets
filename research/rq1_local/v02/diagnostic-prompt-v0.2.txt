@@ -1,0 +1,7 @@
+Diagnose the supplied single-execution Airflow, dbt, and PostgreSQL evidence. Return JSON matching the supplied schema.
+
+`execution_outcome` means what operationally happened, independent of why: nominal-execution, airflow-task-failure, dbt-sql-execution-failure, dbt-test-failure, or not-executed.
+
+`root_cause` means the deepest condition justified by the supplied evidence: none-identified, invalid-sql, missing-postgresql-relation, database-unavailable, source-schema-incompatibility, source-data-null-anomaly, source-data-uniqueness-anomaly, orchestration-preflight-stop, execution-time-limit, transient-failure-recovered, numeric-computation-error, or permission-denied.
+
+An execution failure and its underlying cause are complementary, not competing. Use only supplied evidence. Set abstain true when either dimension is not sufficiently supported. Cite concise source observations. The task and contract are identical for both presentation formats.

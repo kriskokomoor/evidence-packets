@@ -1,0 +1,18 @@
+{
+  "treatment": "packet",
+  "input_tokens": 2526,
+  "output_tokens": 201,
+  "wall_seconds": 362.56978177899873,
+  "prompt_tokens_per_second": 10.436457787891381,
+  "generation_tokens_per_second": 1.6646667776167074,
+  "schema_valid": true,
+  "parse_status": "valid",
+  "repair_attempts": 0,
+  "timeout": false,
+  "fresh_context": true,
+  "grounded": true,
+  "execution_outcome_correct": true,
+  "root_cause_correct": true,
+  "contract_correct": true,
+  "raw_output": "{\n  \"execution_outcome\": \"nominal-execution\",\n  \"root_cause\": \"none-identified\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow task 'dbt_build' returned code 0 with state 'success' (airflow.task_instances.0.returncode)\",\n    \"DBT build completed successfully with 1 model compiled and 1842 rows affected (dbt.run_results.results.0.status)\",\n    \"PostgreSQL catalog lookups confirmed existence of all referenced relations: customer_daily, customer_events_int, customer_events, customer_events_stg (postgresql.observations.exists=true)\"\n  ],\n  \"reasoning_summary\": \"All execution components (Airflow, dbt, PostgreSQL) report successful completion without errors. The root cause is not identified because the operation succeeded as expected.\"\n}"
+}

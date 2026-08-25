@@ -1,0 +1,92 @@
+{
+  "token_estimate": "UTF-8 bytes/4 retained as estimate; exact llama.cpp counts recorded after the one frozen run",
+  "cases": [
+    {
+      "qualification_id": "q-a7f3",
+      "conventional": {
+        "input_bytes": 6002,
+        "estimated_tokens_bytes_div_4": 1500,
+        "fact_count": 87,
+        "artifact_group_count": 6,
+        "relationship_count": 0,
+        "exact_llama_cpp_input_tokens": 1944
+      },
+      "packet": {
+        "input_bytes": 13680,
+        "estimated_tokens_bytes_div_4": 3420,
+        "fact_count": 87,
+        "artifact_group_count": 6,
+        "relationship_count": 3,
+        "composition_bytes": {
+          "fact_payload": 1728,
+          "relative_pointers": 3514,
+          "provenance_organization": 816,
+          "relationships": 604,
+          "other_structure": 7018
+        },
+        "exact_llama_cpp_input_tokens": 4094
+      },
+      "packet_conventional_byte_ratio": 2.279240253248917,
+      "packet_conventional_estimated_token_ratio": 2.279240253248917,
+      "packet_conventional_exact_token_ratio": 2.1059670781893005
+    },
+    {
+      "qualification_id": "q-b91c",
+      "conventional": {
+        "input_bytes": 6101,
+        "estimated_tokens_bytes_div_4": 1525,
+        "fact_count": 87,
+        "artifact_group_count": 6,
+        "relationship_count": 0,
+        "exact_llama_cpp_input_tokens": 1946
+      },
+      "packet": {
+        "input_bytes": 13779,
+        "estimated_tokens_bytes_div_4": 3445,
+        "fact_count": 87,
+        "artifact_group_count": 6,
+        "relationship_count": 3,
+        "composition_bytes": {
+          "fact_payload": 1827,
+          "relative_pointers": 3514,
+          "provenance_organization": 816,
+          "relationships": 604,
+          "other_structure": 7018
+        },
+        "exact_llama_cpp_input_tokens": 4091
+      },
+      "packet_conventional_byte_ratio": 2.258482216030159,
+      "packet_conventional_estimated_token_ratio": 2.258482216030159,
+      "packet_conventional_exact_token_ratio": 2.102261048304214
+    },
+    {
+      "qualification_id": "q-c28d",
+      "conventional": {
+        "input_bytes": 6062,
+        "estimated_tokens_bytes_div_4": 1516,
+        "fact_count": 87,
+        "artifact_group_count": 6,
+        "relationship_count": 0,
+        "exact_llama_cpp_input_tokens": 1944
+      },
+      "packet": {
+        "input_bytes": 13740,
+        "estimated_tokens_bytes_div_4": 3435,
+        "fact_count": 87,
+        "artifact_group_count": 6,
+        "relationship_count": 3,
+        "composition_bytes": {
+          "fact_payload": 1788,
+          "relative_pointers": 3514,
+          "provenance_organization": 816,
+          "relationships": 604,
+          "other_structure": 7018
+        },
+        "exact_llama_cpp_input_tokens": 4092
+      },
+      "packet_conventional_byte_ratio": 2.2665786869020126,
+      "packet_conventional_estimated_token_ratio": 2.2665786869020126,
+      "packet_conventional_exact_token_ratio": 2.1049382716049383
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "designation": "LOCAL RQ1 V0.2 QUALIFICATION \u2014 NOT RQ1 STUDY DATA",
+  "model": "Qwen3.5-4B Q4_K_M",
+  "configuration": {
+    "threads": 4,
+    "parallel_slots": 1,
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 384,
+    "fresh_stateless_messages": true
+  },
+  "cases": [
+    {
+      "qualification_id": "q-a7f3",
+      "truth": {
+        "designation": "LOCAL RQ1 V0.2 QUALIFICATION \u2014 NOT RQ1 STUDY DATA",
+        "execution_outcome": "nominal-execution",
+        "root_cause": "none-identified"
+      },
+      "treatments": [
+        {
+          "treatment": "conventional",
+          "input_tokens": 1944,
+          "output_tokens": 211,
+          "wall_seconds": 266.7727510519999,
+          "prompt_tokens_per_second": 11.883307461160152,
+          "generation_tokens_per_second": 2.0357228253638113,
+          "schema_valid": true,
+          "parse_status": "valid",
+          "repair_attempts": 0,
+          "timeout": false,
+          "fresh_context": true,
+          "grounded": true,
+          "execution_outcome_correct": true,
+          "root_cause_correct": true,
+          "contract_correct": true,
+          "raw_output": "{\n  \"execution_outcome\": \"nominal-execution\",\n  \"root_cause\": \"none-identified\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow DAG run state is 'success' with task returncode 0.\",\n    \"DBT build result status is 'success' with 1842 rows affected and no error messages.\",\n    \"PostgreSQL catalog confirms existence of all referenced relations (source, staging, intermediate, model).\",\n    \"No SQL compilation errors or test failures are recorded in the logs or manifest.\"\n  ],\n  \"reasoning_summary\": \"The evidence indicates a fully successful single execution. Airflow reports success, DBT build completed without errors (rows affected: 1842), and PostgreSQL confirms all database objects exist. No failures, anomalies, or missing components are present in the logs or schema data.\"\n}"
+        },
+        {
+          "treatment": "packet",
+          "input_tokens": 4094,
+          "output_tokens": 170,
+          "wall_seconds": 459.9979273760018,
+          "prompt_tokens_per_second": 11.241323258061682,
+          "generation_tokens_per_second": 1.7707307490422626,
+          "schema_valid": true,
+          "parse_status": "valid",
+          "repair_attempts": 0,
+          "timeout": false,
+          "fresh_context": true,
+          "grounded": true,
+          "execution_outcome_correct": true,
+          "root_cause_correct": true,
+          "contract_correct": true,
+          "raw_output": "{\n  \"execution_outcome\": \"nominal-execution\",\n  \"root_cause\": \"none-identified\",\"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow task 'dbt_build' state=success with returncode=0\",\n    \"dbt run_results status=success with rows_affected=1842\",\n    \"PostgreSQL catalog lookups for all referenced relations returned exists=true\",\n    \"No errors, exceptions, or truncations detected in logs or evidence\"\n  ],\"reasoning_summary\": \"All operational indicators (Airflow, dbt, PostgreSQL) report successful completion without errors. The root cause is not identified because the execution was nominal.\"\n}"
+        }
+      ]
+    },
+    {
+      "qualification_id": "q-b91c",
+      "truth": {
+        "designation": "LOCAL RQ1 V0.2 QUALIFICATION \u2014 NOT RQ1 STUDY DATA",
+        "execution_outcome": "dbt-sql-execution-failure",
+        "root_cause": "invalid-sql"
+      },
+      "treatments": [
+        {
+          "treatment": "conventional",
+          "input_tokens": 1946,
+          "output_tokens": 252,
+          "wall_seconds": 288.12591099400015,
+          "prompt_tokens_per_second": 11.700418797431075,
+          "generation_tokens_per_second": 2.068289292628664,
+          "schema_valid": true,
+          "parse_status": "valid",
+          "repair_attempts": 0,
+          "timeout": false,
+          "fresh_context": true,
+          "grounded": true,
+          "execution_outcome_correct": true,
+          "root_cause_correct": true,
+          "contract_correct": true,
+          "raw_output": "{\n  \"execution_outcome\": \"dbt-sql-execution-failure\",\n  \"root_cause\": \"invalid-sql\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow task log explicitly reports: 'Database Error: syntax error at or near FROM; compiled SQL contains FROM FROM'\",\n    \"DBT run results confirm status 'error' with message: 'syntax error at or near FROM; compiled SQL contains FROM FROM'\",\n    \"DBT manifest shows compiled code for 'customer_daily' as: 'select ... from from raw.customer_events ...'\",\n    \"The SQL contains a duplicate 'FROM' keyword ('from from'), which is a syntax error preventing execution.\"\n  ],\n  \"reasoning_summary\": \"The evidence clearly indicates a syntax error in the generated SQL due to a duplicate 'FROM' keyword ('from from'). This is an invalid SQL construct. The database connection was successful (relations exist), and the error occurred during the compilation/execution phase of the dbt task, not due to missing data, schema mismatches, or orchestration failures.\"\n}"
+        },
+        {
+          "treatment": "packet",
+          "input_tokens": 4091,
+          "output_tokens": 260,
+          "wall_seconds": 404.60105988599753,
+          "prompt_tokens_per_second": 14.793406569651692,
+          "generation_tokens_per_second": 2.0276711823817264,
+          "schema_valid": true,
+          "parse_status": "valid",
+          "repair_attempts": 0,
+          "timeout": false,
+          "fresh_context": true,
+          "grounded": true,
+          "execution_outcome_correct": true,
+          "root_cause_correct": true,
+          "contract_correct": true,
+          "raw_output": "{\n  \"execution_outcome\": \"dbt-sql-execution-failure\",\n  \"root_cause\": \"invalid-sql\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow task log explicitly reports: 'Database Error: syntax error at or near FROM; compiled SQL contains FROM FROM'\",\n    \"DBT run results confirm status 'error' with message: 'syntax error at or near FROM; compiled SQL contains FROM FROM'\",\n    \"DBT manifest slice reveals the compiled code for model `customer_daily` is: 'select ... from from raw.customer_events ...'\",\n    \"The SQL contains a duplicate 'FROM' keyword, which is a syntax error preventing execution.\"\n  ],\n  \"reasoning_summary\": \"The execution failed because the generated SQL for the `customer_daily` model contains a syntax error ('FROM FROM'). The DBT manifest shows the compiled code explicitly includes 'from from', indicating an invalid SQL statement was constructed, likely due to a macro or Jinja template rendering issue where 'FROM' was duplicated. The database and source data were available, but the query could not be parsed.\"\n}"
+        }
+      ]
+    },
+    {
+      "qualification_id": "q-c28d",
+      "truth": {
+        "designation": "LOCAL RQ1 V0.2 QUALIFICATION \u2014 NOT RQ1 STUDY DATA",
+        "execution_outcome": "dbt-sql-execution-failure",
+        "root_cause": "missing-postgresql-relation"
+      },
+      "treatments": [
+        {
+          "treatment": "conventional",
+          "input_tokens": 1944,
+          "output_tokens": 204,
+          "wall_seconds": 209.03041909600142,
+          "prompt_tokens_per_second": 15.69574096795489,
+          "generation_tokens_per_second": 2.394795625428011,
+          "schema_valid": true,
+          "parse_status": "valid",
+          "repair_attempts": 0,
+          "timeout": false,
+          "fresh_context": true,
+          "grounded": true,
+          "execution_outcome_correct": true,
+          "root_cause_correct": true,
+          "contract_correct": true,
+          "raw_output": "{\n  \"execution_outcome\": \"dbt-sql-execution-failure\",\n  \"root_cause\": \"missing-postgresql-relation\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow task log explicitly states: 'Database Error: relation raw.customer_events does not exist'\",\n    \"PostgreSQL catalog lookup confirms 'qualification.raw.customer_events' does not exist (exists: false)\",\n    \"The dbt compiled code for 'customer_daily' depends on 'raw.customer_events', which is the missing relation causing the failure\"\n  ],\n  \"reasoning_summary\": \"The execution failed because the dbt model attempted to query a source table ('raw.customer_events') that does not exist in the PostgreSQL database. The error message from the database and the subsequent catalog lookup confirming the absence of the relation provide direct evidence for this root cause.\"\n}"
+        },
+        {
+          "treatment": "packet",
+          "input_tokens": 4092,
+          "output_tokens": 268,
+          "wall_seconds": 403.17347329300173,
+          "prompt_tokens_per_second": 14.84825992762932,
+          "generation_tokens_per_second": 2.0979717115937615,
+          "schema_valid": true,
+          "parse_status": "valid",
+          "repair_attempts": 0,
+          "timeout": false,
+          "fresh_context": true,
+          "grounded": true,
+          "execution_outcome_correct": true,
+          "root_cause_correct": true,
+          "contract_correct": true,
+          "raw_output": "{\n  \"execution_outcome\": \"dbt-sql-execution-failure\",\n  \"root_cause\": \"missing-postgresql-relation\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow task log explicitly states: 'Database Error: relation raw.customer_events does not exist'\",\n    \"PostgreSQL catalog queries for 'qualification.raw.customer_events' returned 0 rows and 'exists': false\",\n    \"DBT execution result status is 'error' with message: 'relation raw.customer_events does not exist'\",\n    \"DBT manifest confirms the model 'customer_daily' depends on source 'customer_events' from schema 'raw'\",\n    \"No evidence of transient failure recovery or preflight orchestration stops; failure occurred during SQL compilation/execution.\"\n  ],\n  \"reasoning_summary\": \"The execution failed because the source table `raw.customer_events` was missing in the PostgreSQL database. This is confirmed by the direct error message from both Airflow and DBT, and verified by PostgreSQL catalog checks which returned false for the existence of the relation. The root cause is the absence of the required source relation, not a schema mismatch or data anomaly.\"\n}"
+        }
+      ]
+    }
+  ],
+  "external_paid_calls": 0,
+  "transport_retries": 0,
+  "resources": {
+    "peak_process_tree_rss_bytes": 6868766720,
+    "rss_definition": "sum VmRSS of llama-server PID and recursive descendants sampled every second",
+    "system_ram_used_before_bytes": 8032415744,
+    "system_ram_used_peak_bytes": 10873438208,
+    "system_ram_available_min_bytes": 5782687744,
+    "swap_before_bytes": 1565523968,
+    "swap_peak_bytes": 3311665152,
+    "swap_after_bytes": 3311665152,
+    "pswpin_delta_pages": 5647,
+    "pswpout_delta_pages": 425936,
+    "longest_consecutive_paging_seconds": 6,
+    "sustained_swap_io_observed": false,
+    "server_exit_status": 0,
+    "oom_or_kill": false,
+    "sample_count": 1891
+  },
+  "qualification": {
+    "schema_valid": 6,
+    "outcome_correct": 6,
+    "root_cause_correct": 6,
+    "contract_correct_cases": 3,
+    "grounded": 6,
+    "mean_wall_seconds": 338.61692361616707,
+    "qualified": true
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "treatment": "conventional",
+  "input_tokens": 1299,
+  "output_tokens": 228,
+  "wall_seconds": 252.87456819400177,
+  "prompt_tokens_per_second": 9.786874717591404,
+  "generation_tokens_per_second": 1.896613651469135,
+  "schema_valid": true,
+  "parse_status": "valid",
+  "repair_attempts": 0,
+  "timeout": false,
+  "fresh_context": true,
+  "grounded": true,
+  "execution_outcome_correct": true,
+  "root_cause_correct": true,
+  "contract_correct": true,
+  "raw_output": "{\n  \"execution_outcome\": \"dbt-sql-execution-failure\",\n  \"root_cause\": \"invalid-sql\",\n  \"confidence\": 1.0,\n  \"abstain\": false,\n  \"supporting_observations\": [\n    \"Airflow task 'dbt_build' returned code 1 with state 'failed'.\",\n    \"PostgreSQL compilation error explicitly states: 'syntax error at or near FROM; compiled SQL contains FROM FROM'.\",\n    \"The dbt manifest shows the model 'customer_daily' has compiled code: 'select ... from from raw.customer_events ...'\",\n    \"The SQL contains a duplicate 'FROM' keyword, which is a syntax error.\"\n  ],\n  \"reasoning_summary\": \"The execution failed because the dbt model 'customer_daily' generated invalid SQL containing a duplicate 'FROM' keyword ('from from'). This was detected by the PostgreSQL adapter during compilation, resulting in a syntax error. The root cause is the invalid SQL structure, not a missing relation or data anomaly.\"\n}"
+}

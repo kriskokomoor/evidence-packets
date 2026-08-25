@@ -1,0 +1,15 @@
+{
+  "case_id": "case-03",
+  "input_tokens": 5334,
+  "output_tokens": 435,
+  "elapsed_wall_seconds": 184.27020925004035,
+  "output_status": "valid",
+  "structured_output_valid": true,
+  "schema_repair_required": false,
+  "diagnostic_correct": true,
+  "grounding_quality": "strong",
+  "legitimate_support": true,
+  "major_unsupported_claim": false,
+  "raw_output": "{\n  \"classification\": \"dbt SQL/execution failure\",\n  \"confidence\": 0.95,\n  \"abstain\": false,\n  \"important_alternative\": \"PostgreSQL relation 'customer_events' does not exist\",\n  \"supporting_observations\": [\n    \"The Airflow task log explicitly states: 'Database Error in model customer_daily (models/customer_daily.sql) ... relation \\\"raw.customer_events\\\" does not exist'\",\n    \"The dbt run result confirms this error: 'relation \\\"raw.customer_events\\\" does not exist'\",\n    \"The PostgreSQL catalog observation confirms the absence of the relation: 'pg_class lookup for schema=raw relname=customer_events returned zero rows'\",\n    \"The compiled SQL code attempts to select from 'raw.customer_events', which is a direct reference to the non-existent relation\",\n    \"The Airflow task state record indicates the task failed with an error status (exit status 1)\",\n    \"The execution timeout was 300s, suggesting the failure was not due to a timeout but rather a database object missing\",\n    \"The reference field guide explicitly states: 'An absent database object is reported by PostgreSQL as a relation that does not exist and can be corroborated with an empty catalog lookup'\",\n    \"The reference field guide also notes: 'Do not treat a healthy connection as proof that every relation exists. Do not treat a compiled SQL path as proof that execution succeeded.'\"\n  ],\n  \"reasoning_summary\": \"The evidence is highly consistent across multiple sources (Airflow task logs, dbt run results, and PostgreSQL catalog observations). The Airflow task log provides the most direct confirmation of the failure state, while the PostgreSQL catalog observation corroborates the absence of the relation. The compiled SQL code is syntactically valid but fails to execute because the target relation does not exist. There is no evidence suggesting the relation exists but is simply not connected to the database, as the catalog lookup returned zero rows. The failure is definitively a missing database object rather than a syntax error or connection issue.\"\n}",
+  "error": null
+}
