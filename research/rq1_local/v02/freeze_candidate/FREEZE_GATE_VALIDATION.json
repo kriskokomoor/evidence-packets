@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "all-required-components-resolved",
+      "passed": true
+    },
+    {
+      "detail": "[]",
+      "name": "component-hashes-current",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "runtime-pin-current",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "trial-manifest-60-pairs-120-trials",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "scenario-definitions-complete",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "randomization-seed-present",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "loopback-endpoint",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "qualification-preserved",
+      "passed": true
+    },
+    {
+      "detail": "False",
+      "name": "study-not-executed",
+      "passed": true
+    },
+    {
+      "detail": "[]",
+      "name": "study-scope-clean",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "hosted-local-separation",
+      "passed": true
+    }
+  ],
+  "experiment_frozen": false,
+  "schema_version": "rq1-local-freeze-gate-v0.2",
+  "status": "PASS",
+  "study_executed": false
+}

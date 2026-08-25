@@ -1,0 +1,20 @@
+{
+  "branch": "main",
+  "experiment_frozen": false,
+  "final_study_content_commit": "353443c62aacb61a0bb15a4a63c65624a89a6a4a",
+  "initial_audited_lineage_commit": "d9fb034d3b0321fd63bec090255f02ac6328879f",
+  "repository_worktree_clean": false,
+  "schema_version": "rq1-local-git-state-v0.2",
+  "stage_a_study_scope_clean": true,
+  "stage_b_declared_attestation_paths": [
+    "research/rq1_local/v02/freeze_candidate/FREEZE_GATE_VALIDATION.json",
+    "research/rq1_local/v02/freeze_candidate/freeze-attestation.json",
+    "research/rq1_local/v02/freeze_candidate/git-state.json"
+  ],
+  "stage_b_parent_expected": "353443c62aacb61a0bb15a4a63c65624a89a6a4a",
+  "unrelated_hosted_dirty_state": [
+    "research/rq1/reference/models/unit_01.sql",
+    "research/rq1/audits/",
+    "research/rq1/study/runs/"
+  ]
+}
