@@ -1,0 +1,28 @@
+{
+  "automatic_inference_retries": 0,
+  "categories": {
+    "diagnostic_abstention": "valid scored response when schema-valid and abstain=true; never an invalidation by itself",
+    "incorrect_diagnosis": "valid trial scored incorrect; never invalidated or retried",
+    "infrastructure_failure": [
+      "llama.cpp transport failure",
+      "timeout",
+      "process kill or OOM"
+    ],
+    "invalid_trial": [
+      "required-success subject execution failed",
+      "fault injection failed",
+      "canonical capture failed",
+      "equivalence failed",
+      "leakage failed",
+      "required relationship qualification missing",
+      "presentation malformed",
+      "resource guardrail failed",
+      "duplicate execution identity",
+      "context reuse",
+      "model/runtime hash mismatch",
+      "non-loopback endpoint"
+    ],
+    "schema_invalid_response": "completed diagnostic attempt recorded as invalid trial; never retried automatically"
+  },
+  "version": "rq1-local-invalidation-v0.2"
+}

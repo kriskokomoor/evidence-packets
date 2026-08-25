@@ -1,0 +1,11 @@
+{
+  "expected_mean_seconds_per_request": 301.4916,
+  "external_inference_requests": 0,
+  "maximum_attempts": 120,
+  "maximum_planned_requests": 120,
+  "paid_inference_requests": 0,
+  "process_tree_rss_monitoring": true,
+  "projected_serial_seconds": 36178.99,
+  "sustained_paging_threshold_seconds": 60,
+  "swap_and_paging_monitoring": true
+}

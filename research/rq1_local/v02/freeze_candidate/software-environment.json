@@ -1,0 +1,5 @@
+{
+  "implementation": "CPython",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "python": "3.14.2 (main, Dec 12 2025, 15:20:16) [GCC 11.4.0]"
+}

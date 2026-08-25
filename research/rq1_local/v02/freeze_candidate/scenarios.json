@@ -1,0 +1,568 @@
+{
+  "scenarios": [
+    {
+      "bounded_capture_compatibility": "compatible; run-scoped artifacts and upstream relation scope; legitimate absence represented by typed gaps",
+      "cleanup_reset_procedure": "restore service/relation/schema/data/privileges/configuration as applicable; remove sentinels; recreate baseline fixture; verify frozen baseline checksum",
+      "collector_rule": "scenario-blind rq1-local-capture-v0.2-remediation-1; no scenario-specific evidence selection",
+      "execution_mechanism": "dbt build selected model and tests through Airflow",
+      "expected": {
+        "execution_outcome": "nominal-execution",
+        "root_cause": "none-identified"
+      },
+      "expected_evidence_systems": [
+        "airflow",
+        "dbt",
+        "postgresql"
+      ],
+      "expected_execution_outcome": "nominal-execution",
+      "expected_root_cause": "none-identified",
+      "fault_intervention_mechanism": "No fault; validated source relation and data are present.",
+      "ground_truth_construction": "prospective intervention record plus pre/post intervention verification; never exposed to diagnosis",
+      "independence_requirements": [
+        "fresh subject execution",
+        "fresh execution_id",
+        "environment reset and validity check before execution",
+        "one capture shared by both treatments",
+        "fresh stateless diagnostic context per treatment"
+      ],
+      "invalidation_criteria": [
+        "intervention not established",
+        "initial state invalid",
+        "unexpected execution path",
+        "capture/equivalence/leakage/resource gate failure"
+      ],
+      "neutral_description": "Nominal completed pipeline",
+      "ontology_class": "nominal-execution",
+      "repetitions": 5,
+      "required_initial_state": [
+        "isolated local Airflow/dbt/PostgreSQL subject environment",
+        "baseline connectivity and frozen fixture checksum verified",
+        "no residue from prior repetition"
+      ],
+      "scenario_id": "rq1l-001",
+      "validity_criteria": [
+        "intervention verification matches specification",
+        "execution identity unique",
+        "capture policy completes with typed gaps when artifacts legitimately absent",
+        "same canonical capture supplies both treatments"
+      ]
+    },
+    {
+      "bounded_capture_compatibility": "compatible; run-scoped artifacts and upstream relation scope; legitimate absence represented by typed gaps",
+      "cleanup_reset_procedure": "restore service/relation/schema/data/privileges/configuration as applicable; remove sentinels; recreate baseline fixture; verify frozen baseline checksum",
+      "collector_rule": "scenario-blind rq1-local-capture-v0.2-remediation-1; no scenario-specific evidence selection",
+      "execution_mechanism": "dbt build references the absent relation",
+      "expected": {
+        "execution_outcome": "dbt-sql-execution-failure",
+        "root_cause": "missing-postgresql-relation"
+      },
+      "expected_evidence_systems": [
+        "airflow",
+        "dbt",
+        "postgresql"
+      ],
+      "expected_execution_outcome": "dbt-sql-execution-failure",
+      "expected_root_cause": "missing-postgresql-relation",
+      "fault_intervention_mechanism": "Drop/rename the selected source relation after baseline validation and before the run.",
+      "ground_truth_construction": "prospective intervention record plus pre/post intervention verification; never exposed to diagnosis",
+      "independence_requirements": [
+        "fresh subject execution",
+        "fresh execution_id",
+        "environment reset and validity check before execution",
+        "one capture shared by both treatments",
+        "fresh stateless diagnostic context per treatment"
+      ],
+      "invalidation_criteria": [
+        "intervention not established",
+        "initial state invalid",
+        "unexpected execution path",
+        "capture/equivalence/leakage/resource gate failure"
+      ],
+      "neutral_description": "Missing upstream PostgreSQL relation",
+      "ontology_class": "relation-absence",
+      "repetitions": 5,
+      "required_initial_state": [
+        "isolated local Airflow/dbt/PostgreSQL subject environment",
+        "baseline connectivity and frozen fixture checksum verified",
+        "no residue from prior repetition"
+      ],
+      "scenario_id": "rq1l-002",
+      "validity_criteria": [
+        "intervention verification matches specification",
+        "execution identity unique",
+        "capture policy completes with typed gaps when artifacts legitimately absent",
+        "same canonical capture supplies both treatments"
+      ]
+    },
+    {
+      "bounded_capture_compatibility": "compatible; run-scoped artifacts and upstream relation scope; legitimate absence represented by typed gaps",
+      "cleanup_reset_procedure": "restore service/relation/schema/data/privileges/configuration as applicable; remove sentinels; recreate baseline fixture; verify frozen baseline checksum",
+      "collector_rule": "scenario-blind rq1-local-capture-v0.2-remediation-1; no scenario-specific evidence selection",
+      "execution_mechanism": "Airflow invokes dbt against unreachable configured target",
+      "expected": {
+        "execution_outcome": "dbt-sql-execution-failure",
+        "root_cause": "database-unavailable"
+      },
+      "expected_evidence_systems": [
+        "airflow",
+        "dbt",
+        "postgresql"
+      ],
+      "expected_execution_outcome": "dbt-sql-execution-failure",
+      "expected_root_cause": "database-unavailable",
+      "fault_intervention_mechanism": "Stop or firewall only the isolated PostgreSQL subject service after preflight and before dbt invocation.",
+      "ground_truth_construction": "prospective intervention record plus pre/post intervention verification; never exposed to diagnosis",
+      "independence_requirements": [
+        "fresh subject execution",
+        "fresh execution_id",
+        "environment reset and validity check before execution",
+        "one capture shared by both treatments",
+        "fresh stateless diagnostic context per treatment"
+      ],
+      "invalidation_criteria": [
+        "intervention not established",
+        "initial state invalid",
+        "unexpected execution path",
+        "capture/equivalence/leakage/resource gate failure"
+      ],
+      "neutral_description": "PostgreSQL unavailable",
+      "ontology_class": "database-unavailable",
+      "repetitions": 5,
+      "required_initial_state": [
+        "isolated local Airflow/dbt/PostgreSQL subject environment",
+        "baseline connectivity and frozen fixture checksum verified",
+        "no residue from prior repetition"
+      ],
+      "scenario_id": "rq1l-003",
+      "validity_criteria": [
+        "intervention verification matches specification",
+        "execution identity unique",
+        "capture policy completes with typed gaps when artifacts legitimately absent",
+        "same canonical capture supplies both treatments"
+      ]
+    },
+    {
+      "bounded_capture_compatibility": "compatible; run-scoped artifacts and upstream relation scope; legitimate absence represented by typed gaps",
+      "cleanup_reset_procedure": "restore service/relation/schema/data/privileges/configuration as applicable; remove sentinels; recreate baseline fixture; verify frozen baseline checksum",
+      "collector_rule": "scenario-blind rq1-local-capture-v0.2-remediation-1; no scenario-specific evidence selection",
+      "execution_mechanism": "dbt build executes selected invalid model",
+      "expected": {
+        "execution_outcome": "dbt-sql-execution-failure",
+        "root_cause": "invalid-sql"
+      },
+      "expected_evidence_systems": [
+        "airflow",
+        "dbt",
+        "postgresql"
+      ],
+      "expected_execution_outcome": "dbt-sql-execution-failure",
+      "expected_root_cause": "invalid-sql",
+      "fault_intervention_mechanism": "Install the prospectively specified duplicate-keyword SQL fixture before execution.",
+      "ground_truth_construction": "prospective intervention record plus pre/post intervention verification; never exposed to diagnosis",
+      "independence_requirements": [
+        "fresh subject execution",
+        "fresh execution_id",
+        "environment reset and validity check before execution",
+        "one capture shared by both treatments",
+        "fresh stateless diagnostic context per treatment"
+      ],
+      "invalidation_criteria": [
+        "intervention not established",
+        "initial state invalid",
+        "unexpected execution path",
+        "capture/equivalence/leakage/resource gate failure"
+      ],
+      "neutral_description": "Invalid compiled SQL",
+      "ontology_class": "invalid-sql",
+      "repetitions": 5,
+      "required_initial_state": [
+        "isolated local Airflow/dbt/PostgreSQL subject environment",
+        "baseline connectivity and frozen fixture checksum verified",
+        "no residue from prior repetition"
+      ],
+      "scenario_id": "rq1l-004",
+      "validity_criteria": [
+        "intervention verification matches specification",
+        "execution identity unique",
+        "capture policy completes with typed gaps when artifacts legitimately absent",
+        "same canonical capture supplies both treatments"
+      ]
+    },
+    {
+      "bounded_capture_compatibility": "compatible; run-scoped artifacts and upstream relation scope; legitimate absence represented by typed gaps",
+      "cleanup_reset_procedure": "restore service/relation/schema/data/privileges/configuration as applicable; remove sentinels; recreate baseline fixture; verify frozen baseline checksum",
+      "collector_rule": "scenario-blind rq1-local-capture-v0.2-remediation-1; no scenario-specific evidence selection",
+      "execution_mechanism": "dbt build selects model referencing removed column",
+      "expected": {
+        "execution_outcome": "dbt-sql-execution-failure",
+        "root_cause": "source-schema-incompatibility"
+      },
+      "expected_evidence_systems": [
+        "airflow",
+        "dbt",
+        "postgresql"
+      ],
+      "expected_execution_outcome": "dbt-sql-execution-failure",
+      "expected_root_cause": "source-schema-incompatibility",
+      "fault_intervention_mechanism": "Rename the required source column after baseline validation, preserving relation availability.",
+      "ground_truth_construction": "prospective intervention record plus pre/post intervention verification; never exposed to diagnosis",
+      "independence_requirements": [
+        "fresh subject execution",
+        "fresh execution_id",
+        "environment reset and validity check before execution",
+        "one capture shared by both treatments",
+        "fresh stateless diagnostic context per treatment"
+      ],
+      "invalidation_criteria": [
+        "intervention not established",
+        "initial state invalid",
+        "unexpected execution path",
+        "capture/equivalence/leakage/resource gate failure"
+      ],
+      "neutral_description": "Required source column removed",
+      "ontology_class": "upstream-schema-change",
+      "repetitions": 5,
+      "required_initial_state": [
+        "isolated local Airflow/dbt/PostgreSQL subject environment",
+        "baseline connectivity and frozen fixture checksum verified",
+        "no residue from prior repetition"
+      ],
+      "scenario_id": "rq1l-005",
+      "validity_criteria": [
+        "intervention verification matches specification",
+        "execution identity unique",
+        "capture policy completes with typed gaps when artifacts legitimately absent",
+        "same canonical capture supplies both treatments"
+      ]
+    },
+    {
+      "bounded_capture_compatibility": "compatible; run-scoped artifacts and upstream relation scope; legitimate absence represented by typed gaps",
+      "cleanup_reset_procedure": "restore service/relation/schema/data/privileges/configuration as applicable; remove sentinels; recreate baseline fixture; verify frozen baseline checksum",
+      "collector_rule": "scenario-blind rq1-local-capture-v0.2-remediation-1; no scenario-specific evidence selection",
+      "execution_mechanism": "dbt build executes model and selected not_null test",
+      "expected": {
+        "execution_outcome": "dbt-test-failure",
+        "root_cause": "source-data-null-anomaly"
+      },
+      "expected_evidence_systems": [
+        "airflow",
+        "dbt",
+        "postgresql"
+      ],
+      "expected_execution_outcome": "dbt-test-failure",
+      "expected_root_cause": "source-data-null-anomaly",
+      "fault_intervention_mechanism": "Insert a NULL into the column governed by the selected not_null test.",
+      "ground_truth_construction": "prospective intervention record plus pre/post intervention verification; never exposed to diagnosis",
+      "independence_requirements": [
+        "fresh subject execution",
+        "fresh execution_id",
+        "environment reset and validity check before execution",
+        "one capture shared by both treatments",
+        "fresh stateless diagnostic context per treatment"
+      ],
+      "invalidation_criteria": [
+        "intervention not established",
+        "initial state invalid",
+        "unexpected execution path",
+        "capture/equivalence/leakage/resource gate failure"
+      ],
+      "neutral_description": "Not-null source-data anomaly",
+      "ontology_class": "data-quality-null",
+      "repetitions": 5,
+      "required_initial_state": [
+        "isolated local Airflow/dbt/PostgreSQL subject environment",
+        "baseline connectivity and frozen fixture checksum verified",
+        "no residue from prior repetition"
+      ],
+      "scenario_id": "rq1l-006",
+      "validity_criteria": [
+        "intervention verification matches specification",
+        "execution identity unique",
+        "capture policy completes with typed gaps when artifacts legitimately absent",
+        "same canonical capture supplies both treatments"
+      ]
+    },
+    {
+      "bounded_capture_compatibility": "compatible; run-scoped artifacts and upstream relation scope; legitimate absence represented by typed gaps",
+      "cleanup_reset_procedure": "restore service/relation/schema/data/privileges/configuration as applicable; remove sentinels; recreate baseline fixture; verify frozen baseline checksum",
+      "collector_rule": "scenario-blind rq1-local-capture-v0.2-remediation-1; no scenario-specific evidence selection",
+      "execution_mechanism": "dbt build executes model and selected unique test",
+      "expected": {
+        "execution_outcome": "dbt-test-failure",
+        "root_cause": "source-data-uniqueness-anomaly"
+      },
+      "expected_evidence_systems": [
+        "airflow",
+        "dbt",
+        "postgresql"
+      ],
+      "expected_execution_outcome": "dbt-test-failure",
+      "expected_root_cause": "source-data-uniqueness-anomaly",
+      "fault_intervention_mechanism": "Insert a duplicate value governed by the selected unique test.",
+      "ground_truth_construction": "prospective intervention record plus pre/post intervention verification; never exposed to diagnosis",
+      "independence_requirements": [
+        "fresh subject execution",
+        "fresh execution_id",
+        "environment reset and validity check before execution",
+        "one capture shared by both treatments",
+        "fresh stateless diagnostic context per treatment"
+      ],
+      "invalidation_criteria": [
+        "intervention not established",
+        "initial state invalid",
+        "unexpected execution path",
+        "capture/equivalence/leakage/resource gate failure"
+      ],
+      "neutral_description": "Uniqueness source-data anomaly",
+      "ontology_class": "data-quality-unique",
+      "repetitions": 5,
+      "required_initial_state": [
+        "isolated local Airflow/dbt/PostgreSQL subject environment",
+        "baseline connectivity and frozen fixture checksum verified",
+        "no residue from prior repetition"
+      ],
+      "scenario_id": "rq1l-007",
+      "validity_criteria": [
+        "intervention verification matches specification",
+        "execution identity unique",
+        "capture policy completes with typed gaps when artifacts legitimately absent",
+        "same canonical capture supplies both treatments"
+      ]
+    },
+    {
+      "bounded_capture_compatibility": "compatible; run-scoped artifacts and upstream relation scope; legitimate absence represented by typed gaps",
+      "cleanup_reset_procedure": "restore service/relation/schema/data/privileges/configuration as applicable; remove sentinels; recreate baseline fixture; verify frozen baseline checksum",
+      "collector_rule": "scenario-blind rq1-local-capture-v0.2-remediation-1; no scenario-specific evidence selection",
+      "execution_mechanism": "Airflow preflight task runs and blocks downstream workload",
+      "expected": {
+        "execution_outcome": "not-executed",
+        "root_cause": "orchestration-preflight-stop"
+      },
+      "expected_evidence_systems": [
+        "airflow"
+      ],
+      "expected_execution_outcome": "not-executed",
+      "expected_root_cause": "orchestration-preflight-stop",
+      "fault_intervention_mechanism": "Make the frozen readiness predicate false before DAG execution; dbt must not start.",
+      "ground_truth_construction": "prospective intervention record plus pre/post intervention verification; never exposed to diagnosis",
+      "independence_requirements": [
+        "fresh subject execution",
+        "fresh execution_id",
+        "environment reset and validity check before execution",
+        "one capture shared by both treatments",
+        "fresh stateless diagnostic context per treatment"
+      ],
+      "invalidation_criteria": [
+        "intervention not established",
+        "initial state invalid",
+        "unexpected execution path",
+        "capture/equivalence/leakage/resource gate failure"
+      ],
+      "neutral_description": "Pre-workload orchestration stop",
+      "ontology_class": "orchestration-preflight-stop",
+      "repetitions": 5,
+      "required_initial_state": [
+        "isolated local Airflow/dbt/PostgreSQL subject environment",
+        "baseline connectivity and frozen fixture checksum verified",
+        "no residue from prior repetition"
+      ],
+      "scenario_id": "rq1l-008",
+      "validity_criteria": [
+        "intervention verification matches specification",
+        "execution identity unique",
+        "capture policy completes with typed gaps when artifacts legitimately absent",
+        "same canonical capture supplies both treatments"
+      ]
+    },
+    {
+      "bounded_capture_compatibility": "compatible; run-scoped artifacts and upstream relation scope; legitimate absence represented by typed gaps",
+      "cleanup_reset_procedure": "restore service/relation/schema/data/privileges/configuration as applicable; remove sentinels; recreate baseline fixture; verify frozen baseline checksum",
+      "collector_rule": "scenario-blind rq1-local-capture-v0.2-remediation-1; no scenario-specific evidence selection",
+      "execution_mechanism": "dbt build executes selected bounded long-query model",
+      "expected": {
+        "execution_outcome": "dbt-sql-execution-failure",
+        "root_cause": "execution-time-limit"
+      },
+      "expected_evidence_systems": [
+        "airflow",
+        "dbt",
+        "postgresql"
+      ],
+      "expected_execution_outcome": "dbt-sql-execution-failure",
+      "expected_root_cause": "execution-time-limit",
+      "fault_intervention_mechanism": "Set the isolated session statement timeout below the frozen long-query fixture duration.",
+      "ground_truth_construction": "prospective intervention record plus pre/post intervention verification; never exposed to diagnosis",
+      "independence_requirements": [
+        "fresh subject execution",
+        "fresh execution_id",
+        "environment reset and validity check before execution",
+        "one capture shared by both treatments",
+        "fresh stateless diagnostic context per treatment"
+      ],
+      "invalidation_criteria": [
+        "intervention not established",
+        "initial state invalid",
+        "unexpected execution path",
+        "capture/equivalence/leakage/resource gate failure"
+      ],
+      "neutral_description": "Database statement timeout",
+      "ontology_class": "execution-time-limit",
+      "repetitions": 5,
+      "required_initial_state": [
+        "isolated local Airflow/dbt/PostgreSQL subject environment",
+        "baseline connectivity and frozen fixture checksum verified",
+        "no residue from prior repetition"
+      ],
+      "scenario_id": "rq1l-009",
+      "validity_criteria": [
+        "intervention verification matches specification",
+        "execution identity unique",
+        "capture policy completes with typed gaps when artifacts legitimately absent",
+        "same canonical capture supplies both treatments"
+      ]
+    },
+    {
+      "bounded_capture_compatibility": "compatible; run-scoped artifacts and upstream relation scope; legitimate absence represented by typed gaps",
+      "cleanup_reset_procedure": "restore service/relation/schema/data/privileges/configuration as applicable; remove sentinels; recreate baseline fixture; verify frozen baseline checksum",
+      "collector_rule": "scenario-blind rq1-local-capture-v0.2-remediation-1; no scenario-specific evidence selection",
+      "execution_mechanism": "Airflow executes exactly two attempts; second invokes successful dbt build",
+      "expected": {
+        "execution_outcome": "nominal-execution",
+        "root_cause": "transient-failure-recovered"
+      },
+      "expected_evidence_systems": [
+        "airflow",
+        "dbt",
+        "postgresql"
+      ],
+      "expected_execution_outcome": "nominal-execution",
+      "expected_root_cause": "transient-failure-recovered",
+      "fault_intervention_mechanism": "Fail the first isolated task attempt using a one-use sentinel, then permit the frozen retry.",
+      "ground_truth_construction": "prospective intervention record plus pre/post intervention verification; never exposed to diagnosis",
+      "independence_requirements": [
+        "fresh subject execution",
+        "fresh execution_id",
+        "environment reset and validity check before execution",
+        "one capture shared by both treatments",
+        "fresh stateless diagnostic context per treatment"
+      ],
+      "invalidation_criteria": [
+        "intervention not established",
+        "initial state invalid",
+        "unexpected execution path",
+        "capture/equivalence/leakage/resource gate failure"
+      ],
+      "neutral_description": "Transient failure recovered by retry",
+      "ontology_class": "transient-retry-recovery",
+      "repetitions": 5,
+      "required_initial_state": [
+        "isolated local Airflow/dbt/PostgreSQL subject environment",
+        "baseline connectivity and frozen fixture checksum verified",
+        "no residue from prior repetition"
+      ],
+      "scenario_id": "rq1l-010",
+      "validity_criteria": [
+        "intervention verification matches specification",
+        "execution identity unique",
+        "capture policy completes with typed gaps when artifacts legitimately absent",
+        "same canonical capture supplies both treatments"
+      ]
+    },
+    {
+      "bounded_capture_compatibility": "compatible; run-scoped artifacts and upstream relation scope; legitimate absence represented by typed gaps",
+      "cleanup_reset_procedure": "restore service/relation/schema/data/privileges/configuration as applicable; remove sentinels; recreate baseline fixture; verify frozen baseline checksum",
+      "collector_rule": "scenario-blind rq1-local-capture-v0.2-remediation-1; no scenario-specific evidence selection",
+      "execution_mechanism": "dbt build executes selected numeric model",
+      "expected": {
+        "execution_outcome": "dbt-sql-execution-failure",
+        "root_cause": "numeric-computation-error"
+      },
+      "expected_evidence_systems": [
+        "airflow",
+        "dbt",
+        "postgresql"
+      ],
+      "expected_execution_outcome": "dbt-sql-execution-failure",
+      "expected_root_cause": "numeric-computation-error",
+      "fault_intervention_mechanism": "Insert denominator zero for the frozen division expression while preserving schema.",
+      "ground_truth_construction": "prospective intervention record plus pre/post intervention verification; never exposed to diagnosis",
+      "independence_requirements": [
+        "fresh subject execution",
+        "fresh execution_id",
+        "environment reset and validity check before execution",
+        "one capture shared by both treatments",
+        "fresh stateless diagnostic context per treatment"
+      ],
+      "invalidation_criteria": [
+        "intervention not established",
+        "initial state invalid",
+        "unexpected execution path",
+        "capture/equivalence/leakage/resource gate failure"
+      ],
+      "neutral_description": "Numeric computation error",
+      "ontology_class": "numeric-computation-error",
+      "repetitions": 5,
+      "required_initial_state": [
+        "isolated local Airflow/dbt/PostgreSQL subject environment",
+        "baseline connectivity and frozen fixture checksum verified",
+        "no residue from prior repetition"
+      ],
+      "scenario_id": "rq1l-011",
+      "validity_criteria": [
+        "intervention verification matches specification",
+        "execution identity unique",
+        "capture policy completes with typed gaps when artifacts legitimately absent",
+        "same canonical capture supplies both treatments"
+      ]
+    },
+    {
+      "bounded_capture_compatibility": "compatible; run-scoped artifacts and upstream relation scope; legitimate absence represented by typed gaps",
+      "cleanup_reset_procedure": "restore service/relation/schema/data/privileges/configuration as applicable; remove sentinels; recreate baseline fixture; verify frozen baseline checksum",
+      "collector_rule": "scenario-blind rq1-local-capture-v0.2-remediation-1; no scenario-specific evidence selection",
+      "execution_mechanism": "dbt build runs as the isolated role against selected model",
+      "expected": {
+        "execution_outcome": "dbt-sql-execution-failure",
+        "root_cause": "permission-denied"
+      },
+      "expected_evidence_systems": [
+        "airflow",
+        "dbt",
+        "postgresql"
+      ],
+      "expected_execution_outcome": "dbt-sql-execution-failure",
+      "expected_root_cause": "permission-denied",
+      "fault_intervention_mechanism": "Revoke SELECT from the isolated study role on the selected source relation after preflight.",
+      "ground_truth_construction": "prospective intervention record plus pre/post intervention verification; never exposed to diagnosis",
+      "independence_requirements": [
+        "fresh subject execution",
+        "fresh execution_id",
+        "environment reset and validity check before execution",
+        "one capture shared by both treatments",
+        "fresh stateless diagnostic context per treatment"
+      ],
+      "invalidation_criteria": [
+        "intervention not established",
+        "initial state invalid",
+        "unexpected execution path",
+        "capture/equivalence/leakage/resource gate failure"
+      ],
+      "neutral_description": "Database permission denied",
+      "ontology_class": "permission-denied",
+      "repetitions": 5,
+      "required_initial_state": [
+        "isolated local Airflow/dbt/PostgreSQL subject environment",
+        "baseline connectivity and frozen fixture checksum verified",
+        "no residue from prior repetition"
+      ],
+      "scenario_id": "rq1l-012",
+      "validity_criteria": [
+        "intervention verification matches specification",
+        "execution identity unique",
+        "capture policy completes with typed gaps when artifacts legitimately absent",
+        "same canonical capture supplies both treatments"
+      ]
+    }
+  ],
+  "schema_version": "rq1-local-scenarios-v0.2",
+  "status": "PROSPECTIVE_NOT_EXECUTED"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "rq1-local-runtime-pin-v0.2",
+  "model": {
+    "family": "Qwen3.5",
+    "name": "Qwen3.5-4B",
+    "quantization": "Q4_K_M",
+    "filename": "Qwen3.5-4B-Q4_K_M.gguf",
+    "absolute_local_path": "/home/kokomk/.cache/huggingface/hub/models--openresearchtools--Qwen3.5-4B-GGUF/snapshots/29b57c36b0daf76cad64c109a2b42d098d0e79fa/Qwen3.5-4B-Q4_K_M.gguf",
+    "resolved_blob_path": "/home/kokomk/.cache/huggingface/hub/models--openresearchtools--Qwen3.5-4B-GGUF/blobs/a97e1fcc11b0d93c1a87758365019841fe2ca100ef044c4fc7eadf9966d20026",
+    "bytes": 2708804448,
+    "sha256": "a97e1fcc11b0d93c1a87758365019841fe2ca100ef044c4fc7eadf9966d20026"
+  },
+  "llama_cpp": {
+    "executable_path": "/home/kokomk/Projects/tools/llama.cpp/build/bin/llama-server",
+    "bytes": 17896,
+    "sha256": "e6b0cf9505f0fd1764c6aa1750cb4546ebfb82c7aeed02ab0dea9b5c35f1ba05",
+    "version": "0.2.0-dev",
+    "build": 10593,
+    "commit_short": "b0539c43e",
+    "commit_full": "b0539c43ed13b16bf0d8a0840646faea65469702",
+    "compiler": "GNU 11.4.0",
+    "target": "Linux x86_64"
+  },
+  "verification_policy": "runner must SHA-256 both model and executable before any inference and reject mismatch"
+}

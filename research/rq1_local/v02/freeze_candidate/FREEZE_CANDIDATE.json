@@ -1,0 +1,224 @@
+{
+  "component_files": {
+    "CAPTURE_POLICY_V02.md": "6318c8b9a33eb6ffa9cac41a48f69aebda1875c0bfdf2b8244a93676140ccc62",
+    "DIAGNOSTIC_CONTRACT_V02.md": "36625a795eb126a32bd44fe733ba0c3825edb548ba154f5eb84e1d471d06d449",
+    "PACKET_TREATMENT_V02.md": "40f0c6aea92304c557c0f06e9b88c26d70e896776e3fc1a0e06ca2dabcfc2d80",
+    "RELATIONSHIP_RULES_V02.md": "e444393f192696541cee4a3303d35e9f905f72cea8ef025c0d6dbd8d2cb3394b",
+    "diagnostic-prompt-v0.2.txt": "bb2e4b95ccefa5a6dcbacfbe03017d1ecaa38fd26dc5daacba0a261e8edd8c24",
+    "diagnostic-schema-v0.2.json": "86062d3877aeea980401569bbd66788eee07206aa88d6bec73e9a7d663d15d3a",
+    "freeze_candidate/STUDY_DESIGN.md": "1a89fdd29507690815f3df9d04e5443e5b03b706c7f2c4fb6efa473babd3bd1c",
+    "freeze_candidate/assemble_candidate.py": "de9a492ef0e33ca2c15b4786a6ebd6e768e36e763246d542b68b700ee66d78a5",
+    "freeze_candidate/build_freeze_content.py": "e24451f70863395a82662cd3ef938ccbb28730365de1517d8993478345b8a534",
+    "freeze_candidate/diagnostic-config.json": "0da6123c3c8746844667856397858906ed091250de1ec328da87acf04df2b6d5",
+    "freeze_candidate/freeze_gate.py": "c1fbe98d331d9ba1e84e70b2d634f1f93bf03655842ee726102d57448c303f2c",
+    "freeze_candidate/invalidation-rules.json": "1641acd3dbfcfe071ec39c1e430fac9c9af76754fbffa44859e542869dbee09b",
+    "freeze_candidate/randomization.json": "4cd0db1ef2e199debdf292576b43f4564581dd3e24844924988fdcfa875c7ef4",
+    "freeze_candidate/resource-guardrails.json": "cb310a2fb6365eecc86bc1ea6e9b7c81e697b61e014e1483ef5118aa94af54fc",
+    "freeze_candidate/runtime-pin.json": "ca03ed7ca62a164546aa1309e6ff41a6a1e2cd4681f5dede6a841b4316be92ee",
+    "freeze_candidate/scenarios.json": "f3110bf056b4128eb70e6f4fc7fffb49183fb0adf2c7a583a8a96944e2b1e8b4",
+    "freeze_candidate/software-environment.json": "f9a691cff5094657645eaced36c58f9324aaccbb530ba9f9aba2cdbab12908c1",
+    "freeze_candidate/study_runner.py": "8f25ccf4d2a95720d806b66217074ba219eeaada2fcd1d03e966b67f0e52d439",
+    "freeze_candidate/trial-manifest.json": "1df0df7ba144a6a0486d2dd6331c4eaae9097ac82551a11c0de491cbb42518b5",
+    "grader-v0.2.json": "4753da3a4dd698f58a28493f4784b4fe0632fe159f6223a68cb133addccf04a9",
+    "leakage-report.json": "0e1eb0530435399bf40aaf87751214ef013234b9a50e87d96731ef6fdc709afb",
+    "ontology-v0.2.json": "b2f0ad868076ae646f3b27d1b2974a88a63b0fca4ac3c359d3be28c441f18d1d",
+    "policy-v0.2.json": "cbdf97e16703b022885231d256835b6eeee2aeaf644c0b14fd875b18decba3da",
+    "protocol.py": "3b28647712bd8f5511f12f6446a7e285ac5c6c0d6b1a0328d534e72c220cf6ba",
+    "qualification-results/qualification-results.json": "e285b834ebbedc8e8098922b35da525c84db0f3cdf30f846873449c46afea25b"
+  },
+  "components": {
+    "canonicalization": {
+      "path": "protocol.py",
+      "sha256": "3b28647712bd8f5511f12f6446a7e285ac5c6c0d6b1a0328d534e72c220cf6ba",
+      "status": "RESOLVED"
+    },
+    "capture_implementation": {
+      "path": "protocol.py",
+      "sha256": "3b28647712bd8f5511f12f6446a7e285ac5c6c0d6b1a0328d534e72c220cf6ba",
+      "status": "RESOLVED"
+    },
+    "checkpoint_resume": {
+      "path": "freeze_candidate/study_runner.py",
+      "sha256": "8f25ccf4d2a95720d806b66217074ba219eeaada2fcd1d03e966b67f0e52d439",
+      "status": "RESOLVED"
+    },
+    "conventional_presentation": {
+      "path": "protocol.py",
+      "sha256": "3b28647712bd8f5511f12f6446a7e285ac5c6c0d6b1a0328d534e72c220cf6ba",
+      "status": "RESOLVED"
+    },
+    "diagnostic_contract": {
+      "path": "DIAGNOSTIC_CONTRACT_V02.md",
+      "sha256": "36625a795eb126a32bd44fe733ba0c3825edb548ba154f5eb84e1d471d06d449",
+      "status": "RESOLVED"
+    },
+    "equivalence_implementation": {
+      "path": "protocol.py",
+      "sha256": "3b28647712bd8f5511f12f6446a7e285ac5c6c0d6b1a0328d534e72c220cf6ba",
+      "status": "RESOLVED"
+    },
+    "freeze_candidate_assembler": {
+      "path": "freeze_candidate/assemble_candidate.py",
+      "sha256": "de9a492ef0e33ca2c15b4786a6ebd6e768e36e763246d542b68b700ee66d78a5",
+      "status": "RESOLVED"
+    },
+    "freeze_gate": {
+      "path": "freeze_candidate/freeze_gate.py",
+      "sha256": "c1fbe98d331d9ba1e84e70b2d634f1f93bf03655842ee726102d57448c303f2c",
+      "status": "RESOLVED"
+    },
+    "grader": {
+      "path": "grader-v0.2.json",
+      "sha256": "4753da3a4dd698f58a28493f4784b4fe0632fe159f6223a68cb133addccf04a9",
+      "status": "RESOLVED"
+    },
+    "invalidation_rules": {
+      "path": "freeze_candidate/invalidation-rules.json",
+      "sha256": "1641acd3dbfcfe071ec39c1e430fac9c9af76754fbffa44859e542869dbee09b",
+      "status": "RESOLVED"
+    },
+    "leakage_validator": {
+      "path": "protocol.py",
+      "sha256": "3b28647712bd8f5511f12f6446a7e285ac5c6c0d6b1a0328d534e72c220cf6ba",
+      "status": "RESOLVED"
+    },
+    "ontology": {
+      "path": "ontology-v0.2.json",
+      "sha256": "b2f0ad868076ae646f3b27d1b2974a88a63b0fca4ac3c359d3be28c441f18d1d",
+      "status": "RESOLVED"
+    },
+    "output_schema": {
+      "path": "diagnostic-schema-v0.2.json",
+      "sha256": "86062d3877aeea980401569bbd66788eee07206aa88d6bec73e9a7d663d15d3a",
+      "status": "RESOLVED"
+    },
+    "packet_presentation": {
+      "path": "protocol.py",
+      "sha256": "3b28647712bd8f5511f12f6446a7e285ac5c6c0d6b1a0328d534e72c220cf6ba",
+      "status": "RESOLVED"
+    },
+    "prompt": {
+      "path": "diagnostic-prompt-v0.2.txt",
+      "sha256": "bb2e4b95ccefa5a6dcbacfbe03017d1ecaa38fd26dc5daacba0a261e8edd8c24",
+      "status": "RESOLVED"
+    },
+    "qualification_status": {
+      "path": "qualification-results/qualification-results.json",
+      "sha256": "e285b834ebbedc8e8098922b35da525c84db0f3cdf30f846873449c46afea25b",
+      "status": "RESOLVED"
+    },
+    "randomization": {
+      "path": "freeze_candidate/randomization.json",
+      "sha256": "4cd0db1ef2e199debdf292576b43f4564581dd3e24844924988fdcfa875c7ef4",
+      "status": "RESOLVED"
+    },
+    "reference_resolver": {
+      "path": "protocol.py",
+      "sha256": "3b28647712bd8f5511f12f6446a7e285ac5c6c0d6b1a0328d534e72c220cf6ba",
+      "status": "RESOLVED"
+    },
+    "relationship_derivation": {
+      "path": "protocol.py",
+      "sha256": "3b28647712bd8f5511f12f6446a7e285ac5c6c0d6b1a0328d534e72c220cf6ba",
+      "status": "RESOLVED"
+    },
+    "resource_guardrails": {
+      "path": "freeze_candidate/resource-guardrails.json",
+      "sha256": "cb310a2fb6365eecc86bc1ea6e9b7c81e697b61e014e1483ef5118aa94af54fc",
+      "status": "RESOLVED"
+    },
+    "runtime_pin": {
+      "path": "freeze_candidate/runtime-pin.json",
+      "sha256": "ca03ed7ca62a164546aa1309e6ff41a6a1e2cd4681f5dede6a841b4316be92ee",
+      "status": "RESOLVED"
+    },
+    "scenario_definitions": {
+      "path": "freeze_candidate/scenarios.json",
+      "sha256": "f3110bf056b4128eb70e6f4fc7fffb49183fb0adf2c7a583a8a96944e2b1e8b4",
+      "status": "RESOLVED"
+    },
+    "software_environment": {
+      "path": "freeze_candidate/software-environment.json",
+      "sha256": "f9a691cff5094657645eaced36c58f9324aaccbb530ba9f9aba2cdbab12908c1",
+      "status": "RESOLVED"
+    },
+    "study_content_builder": {
+      "path": "freeze_candidate/build_freeze_content.py",
+      "sha256": "e24451f70863395a82662cd3ef938ccbb28730365de1517d8993478345b8a534",
+      "status": "RESOLVED"
+    },
+    "study_runner": {
+      "path": "freeze_candidate/study_runner.py",
+      "sha256": "8f25ccf4d2a95720d806b66217074ba219eeaada2fcd1d03e966b67f0e52d439",
+      "status": "RESOLVED"
+    },
+    "trial_manifest": {
+      "path": "freeze_candidate/trial-manifest.json",
+      "sha256": "1df0df7ba144a6a0486d2dd6331c4eaae9097ac82551a11c0de491cbb42518b5",
+      "status": "RESOLVED"
+    }
+  },
+  "cost": {
+    "external_inference_requests": 0,
+    "paid_inference_requests": 0
+  },
+  "experiment_frozen": false,
+  "required_component_count": 26,
+  "resolved_component_count": 26,
+  "runtime": {
+    "diagnostic_configuration": {
+      "automatic_retries": 0,
+      "context_length": 24576,
+      "endpoint_policy": "loopback-only",
+      "fresh_stateless_context": true,
+      "max_output_tokens": 384,
+      "model": "Qwen3.5-4B",
+      "parallel_slots": 1,
+      "prompt": "../diagnostic-prompt-v0.2.txt",
+      "quantization": "Q4_K_M",
+      "schema": "../diagnostic-schema-v0.2.json",
+      "seed": 42,
+      "temperature": 0,
+      "thinking": false,
+      "threads": 4,
+      "timeout_seconds": 900
+    },
+    "llama_cpp_build": 10593,
+    "llama_cpp_commit": "b0539c43ed13b16bf0d8a0840646faea65469702",
+    "llama_server_sha256": "e6b0cf9505f0fd1764c6aa1750cb4546ebfb82c7aeed02ab0dea9b5c35f1ba05",
+    "model_sha256": "a97e1fcc11b0d93c1a87758365019841fe2ca100ef044c4fc7eadf9966d20026",
+    "server_arguments": [
+      "--host",
+      "127.0.0.1",
+      "--threads",
+      "4",
+      "--threads-batch",
+      "4",
+      "--ctx-size",
+      "24576",
+      "--parallel",
+      "1",
+      "--seed",
+      "42",
+      "--no-webui"
+    ]
+  },
+  "schema_version": "rq1-local-freeze-candidate-v0.2",
+  "status": "READY_FOR_FINAL_ATTESTATION_AUDIT_NOT_FROZEN",
+  "study": {
+    "automatic_retries": 0,
+    "endpoint": "loopback-only",
+    "maximum_requests": 120,
+    "pairs": 60,
+    "randomization": {
+      "algorithm": "pairs sorted by SHA-256(seed:pair:pair_id); within-pair first treatment selected by parity of SHA-256(seed:treatment:pair_id)",
+      "seed": "rq1-local-v02-freeze-20260825-7f3c91d2",
+      "version": "sha256-sort-and-parity-v1"
+    },
+    "repetitions_per_scenario": 5,
+    "scenarios": 12,
+    "trials": 120
+  },
+  "study_content_commit": "d9fb034d3b0321fd63bec090255f02ac6328879f",
+  "study_execution_status": "NOT_EXECUTED"
+}

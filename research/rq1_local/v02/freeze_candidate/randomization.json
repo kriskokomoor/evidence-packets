@@ -1,0 +1,5 @@
+{
+  "algorithm": "pairs sorted by SHA-256(seed:pair:pair_id); within-pair first treatment selected by parity of SHA-256(seed:treatment:pair_id)",
+  "seed": "rq1-local-v02-freeze-20260825-7f3c91d2",
+  "version": "sha256-sort-and-parity-v1"
+}
