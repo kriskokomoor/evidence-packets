@@ -1,0 +1,61 @@
+{
+  "classification": "engineering/apparatus evidence only — excluded from the primary RC1 study",
+  "preserved_on": "2026-08-26",
+  "repository_head": "28358a73541d6fac57adb72f3a59c3bb09cdc8db",
+  "status": {
+    "planned_pairs": 60,
+    "planned_requests": 120,
+    "attempted_requests": 33,
+    "completed_requests": 21,
+    "failed_requests": 12,
+    "invalid_trials": 0,
+    "remaining_requests": 87,
+    "completed_pairs": 16,
+    "next_trial_id": "trial-pair-rq1l-006-04-packet"
+  },
+  "timing": {
+    "first_started_at": "2026-08-25T11:15:34-04:00",
+    "last_record_finished_at": "2026-08-25T16:51:06-04:00",
+    "request_elapsed_sum_seconds": 20132.493802309036,
+    "mean_request_seconds": 610.0755697669405
+  },
+  "inference": {
+    "provider": "local llama.cpp loopback",
+    "endpoint": "http://127.0.0.1:28179",
+    "model": "Qwen3.5-4B",
+    "quantization": "Q4_K_M",
+    "model_sha256": "a97e1fcc11b0d93c1a87758365019841fe2ca100ef044c4fc7eadf9966d20026",
+    "llama_cpp_commit": "b0539c43ed13b16bf0d8a0840646faea65469702",
+    "llama_cpp_executable_sha256": "e6b0cf9505f0fd1764c6aa1750cb4546ebfb82c7aeed02ab0dea9b5c35f1ba05",
+    "context_length": 24576,
+    "max_output_tokens": 384,
+    "parallel_slots": 1,
+    "threads": 4,
+    "seed": 42,
+    "temperature": 0,
+    "thinking": false,
+    "fresh_stateless_context": true,
+    "timeout_seconds": 900,
+    "automatic_retries": 0
+  },
+  "failures": {
+    "count": 12,
+    "type": "TimeoutError",
+    "message": "timed out",
+    "approximate_seconds_each": 900.1
+  },
+  "token_accounting": {
+    "responses_with_usage": 21,
+    "prompt_tokens": 182109,
+    "completion_tokens": 6389,
+    "total_tokens": 188498
+  },
+  "external_inference_requests": 0,
+  "paid_inference_requests": 0,
+  "runner_active_at_preservation": false,
+  "server_active_at_preservation": false,
+  "runner_stopped": true,
+  "termination_reason": "Repeated timeout/failure behavior made the local model unsuitable as the inference instrument for the primary RC1 study.",
+  "pooling_policy": "Do not pool this run with hosted-provider results."
+}
+

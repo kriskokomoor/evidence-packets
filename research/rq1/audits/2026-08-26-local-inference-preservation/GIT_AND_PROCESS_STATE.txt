@@ -1,0 +1,25 @@
+Preservation inspection date: 2026-08-26 (America/New_York)
+Repository HEAD: 28358a73541d6fac57adb72f3a59c3bb09cdc8db
+Branch: main, ahead of origin/main by 11 commits at inspection
+
+Pre-existing working-tree state:
+ M research/rq1/reference/models/unit_01.sql
+?? research/rq1/audits/
+?? research/rq1/study/runs/
+?? research/rq1_local/v02_execution_apparatus/study_state/completions/
+
+Modified SQL diff:
+- select operations_source.unit_retry() as id
++ select id, value from operations_source.unit_input
+
+Process inspection:
+- No diagnostic_runner.py process was active.
+- No llama-server process bound/configured for port 28179 was active.
+- Consequently no stop signal was sent and no local run was restarted.
+
+Previously observed execution identifiers (historical, not active):
+- runner unified session: 57039
+- monitor cell: 609
+- llama-server unified session: 59517
+- llama-server PID: 1059728
+
