@@ -1,0 +1,85 @@
+{
+  "date": "2026-08-26T08:40:34-04:00",
+  "watermark": "PROVIDER QUALIFICATION — EXCLUDED FROM RC1 STUDY",
+  "excluded_from_study": true,
+  "git_head": "28358a73541d6fac57adb72f3a59c3bb09cdc8db",
+  "provider": "openai-responses-v1",
+  "requested_model": "gpt-5.4-nano-2026-03-17",
+  "model_availability_check": {
+    "id": "gpt-5.4-nano-2026-03-17",
+    "object": "model",
+    "owned_by": "system",
+    "available": true
+  },
+  "configuration": {
+    "reasoning_effort": "low",
+    "max_output_tokens": 2000,
+    "timeout_seconds": 180,
+    "store": false,
+    "tools": [],
+    "tool_choice": "none",
+    "conversation": null,
+    "previous_response_id": null,
+    "temperature": "omitted",
+    "max_transient_retries": 1
+  },
+  "planned_qualification_requests": 4,
+  "observed_request_count": 1,
+  "requests": [
+    {
+      "qualification_scenario_id": "impl-001/run-2",
+      "presentation_condition": "conventional",
+      "requested_model_identifier": "gpt-5.4-nano-2026-03-17",
+      "provider_response_id": null,
+      "http_request_id": null,
+      "input_tokens": null,
+      "output_tokens": null,
+      "latency_seconds": null,
+      "structured_output_valid": false,
+      "citation_reference_resolution_completed": false,
+      "grader_completed": false,
+      "completion_status": "REJECTED_CONTEXT_LENGTH",
+      "error": {
+        "http_status": 400,
+        "type": "invalid_request_error",
+        "param": "input",
+        "code": "context_length_exceeded",
+        "message": "Your input exceeds the context window of this model. Please adjust your input and try again."
+      },
+      "retry_count": 0,
+      "serialized_input_bytes": 473728,
+      "hashes": {
+        "system_prompt": "sha256:5b1bb929215b2b2f749eb7c37c194a83307f5c83c8e96bb828f7e36f746ac055",
+        "task_prompt": "sha256:c4cfa5e6a542f7a7530b0d34955be8446694f8c5665913bf523074856639a01f",
+        "evidence_payload": "sha256:a0efcaaf9f47278d5ae45bbfe741e4bb7ea11b448029c34bc007da3426358758",
+        "structured_output_schema": "sha256:0860008e6a1cf74dd9212d154a1662db1ef1d4eeed6656edc38c5bd645fb5481"
+      }
+    }
+  ],
+  "remaining_requests_not_sent": [
+    "impl-001/run-2 packet positive control",
+    "impl-012/run-2 packet largest serialized bytes",
+    "impl-006/run-2 packet largest frozen lexical token estimate"
+  ],
+  "stop_reason": "The first, smaller frozen qualification input was rejected for context length. Frozen inputs may not be truncated, compressed, summarized, or otherwise changed, so larger requests were not attempted.",
+  "largest_frozen_input_accepted": false,
+  "structured_output_validation": false,
+  "isolation_validation": "NOT_ESTABLISHED",
+  "reference_resolution_validation": "NOT_RUN",
+  "grader_validation": "NOT_RUN",
+  "competence_floor": {
+    "passed": false,
+    "status": "NOT_RUN_DUE_TO_CONTEXT_CAPABILITY_FAILURE"
+  },
+  "token_usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "provider_reported_usage_available": false
+  },
+  "qualification_cost_usd": null,
+  "qualification_cost_note": "The API rejected the request before returning token usage. No provider-reported billable usage is available; actual charge, if any, cannot be established from the response.",
+  "full_study_cost_estimate_usd": 4.983732,
+  "full_study_cost_estimate_note": "Theoretical only and not an executable-study estimate because this model rejected the frozen input contract. It uses 23,418,660 estimated input tokens from 60 times the frozen mean conventional-plus-packet lexical estimates, plus the conservative frozen maximum of 2,000 output tokens for each of 120 requests, at $0.20/M input and $1.25/M output.",
+  "total_retries": 0,
+  "verdict": "NANO_FAILED_CONTEXT_CAPABILITY"
+}

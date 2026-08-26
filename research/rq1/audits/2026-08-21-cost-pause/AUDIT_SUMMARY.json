@@ -1,0 +1,834 @@
+{
+  "audit_status": "RQ1 EXECUTION MANUALLY PAUSED FOR COST REVIEW",
+  "complete_pair_usage": {
+    "conventional": {
+      "input_tokens": 3386687,
+      "max_input_tokens": 136621,
+      "mean_input_tokens": 125432.85185185185,
+      "mean_output_tokens": 1355.2592592592594,
+      "median_input_tokens": 135500,
+      "min_input_tokens": 4595,
+      "output_tokens": 36592,
+      "successful_requests": 27,
+      "total_tokens": 3423279
+    },
+    "packet": {
+      "input_tokens": 6831065,
+      "max_input_tokens": 276122,
+      "mean_input_tokens": 253002.40740740742,
+      "mean_output_tokens": 1293.037037037037,
+      "median_input_tokens": 272848,
+      "min_input_tokens": 4713,
+      "output_tokens": 34912,
+      "successful_requests": 27,
+      "total_tokens": 6865977
+    }
+  },
+  "complete_pairs": 27,
+  "cost": {
+    "actual_provider_cost_metadata_available": false,
+    "empirical_blended_dollars_per_million_total_tokens": 4.040519406075971,
+    "estimated_additional_to_full_token_equivalent": 48.76286703404865,
+    "estimated_incurred_for_55_persisted_successes": 42.68176411232213,
+    "estimated_mean_complete_pair": 1.5397755015586527,
+    "estimated_mean_conventional_request": 0.512289823404161,
+    "estimated_mean_packet_request": 1.0274856781544919,
+    "estimated_projected_full_study_scenario_stratified": 91.44463114637077,
+    "exact_cost_derivable_locally": false,
+    "sanity_check_basis": "$30 observed account-level charge at approximately first 20 complete pairs",
+    "trustworthy_local_price_table_available": false,
+    "warning": "These are rough empirical projections, not provider-price estimates or billing records."
+  },
+  "external_requests_made_during_audit": 0,
+  "failed_persisted_requests": 0,
+  "generated_at": "2026-08-21T22:17:20.889064+00:00",
+  "incomplete_pairs": 1,
+  "inflight": [
+    {
+      "complete_required_artifacts": false,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [
+        "diagnostic-output-raw.json",
+        "grader-output.json"
+      ],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 27,
+      "persisted_request_order": [
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 3,
+      "scenario": "impl-011",
+      "status": "RUNNING"
+    }
+  ],
+  "integrity": {
+    "all_context_ids_unique": true,
+    "all_http_request_ids_unique": true,
+    "all_request_ids_unique": true,
+    "all_successes_frozen_model": true,
+    "all_successes_stateless": true,
+    "all_valid_pairs_equivalence_valid": true,
+    "all_valid_pairs_follow_frozen_order": true,
+    "all_valid_pairs_have_required_artifacts": true,
+    "all_valid_pairs_leakage_valid": true,
+    "all_valid_pairs_match_frozen_plan": true
+  },
+  "invalidated_pairs": 0,
+  "pair_integrity_records": [
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 21,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 2,
+      "scenario": "impl-001",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 20,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 4,
+      "scenario": "impl-001",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 11,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 5,
+      "scenario": "impl-001",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 12,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 3,
+      "scenario": "impl-002",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 23,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 5,
+      "scenario": "impl-002",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 18,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 2,
+      "scenario": "impl-003",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 17,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 3,
+      "scenario": "impl-004",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 8,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 1,
+      "scenario": "impl-005",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 2,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 2,
+      "scenario": "impl-005",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 0,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 3,
+      "scenario": "impl-005",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 1,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 4,
+      "scenario": "impl-005",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 6,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 4,
+      "scenario": "impl-006",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 16,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 5,
+      "scenario": "impl-007",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 4,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 1,
+      "scenario": "impl-008",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 5,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 2,
+      "scenario": "impl-008",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 13,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 1,
+      "scenario": "impl-009",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 10,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 2,
+      "scenario": "impl-009",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 25,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 3,
+      "scenario": "impl-009",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 7,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 5,
+      "scenario": "impl-009",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 3,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 2,
+      "scenario": "impl-010",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 22,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 4,
+      "scenario": "impl-010",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 24,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 1,
+      "scenario": "impl-011",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": false,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [
+        "diagnostic-output-raw.json",
+        "grader-output.json"
+      ],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 27,
+      "persisted_request_order": [
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 3,
+      "scenario": "impl-011",
+      "status": "RUNNING"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 15,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 5,
+      "scenario": "impl-011",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 26,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 1,
+      "scenario": "impl-012",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "conventional",
+        "packet"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 14,
+      "persisted_request_order": [
+        "conventional",
+        "packet"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 2,
+      "scenario": "impl-012",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 9,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 3,
+      "scenario": "impl-012",
+      "status": "VALID"
+    },
+    {
+      "complete_required_artifacts": true,
+      "distinct_context_ids": true,
+      "distinct_response_ids": true,
+      "equivalence_valid": true,
+      "expected_order": [
+        "packet",
+        "conventional"
+      ],
+      "leakage_valid": true,
+      "missing_required_artifacts": [],
+      "order_matches_for_persisted_requests": true,
+      "ordinal": 19,
+      "persisted_request_order": [
+        "packet",
+        "conventional"
+      ],
+      "plan_matches_frozen_plan": true,
+      "repetition": 5,
+      "scenario": "impl-012",
+      "status": "VALID"
+    }
+  ],
+  "per_complete_pair": {
+    "mean_combined_total_tokens": 381083.55555555556,
+    "mean_conventional_total_tokens": 126788.11111111111,
+    "mean_packet_total_tokens": 254295.44444444444
+  },
+  "planned_diagnostic_trials": 120,
+  "planned_pairs": 60,
+  "ratios_all_persisted_successes": {
+    "packet_to_conventional_input": 2.0976254965398335,
+    "packet_to_conventional_output": 0.9880574989068649,
+    "packet_to_conventional_total_token_cost_proxy": 2.085765139213018
+  },
+  "ratios_complete_pairs_only": {
+    "packet_to_conventional_input": 2.017034641819572,
+    "packet_to_conventional_output": 0.9540883253170092,
+    "packet_to_conventional_total_token_cost_proxy": 2.005672631415669
+  },
+  "retried_persisted_requests": 0,
+  "scenario_ratios_complete_pairs": {
+    "impl-001": {
+      "complete_pairs": 3,
+      "input_token_ratio": 2.042481824942705,
+      "output_token_ratio": 1.1785828791279256,
+      "total_token_ratio": 2.0357192156429686
+    },
+    "impl-002": {
+      "complete_pairs": 2,
+      "input_token_ratio": 2.013085056555621,
+      "output_token_ratio": 0.9315499606608969,
+      "total_token_ratio": 2.0030399245864863
+    },
+    "impl-003": {
+      "complete_pairs": 1,
+      "input_token_ratio": 2.027102923351427,
+      "output_token_ratio": 0.7975415762834418,
+      "total_token_ratio": 2.0144326056180613
+    },
+    "impl-004": {
+      "complete_pairs": 1,
+      "input_token_ratio": 2.0133618622496035,
+      "output_token_ratio": 0.888816644993498,
+      "total_token_ratio": 2.00074412904073
+    },
+    "impl-005": {
+      "complete_pairs": 4,
+      "input_token_ratio": 2.013363509595166,
+      "output_token_ratio": 0.8067722371967655,
+      "total_token_ratio": 2.0002955751308193
+    },
+    "impl-006": {
+      "complete_pairs": 1,
+      "input_token_ratio": 2.0202018723329505,
+      "output_token_ratio": 0.9968944099378882,
+      "total_token_ratio": 2.0082832360324385
+    },
+    "impl-007": {
+      "complete_pairs": 1,
+      "input_token_ratio": 2.0150392053978554,
+      "output_token_ratio": 1.0059676044330776,
+      "total_token_ratio": 2.0063669533871606
+    },
+    "impl-008": {
+      "complete_pairs": 2,
+      "input_token_ratio": 1.0256382400869093,
+      "output_token_ratio": 0.9996234939759037,
+      "total_token_ratio": 1.0198128319703228
+    },
+    "impl-009": {
+      "complete_pairs": 4,
+      "input_token_ratio": 2.014833907868766,
+      "output_token_ratio": 1.0629344354687207,
+      "total_token_ratio": 2.005569370291816
+    },
+    "impl-010": {
+      "complete_pairs": 2,
+      "input_token_ratio": 2.0185439203968296,
+      "output_token_ratio": 0.8121942039894618,
+      "total_token_ratio": 2.006776923218121
+    },
+    "impl-011": {
+      "complete_pairs": 2,
+      "input_token_ratio": 2.013021495978493,
+      "output_token_ratio": 0.9634433962264151,
+      "total_token_ratio": 2.0032662187489723
+    },
+    "impl-012": {
+      "complete_pairs": 4,
+      "input_token_ratio": 2.022524791004734,
+      "output_token_ratio": 0.9657993781705122,
+      "total_token_ratio": 2.0108298803280116
+    }
+  },
+  "scenarios": 12,
+  "successful_persisted_requests": 55,
+  "usage": {
+    "combined": {
+      "input_tokens": 10490688,
+      "max_input_tokens": 276122,
+      "mean_input_tokens": 190739.78181818183,
+      "mean_output_tokens": 1322.6727272727273,
+      "median_input_tokens": 136531,
+      "min_input_tokens": 4595,
+      "output_tokens": 72747,
+      "successful_requests": 55,
+      "total_tokens": 10563435
+    },
+    "conventional": {
+      "input_tokens": 3386687,
+      "max_input_tokens": 136621,
+      "mean_input_tokens": 125432.85185185185,
+      "mean_output_tokens": 1355.2592592592594,
+      "median_input_tokens": 135500,
+      "min_input_tokens": 4595,
+      "output_tokens": 36592,
+      "successful_requests": 27,
+      "total_tokens": 3423279
+    },
+    "packet": {
+      "input_tokens": 7104001,
+      "max_input_tokens": 276122,
+      "mean_input_tokens": 253714.32142857142,
+      "mean_output_tokens": 1291.25,
+      "median_input_tokens": 272864.5,
+      "min_input_tokens": 4713,
+      "output_tokens": 36155,
+      "successful_requests": 28,
+      "total_tokens": 7140156
+    }
+  }
+}

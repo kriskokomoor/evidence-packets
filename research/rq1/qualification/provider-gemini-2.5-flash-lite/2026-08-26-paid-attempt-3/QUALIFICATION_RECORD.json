@@ -1,0 +1,122 @@
+{
+  "attempt_id": "2026-08-26-paid-attempt-3",
+  "date": "2026-08-26",
+  "watermark": "GEMINI PROVIDER QUALIFICATION — EXCLUDED FROM RC1 STUDY",
+  "excluded_from_study": true,
+  "requested_model": "gemini-2.5-flash-lite",
+  "attempt_type": "fresh paid-tier provider qualification",
+  "history": {
+    "free_tier_attempt": "research/rq1/qualification/provider-gemini-2.5-flash-lite/2026-08-26/QUALIFICATION_RECORD.json",
+    "blocked_paid_attempt": "research/rq1/qualification/provider-gemini-2.5-flash-lite/2026-08-26-paid-attempt-2/QUALIFICATION_RECORD.json",
+    "history_overwritten": false,
+    "free_tier_attempt_successful_inference_responses": 0,
+    "free_tier_429s_are_provider_quota_evidence_only": true,
+    "this_attempt_is_not_primary_study_or_matched_pilot_execution": true
+  },
+  "authentication_and_project_verification": {
+    "status": "PASS",
+    "active_gcloud_account": "kris.kokomoor@gmail.com",
+    "api_key_project_id": "gen-lang-client-0618358148",
+    "api_key_project_number": "927870558126",
+    "api_key_project_name": "Default Gemini Project",
+    "project_lifecycle_state": "ACTIVE",
+    "billing_enabled": true,
+    "billing_account": "billingAccounts/013113-98BB2A-E15FF4"
+  },
+  "paid_tier_quota_verification": {
+    "status": "PASS",
+    "active_usage_tier": "paid tier 1",
+    "metric": "generativelanguage.googleapis.com/generate_content_paid_tier_input_token_count",
+    "unit": "tokens/minute/project/model",
+    "model": "gemini-2.5-flash-lite",
+    "effective_input_tpm": 4000000,
+    "largest_frozen_request_tokens": 332189,
+    "sum_of_four_frozen_request_tokens": 1146210,
+    "each_request_fits_active_input_tpm": true,
+    "all_four_requests_fit_within_one_active_tpm_window": true
+  },
+  "frozen_integrity": {
+    "validation": "PASS",
+    "attested_components_matching": 25,
+    "attested_components_required": 25,
+    "unit_01_sql_matches_study_content_commit": true,
+    "study_content_commit": "023afae15e9f52f41d500e393579a7d135c87945",
+    "scenario_classes": 12,
+    "planned_pairs": 60,
+    "planned_requests": 120,
+    "repetitions_per_class": 5,
+    "relevant_tests_passed": 32,
+    "prompts_schema_grader_ontology_metrics_equivalence_and_reference_resolver_unchanged": true,
+    "semantic_drift": false
+  },
+  "known_frozen_preflight_token_counts": [
+    {
+      "qualification_scenario_id": "impl-001/run-2",
+      "presentation_condition": "conventional",
+      "gemini_token_count": 159285
+    },
+    {
+      "qualification_scenario_id": "impl-001/run-2",
+      "presentation_condition": "packet",
+      "gemini_token_count": 322670
+    },
+    {
+      "qualification_scenario_id": "impl-012/run-2",
+      "presentation_condition": "packet",
+      "gemini_token_count": 332189
+    },
+    {
+      "qualification_scenario_id": "impl-006/run-2",
+      "presentation_condition": "packet",
+      "gemini_token_count": 332066
+    }
+  ],
+  "provider_model_availability_check": {
+    "status": "FAIL",
+    "operation": "countTokens",
+    "inference": false,
+    "http_status": 404,
+    "provider_status": "NOT_FOUND",
+    "provider_message": "This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements.",
+    "target_model_changed": false
+  },
+  "qualification_requests_executed": 0,
+  "inference_attempts": 0,
+  "successful_inference_responses": 0,
+  "completed_qualification_observations": 0,
+  "matched_pilot_requests_executed": 0,
+  "primary_study_requests_executed": 0,
+  "structured_output_validation": "NOT_RUN",
+  "isolation_validation": "NOT_RUN",
+  "reference_resolution_validation": "NOT_RUN",
+  "grader_validation": "NOT_RUN",
+  "diagnostic_competence_validation": "NOT_RUN",
+  "token_usage": {
+    "provider_reported_input_tokens": 0,
+    "provider_reported_output_tokens": 0
+  },
+  "pricing_usd_per_million_tokens": {
+    "input": 0.10,
+    "output": 0.40
+  },
+  "qualification_cost_usd": 0.0,
+  "full_study_cost_estimate": {
+    "estimated_input_tokens": 26991937.405,
+    "estimated_input_cost_usd": 2.699193740,
+    "estimated_output_tokens": null,
+    "estimated_output_cost_usd": null,
+    "estimated_total_cost_usd": null,
+    "method": "60 times the mean frozen conventional-plus-packet local token estimate, scaled by the mean of the four previously observed Gemini/local preflight token ratios",
+    "limitation": "No successful Gemini qualification response exists, so provider-observed output usage and a defensible total-cost update are unavailable"
+  },
+  "failures": [
+    {
+      "stage": "post-gate provider model availability preflight",
+      "operation": "countTokens",
+      "http_status": 404,
+      "retry_count": 0,
+      "diagnosis": "target model unavailable to the API-key project; not a transient transport/provider failure and therefore not retried"
+    }
+  ],
+  "verdict": "GEMINI_FAILED_PROVIDER_RELIABILITY"
+}

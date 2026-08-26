@@ -1,0 +1,78 @@
+{
+  "attempt_id": "2026-08-26-paid-attempt-2",
+  "date": "2026-08-26T14:13:19Z",
+  "watermark": "GEMINI PROVIDER QUALIFICATION — EXCLUDED FROM RC1 STUDY",
+  "excluded_from_study": true,
+  "requested_model": "gemini-2.5-flash-lite",
+  "attempt_type": "fresh paid-tier provider qualification",
+  "history": {
+    "previous_record": "research/rq1/qualification/provider-gemini-2.5-flash-lite/2026-08-26/QUALIFICATION_RECORD.json",
+    "previous_attempt_tier": "Free",
+    "previous_attempt_inference_attempts": 2,
+    "previous_attempt_successful_inference_responses": 0,
+    "previous_attempt_completed_qualification_observations": 0,
+    "previous_attempt_disposition": "blocked solely by the Free-tier 250000 input-token-per-minute provider quota; HTTP 429 results retained as provider-quota evidence only"
+  },
+  "frozen_integrity": {
+    "validation": "PASS",
+    "attested_components_matching": 25,
+    "attested_components_required": 25,
+    "unit_01_sql_matches_study_content_commit": true,
+    "study_content_commit": "023afae15e9f52f41d500e393579a7d135c87945",
+    "scenario_classes": 12,
+    "planned_pairs": 60,
+    "planned_requests": 120,
+    "repetitions_per_class": 5,
+    "prompts_schema_grader_ontology_metrics_equivalence_and_reference_resolver_unchanged": true,
+    "semantic_drift": false
+  },
+  "known_preflight": [
+    {
+      "qualification_scenario_id": "impl-001/run-2",
+      "presentation_condition": "conventional",
+      "gemini_token_count": 159285
+    },
+    {
+      "qualification_scenario_id": "impl-001/run-2",
+      "presentation_condition": "packet",
+      "gemini_token_count": 322670
+    },
+    {
+      "qualification_scenario_id": "impl-012/run-2",
+      "presentation_condition": "packet",
+      "gemini_token_count": 332189
+    },
+    {
+      "qualification_scenario_id": "impl-006/run-2",
+      "presentation_condition": "packet",
+      "gemini_token_count": 332066
+    }
+  ],
+  "paid_tier_quota_gate": {
+    "status": "NOT_VERIFIED",
+    "configured_gcloud_project": "project-5f57a03b-70ea-45d4-90f",
+    "configured_gcloud_account": "ctgator@gmail.com",
+    "failure": "Google Cloud CLI could not refresh the configured account token: invalid_grant; reauthentication is required",
+    "active_usage_tier": null,
+    "active_rpm": null,
+    "active_input_tpm": null,
+    "largest_request_accepted_by_active_input_quota": null
+  },
+  "qualification_requests_executed": 0,
+  "inference_attempts": 0,
+  "successful_inference_responses": 0,
+  "matched_pilot_requests_executed": 0,
+  "primary_study_requests_executed": 0,
+  "structured_output_validation": "NOT_RUN",
+  "isolation_validation": "NOT_RUN",
+  "reference_resolution_validation": "NOT_RUN",
+  "grader_validation": "NOT_RUN",
+  "diagnostic_competence_validation": "NOT_RUN",
+  "token_usage": {
+    "provider_reported_input_tokens": 0,
+    "provider_reported_output_tokens": 0
+  },
+  "qualification_cost_usd": 0,
+  "full_study_cost_update": "NOT_AVAILABLE_WITHOUT_SUCCESSFUL_PAID_QUALIFICATION_OBSERVATIONS",
+  "verdict": "BLOCKED_BY_IMPLEMENTATION_FAILURE"
+}

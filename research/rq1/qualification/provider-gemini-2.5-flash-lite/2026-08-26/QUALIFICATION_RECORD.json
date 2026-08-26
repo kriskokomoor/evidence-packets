@@ -1,0 +1,76 @@
+{
+  "actual_cost_note": "No successful generateContent response was returned. Google account billing charges are not exposed by the API; countTokens operation charges, if any, must be confirmed in provider billing.",
+  "date": "2026-08-26",
+  "excluded_from_study": true,
+  "failures": [
+    {
+      "attempts": 2,
+      "error": "HTTP 429 RESOURCE_EXHAUSTED",
+      "message_summary": "Free-tier generate-content input-token quota exceeded: 250000 tokens per model per minute for gemini-2.5-flash-lite.",
+      "qualification_scenario_id": "impl-001/run-2",
+      "presentation_condition": "conventional",
+      "successful_responses": 0
+    }
+  ],
+  "inference_attempts": 2,
+  "model_info": {
+    "inputTokenLimit": 1048576,
+    "name": "models/gemini-2.5-flash-lite",
+    "outputTokenLimit": 65536
+  },
+  "preflight": [
+    {
+      "context_fit": true,
+      "gemini_token_count": 159285,
+      "model_input_token_limit": 1048576,
+      "presentation_condition": "conventional",
+      "qualification_scenario_id": "impl-001/run-2",
+      "remaining_headroom_tokens": 889291
+    },
+    {
+      "context_fit": true,
+      "gemini_token_count": 322670,
+      "model_input_token_limit": 1048576,
+      "presentation_condition": "packet",
+      "qualification_scenario_id": "impl-001/run-2",
+      "remaining_headroom_tokens": 725906
+    },
+    {
+      "context_fit": true,
+      "gemini_token_count": 332189,
+      "model_input_token_limit": 1048576,
+      "presentation_condition": "packet",
+      "qualification_scenario_id": "impl-012/run-2",
+      "remaining_headroom_tokens": 716387
+    },
+    {
+      "context_fit": true,
+      "gemini_token_count": 332066,
+      "model_input_token_limit": 1048576,
+      "presentation_condition": "packet",
+      "qualification_scenario_id": "impl-006/run-2",
+      "remaining_headroom_tokens": 716510
+    }
+  ],
+  "qualification_requests_completed": 0,
+  "requested_model": "gemini-2.5-flash-lite",
+  "retry_policy": {
+    "maximum_transient_retries": 1,
+    "retries_consumed": 1
+  },
+  "structured_output_validation": "NOT_RUN",
+  "isolation_validation": "NOT_RUN",
+  "reference_resolution_validation": "NOT_RUN",
+  "grader_validation": "NOT_RUN",
+  "diagnostic_competence_validation": "NOT_RUN",
+  "token_usage": {
+    "count_tokens_failed_operations": 1,
+    "count_tokens_successful_operations": 8,
+    "inference_input_tokens_reported": 0,
+    "inference_output_tokens_reported": 0,
+    "preflight_counted_input_tokens_sum_per_complete_preflight": 1146210,
+    "preflight_counted_input_tokens_sum_total_successful_operations": 2292420
+  },
+  "verdict": "GEMINI_QUALIFICATION_BLOCKED_BY_PROVIDER_QUOTA",
+  "watermark": "GEMINI PROVIDER QUALIFICATION — EXCLUDED FROM RC1 STUDY"
+}
