@@ -1,0 +1,86 @@
+{
+  "schema_version": "rq1-primary-closure-record-v1",
+  "formal_status": "RC1 PRIMARY — CLOSED",
+  "closed_at_utc": "2026-08-26T00:00:00Z",
+  "study_content_commit": "023afae15e9f52f41d500e393579a7d135c87945",
+  "freeze_attestation_commit": "cd634700866db82d7bd82efd4b3a6a233ed8f4a6",
+  "formal_freeze_record_commit": "5079194411fa4af4c593e3803e4db081f472a3eb",
+  "freeze_record": "research/rq1/study/FREEZE_RECORD.json",
+  "freeze_candidate_hash": "sha256:458e45d6b69e2ed6285d5bbf59b7e2898c59ab9355c05bc4ad9f51f40cfbde6c",
+  "frozen_integrity_components": {
+    "resolved": 25,
+    "required": 25
+  },
+  "provider_substitution": {
+    "originally_frozen_diagnostic_subject": "openai-responses-gpt-5.4-2026-03-05-rq1-v1",
+    "actually_used_diagnostic_subject": "gemini-3.1-flash-lite (version 3.1-flash-lite-05-2026)",
+    "reason": "GPT-5.4 paused for cost after 27/60 complete pairs (~$91-140 projected full-study cost); gpt-5.4-nano-2026-03-17 failed qualification (context length); gemini-2.5-flash-lite failed qualification (model deprecated/unavailable); gemini-3.1-flash-lite qualified.",
+    "substitution_note": "research/rq1/PROVIDER_SUBSTITUTION_EXECUTION_NOTE.md",
+    "scope": "inference plumbing and provider-required configuration only; frozen scenarios, prompts, evidence representations, grading, ontology, and equivalence machinery unchanged"
+  },
+  "provider_qualification_record": "research/rq1/qualification/provider-gemini-3.1-flash-lite/2026-08-26/QUALIFICATION_RECORD.json",
+  "matched_pilot_record": "research/rq1/matched-pilot/provider-gemini-3.1-flash-lite/2026-08-26/MATCHED_PILOT_RECORD.json",
+  "primary_execution_id": "rc1-primary-manual-20260826T161954Z",
+  "primary_execution_path": "research/rq1/primary/provider-gemini-3.1-flash-lite/rc1-primary-manual-20260826T161954Z",
+  "primary_result_json": "research/rq1/primary/provider-gemini-3.1-flash-lite/rc1-primary-manual-20260826T161954Z/results/PRIMARY_RESULT.json",
+  "primary_result_markdown": "research/rq1/primary/provider-gemini-3.1-flash-lite/rc1-primary-manual-20260826T161954Z/results/PRIMARY_RESULT.md",
+  "finalizer_version": "evidence_packets.rq1.finalize_primary_study:rq1-primary-result-v1",
+  "final_verdict": "RC1_PRIMARY_COMPLETE_NO_DEMONSTRATED_ADVANTAGE",
+  "primary_outcome": {
+    "conventional_correct": "13/60",
+    "packet_correct": "12/60",
+    "packet_minus_conventional_correctness": -0.0167,
+    "material_threshold_absolute": 0.10,
+    "matched_pairs": 60,
+    "primary_observations": 120
+  },
+  "known_exclusions_and_aborted_attempts": [
+    {
+      "id": "rc1-primary-20260826T160848Z",
+      "path": "research/rq1/primary/provider-gemini-3.1-flash-lite/rc1-primary-20260826T160848Z",
+      "status": "USER_STOPPED_PARTIAL_DO_NOT_AUTO_RESUME",
+      "fully_persisted_observations": 12,
+      "disposition": "never finalized; retained as historical execution provenance; not pooled with primary result"
+    },
+    {
+      "id": "local-qwen3.5-4b-llama.cpp-run",
+      "path": "research/rq1_local/v02_execution_apparatus/study_state/completions and research/rq1/audits/2026-08-26-local-inference-preservation",
+      "status": "terminated after repeated timeout/failure behavior",
+      "disposition": "engineering/apparatus evidence only; excluded from RC1 study; not pooled with hosted-provider results"
+    },
+    {
+      "id": "provider-gpt-5.4-nano-2026-03-17-qualification",
+      "path": "research/rq1/qualification/provider-gpt-5.4-nano-2026-03-17",
+      "status": "NANO_FAILED_CONTEXT_CAPABILITY",
+      "disposition": "excluded_from_study"
+    },
+    {
+      "id": "provider-gemini-2.5-flash-lite-qualification",
+      "path": "research/rq1/qualification/provider-gemini-2.5-flash-lite",
+      "status": "GEMINI_FAILED_PROVIDER_RELIABILITY",
+      "disposition": "excluded_from_study"
+    },
+    {
+      "id": "matched-pilot",
+      "path": "research/rq1/matched-pilot/provider-gemini-3.1-flash-lite/2026-08-26",
+      "status": "MATCHED_PILOT_PASS_READY_FOR_PRIMARY_STUDY",
+      "disposition": "apparatus-validation evidence only; excluded from primary treatment-effect analysis"
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": "unit-01-freeze-reconciliation",
+      "path": "research/rq1/audits/2026-08-26-unit-01-freeze-reconciliation/RECONCILIATION_NOTE.md",
+      "finding": "working-copy drift in research/rq1/reference/models/unit_01.sql",
+      "corrective_action": "restored byte-for-byte to the frozen study-content commit before any qualification or primary-study request",
+      "occurred_before_all_primary_execution_attempts": true
+    }
+  ],
+  "observation_tree_mutation_check": {
+    "before_sha256": "sha256:45e7d7b90fc1c2c86e911be38e468a4b6304732ed1c65384ef9cca3c4e264447",
+    "after_sha256": "sha256:45e7d7b90fc1c2c86e911be38e468a4b6304732ed1c65384ef9cca3c4e264447",
+    "unchanged": true
+  },
+  "conclusion_document": "research/rq1/RC1_CONCLUSION.md",
+  "notes": "This record indexes provenance for reproducibility and portfolio/publication use. It is a closure index, not a new experimental artifact; it commits no new observation, presentation, grading, or metrics content."
+}
