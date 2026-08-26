@@ -1,0 +1,17 @@
+{
+  "freeze_attestation_commit": "cd634700866db82d7bd82efd4b3a6a233ed8f4a6",
+  "plan": {
+    "experiment_run_id": "c601c971bf43a09843b5ba4e8f89ebbe",
+    "implementation_id": "impl-011",
+    "ordinal": 27,
+    "presentation_order": [
+      "packet",
+      "raw"
+    ],
+    "randomization_seed": 436674742746313743,
+    "repetition": 2
+  },
+  "started_at": "2026-08-21T22:11:43.914118+00:00",
+  "status": "RUNNING",
+  "study_content_commit": "023afae15e9f52f41d500e393579a7d135c87945"
+}

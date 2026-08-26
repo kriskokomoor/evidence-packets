@@ -1,0 +1,18 @@
+{
+  "captured_at": "2026-08-26T16:00:27.360323+00:00",
+  "freeze_attestation_commit": "cd634700866db82d7bd82efd4b3a6a233ed8f4a6",
+  "plan": {
+    "experiment_run_id": "dd02014d5fff7d4988f0c74f72207b23",
+    "implementation_id": "impl-007",
+    "ordinal": 50,
+    "presentation_order": [
+      "packet",
+      "raw"
+    ],
+    "randomization_seed": 436674742746313743,
+    "repetition": 2
+  },
+  "started_at": "2026-08-26T15:59:56.846197+00:00",
+  "status": "CAPTURED_PRIMARY_INFERENCE_PENDING",
+  "study_content_commit": "023afae15e9f52f41d500e393579a7d135c87945"
+}

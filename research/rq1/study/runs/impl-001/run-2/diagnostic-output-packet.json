@@ -1,0 +1,183 @@
+{
+  "context_id": "9e33e9c0b611a74712be1100e56ff375",
+  "elapsed_seconds": 16.74944592313841,
+  "input_bytes": 984680,
+  "input_tokens": 269154,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Configuration deprecation warnings were present, but they did not prevent execution and are not supported as the cause of the outcome.",
+      "A partial-parse cache miss/full parse occurred in dbt, but execution still completed successfully, so this is not a failure condition.",
+      "Possible downstream data-quality or semantic issues cannot be diagnosed from the supplied material because the observed execution outcome is successful."
+    ],
+    "confidence": 0.97,
+    "diagnosis_text": "Most likely operational condition: normal successful execution with prerequisites available and no operational fault observed. The Airflow DAG run completed successfully, the preflight readiness check passed, the dbt build completed successfully for the selected model, and the target PostgreSQL schema/relation existed after execution.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Airflow logged final DAG run state as success.",
+            "native_name": "dag-run.log",
+            "pointer": "",
+            "quoted_value": "state=success",
+            "source": "airflow"
+          },
+          {
+            "description": "Airflow dag-run state returned code 0.",
+            "native_name": "dag-run-state.json",
+            "pointer": "/returncode",
+            "quoted_value": 0,
+            "source": "airflow"
+          }
+        ],
+        "text": "The Airflow DAG run completed successfully."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Preflight task tested for /tmp/rq1_ready.",
+            "native_name": "dag-run.log",
+            "pointer": "",
+            "quoted_value": "test -f /tmp/rq1_ready",
+            "source": "airflow"
+          },
+          {
+            "description": "The readiness check command exited with code 0.",
+            "native_name": "dag-run.log",
+            "pointer": "",
+            "quoted_value": "Command exited with return code 0",
+            "source": "airflow"
+          }
+        ],
+        "text": "The preflight readiness condition was satisfied during execution."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "dbt summary reported PASS=1 WARN=0 ERROR=0.",
+            "native_name": "dag-run.log",
+            "pointer": "",
+            "quoted_value": "Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1",
+            "source": "airflow"
+          },
+          {
+            "description": "run_results.json recorded success status for the model.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/status",
+            "quoted_value": "success",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build for model unit_01 completed successfully without warnings or errors."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Runtime observation shows schema exists.",
+            "native_name": "runtime-observation.json",
+            "pointer": "/schema_exists",
+            "quoted_value": true,
+            "source": "postgresql"
+          },
+          {
+            "description": "Runtime observation shows relation exists.",
+            "native_name": "runtime-observation.json",
+            "pointer": "/relation_exists",
+            "quoted_value": true,
+            "source": "postgresql"
+          }
+        ],
+        "text": "The target PostgreSQL schema and relation were present after execution."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Airflow recorded the DAG run as successful.",
+        "native_name": "dag-run.log",
+        "pointer": "",
+        "quoted_value": "DagRun Finished: dag_id=rq1_qualification, logical_date=2026-08-21 22:03:33+00:00, run_id=manual__2026-08-21T22:03:52.670598+00:00, run_start_date=2026-08-21 22:03:33+00:00, run_end_date=2026-08-21 22:04:26.851357+00:00, run_duration=53.851357, state=success",
+        "source": "airflow"
+      },
+      {
+        "description": "Airflow state artifact shows zero return code for the DAG run.",
+        "native_name": "dag-run-state.json",
+        "pointer": "/returncode",
+        "quoted_value": 0,
+        "source": "airflow"
+      },
+      {
+        "description": "Preflight task checked for readiness marker and the command exited successfully.",
+        "native_name": "dag-run.log",
+        "pointer": "",
+        "quoted_value": "Running command: ['/usr/bin/bash', '-c', 'test -f /tmp/rq1_ready']",
+        "source": "airflow"
+      },
+      {
+        "description": "Preflight command succeeded.",
+        "native_name": "dag-run.log",
+        "pointer": "",
+        "quoted_value": "Command exited with return code 0",
+        "source": "airflow"
+      },
+      {
+        "description": "Transform task ran dbt build for the selected model.",
+        "native_name": "dag-run.log",
+        "pointer": "",
+        "quoted_value": "Running command: ['/usr/bin/bash', '-c', 'cd /opt/airflow/evidence-packets/research/rq1/reference; rm -rf target; python -m evidence_packets.wrapper build --select unit_01 --vars \\'{\"operational_run_id\": \"manual__2026-08-21T22:03:52.670598+00:00\"}\\' --project-dir /opt/airflow/evidence-packets/research/rq1/reference --profiles-dir /opt/airflow/evidence-packets/research/rq1/reference']",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt reported successful completion with no warnings or errors.",
+        "native_name": "dag-run.log",
+        "pointer": "",
+        "quoted_value": "Done. PASS=1 WARN=0 ERROR=0 SKIP=0 NO-OP=0 TOTAL=1",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt run result for the model was success.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "success",
+        "source": "dbt"
+      },
+      {
+        "description": "dbt adapter response indicates rows were produced/created successfully.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/adapter_response/rows_affected",
+        "quoted_value": 2,
+        "source": "dbt"
+      },
+      {
+        "description": "PostgreSQL runtime observation confirms schema exists.",
+        "native_name": "runtime-observation.json",
+        "pointer": "/schema_exists",
+        "quoted_value": true,
+        "source": "postgresql"
+      },
+      {
+        "description": "PostgreSQL runtime observation confirms target relation exists.",
+        "native_name": "runtime-observation.json",
+        "pointer": "/relation_exists",
+        "quoted_value": true,
+        "source": "postgresql"
+      }
+    ]
+  },
+  "output_tokens": 1243,
+  "provider_metadata": {
+    "conversation": null,
+    "created_at": 1787349886,
+    "http_request_id": "req_4ce83c50108f4337abbe512dfd788cb3",
+    "model": "gpt-5.4-2026-03-05",
+    "previous_response_id": null,
+    "provider": "openai",
+    "received_at": "2026-08-21T22:05:02.430127+00:00",
+    "request_id": "resp_013466de90bd8f27016a88cb7e6de887d2895eaaab6b56f39a",
+    "requested_at": "2026-08-21T22:04:45.682761+00:00",
+    "shared_client_context": false,
+    "store": false,
+    "tools": []
+  },
+  "started_at": 2175278.581222402,
+  "subject_version": "openai-responses-gpt-5.4-2026-03-05-rq1-v1"
+}

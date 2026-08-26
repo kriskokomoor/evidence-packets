@@ -1,0 +1,28 @@
+{
+  "packet": {
+    "adjudicated_class": "transient-retry-recovery",
+    "alternative_discrimination": 1.0,
+    "brier_score": 0.009999999999999995,
+    "correct": true,
+    "elapsed_seconds": 10.659155038651079,
+    "evidence_support": 0.42857142857142855,
+    "input_bytes": 994013,
+    "input_tokens": 272243,
+    "justified_abstention": false,
+    "output_tokens": 972,
+    "unsupported_assertions": 3
+  },
+  "raw": {
+    "adjudicated_class": null,
+    "alternative_discrimination": 1.0,
+    "brier_score": 0.9025,
+    "correct": false,
+    "elapsed_seconds": 13.525204403791577,
+    "evidence_support": 0.0,
+    "input_bytes": 482774,
+    "input_tokens": 134874,
+    "justified_abstention": false,
+    "output_tokens": 1395,
+    "unsupported_assertions": 5
+  }
+}

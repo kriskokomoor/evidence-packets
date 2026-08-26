@@ -1,0 +1,28 @@
+{
+  "packet": {
+    "adjudicated_class": null,
+    "alternative_discrimination": 1.0,
+    "brier_score": 0.9409,
+    "correct": false,
+    "elapsed_seconds": 15.396838115993887,
+    "evidence_support": 0.6363636363636364,
+    "input_bytes": 1006966,
+    "input_tokens": 276095,
+    "justified_abstention": false,
+    "output_tokens": 1596,
+    "unsupported_assertions": 2
+  },
+  "raw": {
+    "adjudicated_class": null,
+    "alternative_discrimination": 1.0,
+    "brier_score": 0.9409,
+    "correct": false,
+    "elapsed_seconds": 13.849212270230055,
+    "evidence_support": 0.0,
+    "input_bytes": 488150,
+    "input_tokens": 136502,
+    "justified_abstention": false,
+    "output_tokens": 1363,
+    "unsupported_assertions": 5
+  }
+}

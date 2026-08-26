@@ -1,0 +1,17 @@
+{
+  "airflow_returncode": 1,
+  "capture_hash": "sha256:a35ec69b8bb8cbfb9ad2bedf6fbd5a1dbd30c73b32169f56dfedc535e7bec9e8",
+  "dbt_invocation_id": "dc9bc22f-7ac2-4a59-8cc7-11ca203294aa",
+  "driver_version": "rq1-real-stack-drivers-v1",
+  "excluded_from_study": false,
+  "experiment_run_id": "dd02014d5fff7d4988f0c74f72207b23",
+  "freeze_attestation_commit": "cd634700866db82d7bd82efd4b3a6a233ed8f4a6",
+  "frozen_plan_run_id": "dd02014d5fff7d4988f0c74f72207b23",
+  "logical_date": "2026-08-26T15:59:58+00:00",
+  "presentation_order": [
+    "packet",
+    "raw"
+  ],
+  "study_content_commit": "023afae15e9f52f41d500e393579a7d135c87945",
+  "watermark": "RQ1 FROZEN STUDY DATA \u2014 PRIMARY INFERENCE PENDING"
+}

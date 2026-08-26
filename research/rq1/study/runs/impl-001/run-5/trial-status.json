@@ -1,0 +1,21 @@
+{
+  "completed_at": "2026-08-21T21:44:25.677970+00:00",
+  "context_ids_distinct": true,
+  "freeze_attestation_commit": "cd634700866db82d7bd82efd4b3a6a233ed8f4a6",
+  "invalidation_reason": null,
+  "plan": {
+    "experiment_run_id": "6788a87521dc8b9b509388e6b759f200",
+    "implementation_id": "impl-001",
+    "ordinal": 11,
+    "presentation_order": [
+      "raw",
+      "packet"
+    ],
+    "randomization_seed": 436674742746313743,
+    "repetition": 4
+  },
+  "response_ids_distinct": true,
+  "started_at": "2026-08-21T21:42:33.076934+00:00",
+  "status": "VALID",
+  "study_content_commit": "023afae15e9f52f41d500e393579a7d135c87945"
+}
