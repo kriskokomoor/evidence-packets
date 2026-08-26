@@ -146,6 +146,8 @@ OPENAI_SYSTEM_PROMPT = (
 )
 OPENAI_MODEL_SNAPSHOT = "gpt-5.4-2026-03-05"
 OPENAI_SUBJECT_VERSION = "openai-responses-gpt-5.4-2026-03-05-rq1-v1"
+GEMINI_MODEL = "gemini-2.5-flash-lite"
+GEMINI_SUBJECT_VERSION = "gemini-generate-content-gemini-2.5-flash-lite-rq1-qualification-v1"
 
 
 def render_provider_input(task: str, content: Any) -> str:
@@ -159,18 +161,27 @@ class OpenAIResponsesBackend:
 
     version = OPENAI_SUBJECT_VERSION
 
-    def __init__(self, api_key: str | None = None, timeout_seconds: int = 90):
+    def __init__(
+        self,
+        api_key: str | None = None,
+        timeout_seconds: int = 90,
+        *,
+        model_snapshot: str = OPENAI_MODEL_SNAPSHOT,
+        subject_version: str = OPENAI_SUBJECT_VERSION,
+    ):
         self._api_key = api_key or os.environ.get("OPENAI_API_KEY")
         if not self._api_key:
             raise ValueError("OPENAI_API_KEY is required")
         self.timeout_seconds = timeout_seconds
+        self.model_snapshot = model_snapshot
+        self.version = subject_version
 
     def invoke(
         self, task: str, content: Any
     ) -> tuple[DiagnosticOutput, dict[str, Any]]:
         requested_at = datetime.now(UTC).isoformat()
         payload = {
-            "model": OPENAI_MODEL_SNAPSHOT,
+            "model": self.model_snapshot,
             "instructions": OPENAI_SYSTEM_PROMPT,
             "input": render_provider_input(task, content),
             "store": False,
@@ -239,6 +250,7 @@ class OpenAIResponsesBackend:
                 "request_id": body.get("id"),
                 "http_request_id": response_headers.get("x-request-id"),
                 "model": body.get("model"),
+                "requested_model": self.model_snapshot,
                 "created_at": body.get("created_at"),
                 "requested_at": requested_at,
                 "received_at": received_at,
@@ -247,6 +259,119 @@ class OpenAIResponsesBackend:
                 "previous_response_id": body.get("previous_response_id"),
                 "tools": [],
                 "shared_client_context": False,
+            },
+        }
+
+
+class GeminiGenerateContentBackend:
+    """Stateless Gemini API subject using the frozen RC1 prompt and schema."""
+
+    version = GEMINI_SUBJECT_VERSION
+
+    def __init__(
+        self,
+        api_key: str | None = None,
+        timeout_seconds: int = 180,
+        *,
+        model: str = GEMINI_MODEL,
+        subject_version: str = GEMINI_SUBJECT_VERSION,
+    ):
+        self._api_key = api_key or os.environ.get("GEMINI_API_KEY")
+        if not self._api_key:
+            raise ValueError("GEMINI_API_KEY is required")
+        self.timeout_seconds = timeout_seconds
+        self.model = model
+        self.version = subject_version
+
+    def _request(self, method: str, payload: dict[str, Any]) -> tuple[dict[str, Any], dict[str, str]]:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:{method}"
+        request = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode(),
+            method="POST",
+            headers={
+                "x-goog-api-key": self._api_key,
+                "Content-Type": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
+                return json.loads(response.read()), dict(response.headers.items())
+        except urllib.error.HTTPError as error:
+            detail = error.read().decode(errors="replace")[:2000]
+            raise RuntimeError(
+                f"Gemini {method} request failed with HTTP {error.code}: {detail}"
+            ) from error
+
+    @staticmethod
+    def request_payload(task: str, content: Any, *, include_generation: bool) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "systemInstruction": {"parts": [{"text": OPENAI_SYSTEM_PROMPT}]},
+            "contents": [
+                {
+                    "role": "user",
+                    "parts": [{"text": render_provider_input(task, content)}],
+                }
+            ],
+        }
+        if include_generation:
+            payload["generationConfig"] = {
+                "maxOutputTokens": 2000,
+                "responseMimeType": "application/json",
+                "responseJsonSchema": _diagnostic_schema(),
+            }
+        return payload
+
+    def count_tokens(self, task: str, content: Any) -> int:
+        generate_request = self.request_payload(
+            task, content, include_generation=False
+        )
+        generate_request["model"] = f"models/{self.model}"
+        body, _ = self._request(
+            "countTokens", {"generateContentRequest": generate_request}
+        )
+        return int(body["totalTokens"])
+
+    def invoke(self, task: str, content: Any) -> tuple[DiagnosticOutput, dict[str, Any]]:
+        requested_at = datetime.now(UTC).isoformat()
+        body, response_headers = self._request(
+            "generateContent", self.request_payload(task, content, include_generation=True)
+        )
+        received_at = datetime.now(UTC).isoformat()
+        text = body["candidates"][0]["content"]["parts"][0]["text"]
+        value = json.loads(text)
+        output = DiagnosticOutput(
+            value["diagnosis_text"],
+            value["confidence"],
+            value["abstain"],
+            tuple(_reference(item) for item in value["supporting_references"]),
+            tuple(value["alternatives_considered"]),
+            tuple(
+                DiagnosticClaim(
+                    item["text"],
+                    tuple(_reference(ref) for ref in item["supporting_references"]),
+                )
+                for item in value["factual_claims"]
+            ),
+        )
+        usage = body.get("usageMetadata") or {}
+        return output, {
+            "input_tokens": usage.get("promptTokenCount"),
+            "output_tokens": usage.get("candidatesTokenCount"),
+            "provider_metadata": {
+                "provider": "google-gemini",
+                "request_id": body.get("responseId"),
+                "http_request_id": response_headers.get("x-request-id"),
+                "model": body.get("modelVersion"),
+                "requested_model": self.model,
+                "requested_at": requested_at,
+                "received_at": received_at,
+                "conversation": None,
+                "previous_response_id": None,
+                "cached_content": None,
+                "tools": [],
+                "shared_client_context": False,
+                "usage_metadata": usage,
             },
         }
 
