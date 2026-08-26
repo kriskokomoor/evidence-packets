@@ -1,0 +1,87 @@
+{
+  "context_id": "4588ffc8ab68e1d6271e42417719d394",
+  "elapsed_seconds": 3.9004685749823693,
+  "input_bytes": 996510,
+  "input_tokens": 327800,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Connection failure to PostgreSQL database",
+      "Incorrect environment profile configuration",
+      "Schema mismatch or missing table"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model 'unit_01' failed due to a SQL database error where the referenced column 'value' does not exist in the source table 'operations_source.unit_input'. The execution environment logs confirm this with the error 'column \"value\" does not exist' during the model execution phase.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run result status is error.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/status",
+            "quoted_value": "error",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt model 'unit_01' failed during execution."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The specific database error message.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input\n                          ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The database error 'column \"value\" does not exist' occurred when querying 'operations_source.unit_input'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt run_results indicating a database error during execution.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/message",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input\n                          ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+        "source": "dbt"
+      },
+      {
+        "description": "Compiled SQL code for the failing model.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select id, value from operations_source.unit_input",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 667,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T15:28:38.845332+00:00",
+    "request_id": "IwaPas3AEsrSjMcP9qmymA0",
+    "requested_at": "2026-08-26T15:28:34.945062+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 667,
+      "promptTokenCount": 327800,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 327800
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 328467
+    }
+  },
+  "started_at": 165705.841425832,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}
