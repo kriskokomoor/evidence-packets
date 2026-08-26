@@ -1,0 +1,13 @@
+{
+  "adjudicated_class": null,
+  "alternative_discrimination": 1.0,
+  "brier_score": 1.0,
+  "correct": false,
+  "elapsed_seconds": 2.483395641989773,
+  "evidence_support": 1.0,
+  "input_bytes": 485376,
+  "input_tokens": 164454,
+  "justified_abstention": false,
+  "output_tokens": 713,
+  "unsupported_assertions": 1
+}

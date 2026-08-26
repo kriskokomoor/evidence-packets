@@ -1,0 +1,13 @@
+{
+  "adjudicated_class": "upstream-schema-change",
+  "alternative_discrimination": 1.0,
+  "brier_score": 0.0,
+  "correct": true,
+  "elapsed_seconds": 4.373983300989494,
+  "evidence_support": 0.6666666666666666,
+  "input_bytes": 996510,
+  "input_tokens": 327800,
+  "justified_abstention": false,
+  "output_tokens": 688,
+  "unsupported_assertions": 2
+}

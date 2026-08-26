@@ -1,0 +1,87 @@
+{
+  "context_id": "3cec0841d388485e7ae7a4d09f74b60b",
+  "elapsed_seconds": 2.3926803650101647,
+  "input_bytes": 485383,
+  "input_tokens": 164442,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection failure",
+      "Missing table 'operations_source.unit_input'",
+      "Insufficient permissions on 'operations_source.unit_input'"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt build task 'unit_01' failed due to a SQL 'column does not exist' error. The dbt model 'unit_01.sql' contains a query 'select id, value from operations_source.unit_input', but the underlying table 'operations_source.unit_input' does not contain a column named 'value'.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Error message from dbt execution result.",
+            "native_name": "run_results.json",
+            "pointer": "results[0].status",
+            "quoted_value": "error",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build of the 'unit_01' model failed with a Database Error."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Error message from dbt execution result.",
+            "native_name": "run_results.json",
+            "pointer": "results[0].message",
+            "quoted_value": "column \"value\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The error was specifically 'column \"value\" does not exist'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt run error indicating the missing column.",
+        "native_name": "run_results.json",
+        "pointer": "results[0].message",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist",
+        "source": "dbt"
+      },
+      {
+        "description": "The specific query causing the error in the dbt model.",
+        "native_name": "manifest.json",
+        "pointer": "nodes.model.rq1_operations.unit_01.compiled_code",
+        "quoted_value": "select id, value from operations_source.unit_input",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 572,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:10:52.148888+00:00",
+    "request_id": "ChCPavrsD_HP_uMPjv6JuQM",
+    "requested_at": "2026-08-26T16:10:49.756442+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 572,
+      "promptTokenCount": 164442,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 164442
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 165014
+    }
+  },
+  "started_at": 168240.652810084,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

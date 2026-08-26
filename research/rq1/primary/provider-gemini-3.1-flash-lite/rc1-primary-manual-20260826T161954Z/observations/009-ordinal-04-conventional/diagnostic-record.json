@@ -1,0 +1,79 @@
+{
+  "context_id": "64f69e5b87b91038d26a6a0867846ac9",
+  "elapsed_seconds": 2.1058946489938535,
+  "input_bytes": 12574,
+  "input_tokens": 5935,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Permission error accessing /tmp",
+      "Bash shell not available"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The task 'preflight' failed because it was configured to check for the existence of a file at '/tmp/rq1_ready' using the command 'test -f /tmp/rq1_ready', which returned a non-zero exit code (1), indicating the file did not exist.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log entry showing the task failed with exception for bash command failure.",
+            "native_name": "dag-run.log",
+            "pointer": "2026-08-21T21:31:00.224592Z",
+            "quoted_value": "airflow.sdk.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.",
+            "source": "airflow"
+          }
+        ],
+        "text": "The task 'preflight' failed due to a bash command returning a non-zero exit code."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Log entry showing the exact command run by the SubprocessHook.",
+            "native_name": "dag-run.log",
+            "pointer": "2026-08-21T21:31:00.219588Z",
+            "quoted_value": "['/usr/bin/bash', '-c', 'test -f /tmp/rq1_ready']",
+            "source": "airflow"
+          }
+        ],
+        "text": "The command executed was 'test -f /tmp/rq1_ready'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Bash command log showing the command attempted and the return code.",
+        "native_name": "dag-run.log",
+        "pointer": "2026-08-21T21:31:00.219588Z [info     ] Running command: ['/usr/bin/bash', '-c', 'test -f /tmp/rq1_ready']",
+        "quoted_value": "Command exited with return code 1",
+        "source": "airflow"
+      }
+    ]
+  },
+  "output_tokens": 578,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:20:52.956767+00:00",
+    "request_id": "YxKPasQ2v5uOsQ-lnvOoBw",
+    "requested_at": "2026-08-26T16:20:50.850930+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 578,
+      "promptTokenCount": 5935,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 5935
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 6513
+    }
+  },
+  "started_at": 168841.747300319,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

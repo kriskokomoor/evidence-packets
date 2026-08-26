@@ -1,0 +1,15 @@
+{
+  "attested_components_matching": 25,
+  "attested_components_required": 25,
+  "checked_at": "2026-08-26T16:19:54.592310+00:00",
+  "component_failures": [],
+  "missing_frozen_capture_artifacts": [],
+  "passed": true,
+  "planned_pairs": 60,
+  "planned_requests": 120,
+  "scenario_classes": 12,
+  "semantic_drift": false,
+  "study_plan_sha256": "sha256:c0fb71e358841c52e84601498869465f49b7bd730ae79aaa7a226d4fc88d14ce",
+  "unique_pair_ids": 60,
+  "unit_01_sql_matches_frozen_commit": true
+}

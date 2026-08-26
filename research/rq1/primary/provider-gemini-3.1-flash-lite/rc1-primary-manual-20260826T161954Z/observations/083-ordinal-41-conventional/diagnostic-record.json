@@ -1,0 +1,93 @@
+{
+  "context_id": "1257711e814d47a51f396ac503c39567",
+  "elapsed_seconds": 4.028861036000308,
+  "input_bytes": 488245,
+  "input_tokens": 165631,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection failure",
+      "Dependency configuration error"
+    ],
+    "confidence": 1,
+    "diagnosis_text": "The dbt build task failed because the 'unique_unit_01_id' test encountered a duplicate value in the 'id' column of the 'unit_01' model. The model's SQL definition explicitly uses 'union all' to insert the same value (1) twice, which directly causes the unique test constraint violation.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Model raw code definition",
+            "native_name": "manifest.json",
+            "pointer": "nodes/model.rq1_operations.unit_01/raw_code",
+            "quoted_value": "select 1::integer as id union all select 1::integer as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The 'unit_01' model definition contains a 'union all' clause that creates duplicate records."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Test result failure count",
+            "native_name": "run_results.json",
+            "pointer": "results/1/failures",
+            "quoted_value": 1,
+            "source": "dbt"
+          }
+        ],
+        "text": "The 'unique_unit_01_id' test failed with exactly 1 failure."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The model 'unit_01' creates a table with two rows containing the same ID (1).",
+        "native_name": "manifest.json",
+        "pointer": "nodes/model.rq1_operations.unit_01/raw_code",
+        "quoted_value": "select 1::integer as id union all select 1::integer as id",
+        "source": "dbt"
+      },
+      {
+        "description": "The dbt run results show a failure in the test 'unique_unit_01_id' due to 1 failure.",
+        "native_name": "run_results.json",
+        "pointer": "results/1/failures",
+        "quoted_value": 1,
+        "source": "dbt"
+      },
+      {
+        "description": "The test failure message confirms it found a result when it was configured to fail if not equal to 0.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Failure in test unique_unit_01_id (models/schema.yml)",
+        "source": "airflow"
+      }
+    ]
+  },
+  "output_tokens": 655,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:27:46.439107+00:00",
+    "request_id": "_hOPapLAN7ja_uMPq5iG4Aw",
+    "requested_at": "2026-08-26T16:27:42.410444+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 655,
+      "promptTokenCount": 165631,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 165631
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 166286
+    }
+  },
+  "started_at": 169253.306813809,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

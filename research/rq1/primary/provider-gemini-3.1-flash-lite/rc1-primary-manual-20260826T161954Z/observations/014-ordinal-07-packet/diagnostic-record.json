@@ -1,0 +1,87 @@
+{
+  "context_id": "a5f06359bd3dcfae30db9a8c0dfcf7f5",
+  "elapsed_seconds": 3.973130478989333,
+  "input_bytes": 996016,
+  "input_tokens": 327621,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Syntax error in SQL model",
+      "Database connection timeout (statement_timeout occurred concurrently but was likely not the root cause for this error)",
+      "Insufficient permissions"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt model `unit_01` failed due to a Database Error: 'column \"pg_sleep\" has pseudo-type void'. This occurs because the `pg_sleep()` function returns a void type, and dbt (or the underlying SQL executor) cannot correctly interpret a void result as a valid table column in a projection. The query attempted to select `pg_sleep(3)` as a column, which is unsupported for table materializations in this database environment.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Compiled code showing the pg_sleep function.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "\nselect pg_sleep(3), 1 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model `unit_01` attempts to use `pg_sleep(3)` in its `SELECT` statement."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Run result message indicating the type error.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"pg_sleep\" has pseudo-type void\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The database reported that `pg_sleep` has a pseudo-type `void`."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Database Error in model unit_01 (models/unit_01.sql) column \"pg_sleep\" has pseudo-type void",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/message",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"pg_sleep\" has pseudo-type void\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+        "source": "dbt"
+      },
+      {
+        "description": "Model code contains the problematic pg_sleep function call.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "\nselect pg_sleep(3), 1 as id",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 724,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:21:21.053916+00:00",
+    "request_id": "fRKPap39MsqcjrEPi5epsAk",
+    "requested_at": "2026-08-26T16:21:17.080889+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 724,
+      "promptTokenCount": 327621,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 327621
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 328345
+    }
+  },
+  "started_at": 168867.977259467,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

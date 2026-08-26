@@ -1,0 +1,94 @@
+{
+  "context_id": "39dd41f724d4c39a26362df5c8f282a2",
+  "elapsed_seconds": 2.6314208489784505,
+  "input_bytes": 488246,
+  "input_tokens": 165648,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection issues",
+      "Dependency configuration errors",
+      "Missing manifest file"
+    ],
+    "confidence": 1,
+    "diagnosis_text": "The operational failure was caused by a data quality violation in the `unit_01` model. A dbt unique test, `unique_unit_01_id`, failed because the model generated duplicate rows. Specifically, the model code 'select 1::integer as id union all select 1::integer as id' produces two rows with the same ID, violating the uniqueness constraint enforced by the test.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The run results indicate the failure and the specific failure message.",
+            "native_name": "run_results.json",
+            "pointer": "results[1].message",
+            "quoted_value": "Got 1 result, configured to fail if != 0",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt test `unique_unit_01_id` failed because it produced 1 failure, which is greater than the configured threshold of 0."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The model's SQL definition.",
+            "native_name": "manifest.json",
+            "pointer": "nodes.model.rq1_operations.unit_01.compiled_code",
+            "quoted_value": "select 1::integer as id union all select 1::integer as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model `unit_01` query explicitly uses a UNION ALL to select the same integer twice."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The Bash command output shows the dbt test failure message.",
+        "native_name": "dag-run.log",
+        "pointer": "dag-run.log",
+        "quoted_value": "2 of 2 FAIL 1 unique_unit_01_id",
+        "source": "airflow"
+      },
+      {
+        "description": "The compiled SQL for the model generates non-unique data.",
+        "native_name": "manifest.json",
+        "pointer": "nodes.model.rq1_operations.unit_01.compiled_code",
+        "quoted_value": "select 1::integer as id union all select 1::integer as id",
+        "source": "dbt"
+      },
+      {
+        "description": "The run results confirm the failure status for the specific test.",
+        "native_name": "run_results.json",
+        "pointer": "results[1].status",
+        "quoted_value": "fail",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 680,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:21:06.861974+00:00",
+    "request_id": "cBKPaqXlKOaQ-8YP5sfPyAI",
+    "requested_at": "2026-08-26T16:21:04.230609+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 680,
+      "promptTokenCount": 165648,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 165648
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 166328
+    }
+  },
+  "started_at": 168855.126979404,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

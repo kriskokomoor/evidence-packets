@@ -1,0 +1,59 @@
+{
+  "execution_complete": false,
+  "execution_status": "USER_STOPPED_PARTIAL_DO_NOT_AUTO_RESUME",
+  "stopped_at": "2026-08-26T16:11:37.741611+00:00",
+  "stop_note": "User requested immediate stop. Twelve observations were fully persisted. A thirteenth provider response returned and its attempt metadata was persisted, but interruption occurred during resolver/grader execution before diagnostic-record and completion persistence. Do not automatically resume because doing so could duplicate that frozen request.",
+  "provider_inference_attempts_known": 13,
+  "provider_responses_returned_known": 13,
+  "fully_persisted_primary_observations": 12,
+  "partial_observation": "observations/012-ordinal-06-conventional",
+  "estimated_provider_spend_usd": 0.5098065,
+  "git_head": "28358a73541d6fac57adb72f3a59c3bb09cdc8db",
+  "git_status_at_start": [
+    " M src/evidence_packets/rq1/diagnosis.py",
+    "?? research/rq1/PROVIDER_SUBSTITUTION_EXECUTION_NOTE.md",
+    "?? research/rq1/audits/",
+    "?? research/rq1/matched-pilot/",
+    "?? research/rq1/primary/",
+    "?? research/rq1/qualification/provider-gemini-2.5-flash-lite/",
+    "?? research/rq1/qualification/provider-gemini-3.1-flash-lite/",
+    "?? research/rq1/qualification/provider-gpt-5.4-nano-2026-03-17/",
+    "?? research/rq1/study/runs/",
+    "?? research/rq1_local/v02_execution_apparatus/study_state/completions/",
+    "?? src/evidence_packets/rq1/complete_primary_captures.py",
+    "?? src/evidence_packets/rq1/gemini_matched_pilot.py",
+    "?? src/evidence_packets/rq1/gemini_primary_study.py",
+    "?? src/evidence_packets/rq1/gemini_provider_qualification.py",
+    "?? src/evidence_packets/rq1/nano_provider_qualification.py"
+  ],
+  "model": "gemini-3.1-flash-lite",
+  "pairs_with_two_completed_conditions": 6,
+  "planned_pairs": 60,
+  "planned_requests": 120,
+  "pre_run_integrity": "PASS",
+  "pricing_usd_per_million_tokens": {
+    "input": 0.25,
+    "output": 1.5
+  },
+  "primary_study_execution_id": "rc1-primary-20260826T160848Z",
+  "provider_configuration": {
+    "cached_content": null,
+    "chat_or_session": null,
+    "fixed_inter_request_pacing_seconds": 2,
+    "max_output_tokens": 2000,
+    "max_transient_retries": 1,
+    "temperature": "omitted",
+    "tools": []
+  },
+  "provider_version_qualified": "3.1-flash-lite-05-2026",
+  "requests_accounted": 12,
+  "requests_completed": 12,
+  "requests_failed": 0,
+  "token_usage": {
+    "input_tokens": 1990992,
+    "output_tokens": 8039
+  },
+  "total_retries": 0,
+  "updated_at": "2026-08-26T16:11:32.914213+00:00",
+  "watermark": "RC1 PRIMARY STUDY \u2014 EXCLUDES QUALIFICATION, PILOT, AND LOCAL-MODEL OBSERVATIONS"
+}

@@ -1,0 +1,90 @@
+{
+  "context_id": "1ceb564af15287d09a4d0dd895a4ab98",
+  "elapsed_seconds": 3.8663867470168043,
+  "input_bytes": 473446,
+  "input_tokens": 159270,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational execution was successful. The dbt model 'unit_01' was correctly built as a table in the 'operations' schema, successfully executing a 'SELECT 2' against the source database. Both tasks, 'preflight' and 'transform', completed with a success state, resulting in a successful overall DagRun.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run_results shows success for unit_01 model.",
+            "native_name": "run_results.json",
+            "pointer": "results[0].status",
+            "quoted_value": "success",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build command executed successfully."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Final logging entry for DagRun.",
+            "native_name": "dag-run.log",
+            "pointer": "2026-08-21T22:03:03.714513Z [info     ] DagRun Finished: ..., state=success, ...",
+            "quoted_value": "success",
+            "source": "airflow"
+          }
+        ],
+        "text": "The DagRun state for rq1_qualification is success."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Task 'transform' completed with success status.",
+        "native_name": "dag-run.log",
+        "pointer": "2026-08-21T22:03:03.659009Z [info     ] Task instance state updated [airflow.api_fastapi.execution_api.routes.task_instances] correlation_id=01a02659-543d-7993-b8c4-9e7b747a2b83 loc=task_instances.py:432 new_state=success rows_affected=1 ti_id=01a02658-cee3-7e09-ad28-ac77aa605ced",
+        "quoted_value": "success",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt build resulted in a successful status for the model.",
+        "native_name": "run_results.json",
+        "pointer": "results[0].status",
+        "quoted_value": "success",
+        "source": "dbt"
+      },
+      {
+        "description": "DagRun finished with 'success' state.",
+        "native_name": "dag-run.log",
+        "pointer": "2026-08-21T22:03:03.714513Z [info     ] DagRun Finished: dag_id=rq1_qualification, ..., state=success, ...",
+        "quoted_value": "success",
+        "source": "airflow"
+      }
+    ]
+  },
+  "output_tokens": 749,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:23:47.150371+00:00",
+    "request_id": "DxOPapW8KOqSjrEPpMWUmAQ",
+    "requested_at": "2026-08-26T16:23:43.284148+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 749,
+      "promptTokenCount": 159270,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 159270
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 160019
+    }
+  },
+  "started_at": 169014.180518349,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

@@ -1,0 +1,87 @@
+{
+  "context_id": "e090f15b289d508e07cc15a18fcbff0f",
+  "elapsed_seconds": 2.5290084019943606,
+  "input_bytes": 484644,
+  "input_tokens": 164212,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Task failure due to statement_timeout",
+      "Dependency configuration issues",
+      "Missing manifest file"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The model 'unit_01' fails with a 'Database Error' during execution because the SQL code contains a call to 'pg_sleep(3)'. In PostgreSQL, the 'pg_sleep' function returns a 'void' type, which is not permitted as a column result in a SELECT statement because it lacks a scalar data type. This error occurs because the task attempts to execute a dbt model that defines a table using a non-standard column return type.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Execution result for model unit_01 showing the database error.",
+            "native_name": "run_results.json",
+            "pointer": "results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"pg_sleep\" has pseudo-type void",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt model 'unit_01' failed during the 'execute' phase with a database error stating that column 'pg_sleep' has a pseudo-type void."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Compiled code of the model unit_01.",
+            "native_name": "manifest.json",
+            "pointer": "nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "\nselect pg_sleep(3), 1 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt model 'unit_01' code is defined as 'select pg_sleep(3), 1 as id'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Database Error reported in dbt run results for model unit_01",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "column \"pg_sleep\" has pseudo-type void",
+        "source": "airflow"
+      },
+      {
+        "description": "Compiled SQL for the model showing the offending function call",
+        "native_name": "manifest.json",
+        "pointer": "nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select pg_sleep(3), 1 as id",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 646,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:21:55.030238+00:00",
+    "request_id": "oBKPatiuOZHK_uMPrbiosAM",
+    "requested_at": "2026-08-26T16:21:52.501284+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 646,
+      "promptTokenCount": 164212,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 164212
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 164858
+    }
+  },
+  "started_at": 168903.397655264,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

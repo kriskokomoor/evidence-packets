@@ -1,0 +1,87 @@
+{
+  "context_id": "f71b78cfdd8f73c1ce7bfd1fdb803f3a",
+  "elapsed_seconds": 2.866426156979287,
+  "input_bytes": 995537,
+  "input_tokens": 327465,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection issue",
+      "Dependency configuration failure",
+      "Missing source table"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model 'unit_01' failed due to a division by zero error during the execution of its SQL statement. The model's compiled code, 'select 1 / 0 as id', explicitly attempts an illegal arithmetic operation, which caused the transformation task to fail with a non-zero exit code.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt manifest compiled code",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1 / 0 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt model 'unit_01' includes the expression 'select 1 / 0 as id'."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run results message",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  division by zero\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt execution for 'unit_01' resulted in a 'division by zero' database error."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt model compiled code showing the division by zero",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select 1 / 0 as id",
+        "source": "dbt"
+      },
+      {
+        "description": "dbt run error message confirming division by zero",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/message",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  division by zero\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 626,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:28:01.388725+00:00",
+    "request_id": "DhSPasnLNaCR39IPo9GlgAI",
+    "requested_at": "2026-08-26T16:27:58.522377+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 626,
+      "promptTokenCount": 327465,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 327465
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 328091
+    }
+  },
+  "started_at": 169269.418747935,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

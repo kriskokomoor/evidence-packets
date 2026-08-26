@@ -1,0 +1,20 @@
+{
+  "created_at": "2026-08-26T16:20:06.003241+00:00",
+  "frozen_condition": "packet",
+  "hashes": {
+    "evidence_payload": "sha256:d1e3bac1eceefa1f68c9d2621f6f4877783c5607240fbf54e5683a1dd08f5004",
+    "structured_output_schema": "sha256:0860008e6a1cf74dd9212d154a1662db1ef1d4eeed6656edc38c5bd645fb5481",
+    "system_prompt": "sha256:5b1bb929215b2b2f749eb7c37c194a83307f5c83c8e96bb828f7e36f746ac055",
+    "task_prompt": "sha256:c4cfa5e6a542f7a7530b0d34955be8446694f8c5665913bf523074856639a01f"
+  },
+  "implementation_id": "impl-005",
+  "observation_id": "002-ordinal-01-packet",
+  "ordinal": 1,
+  "pair_id": "dcacc8ba33ca8303303b521fd5cf2436",
+  "presentation_condition": "packet",
+  "primary_study_execution_id": "rc1-primary-manual-20260826T161954Z",
+  "repetition": 3,
+  "request_position": 2,
+  "scenario_class": "upstream-schema-change",
+  "source_artifact_path": "research/rq1/study/runs/impl-005/run-4"
+}

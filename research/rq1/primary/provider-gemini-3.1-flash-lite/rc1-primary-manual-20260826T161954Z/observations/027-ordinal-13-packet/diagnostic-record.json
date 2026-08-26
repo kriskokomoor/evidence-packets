@@ -1,0 +1,94 @@
+{
+  "context_id": "fd1175611b30efebc729c2ee1ea5f189",
+  "elapsed_seconds": 3.6299213810125366,
+  "input_bytes": 996032,
+  "input_tokens": 327666,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Syntax error in SQL model",
+      "Database connection timeout",
+      "Missing table/schema permissions"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model execution failed due to a Database Error: 'column \"pg_sleep\" has pseudo-type void'. This occurs because the PostgreSQL adapter does not permit the use of void-returning functions, such as pg_sleep(), directly within a select clause as a column in a table model.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run result message",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"pg_sleep\" has pseudo-type void",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model unit_01 failed with a Database Error."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "dbt compiled code for unit_01",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "\nselect pg_sleep(3), 1 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model compiled code attempts to use the pg_sleep function."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt model log indicating a Database Error with the specific cause: column \"pg_sleep\" has pseudo-type void",
+        "native_name": "dag-run.log",
+        "pointer": "/facts/0/value",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"pg_sleep\" has pseudo-type void",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt run_results indicating the model failed with an error status",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      },
+      {
+        "description": "The SQL definition of the model causing the error",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "\nselect pg_sleep(3), 1 as id",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 671,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:22:31.708476+00:00",
+    "request_id": "xBKPas2cLb-s-8YP_MnyqQM",
+    "requested_at": "2026-08-26T16:22:28.078618+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 671,
+      "promptTokenCount": 327666,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 327666
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 328337
+    }
+  },
+  "started_at": 168938.974988412,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

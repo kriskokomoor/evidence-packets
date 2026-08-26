@@ -1,0 +1,87 @@
+{
+  "context_id": "db0a143ac83cb8502e40713ba0367942",
+  "elapsed_seconds": 2.7913992639805656,
+  "input_bytes": 485366,
+  "input_tokens": 164439,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Misconfigured database credentials",
+      "Missing table schema",
+      "Database connection timeout"
+    ],
+    "confidence": 1,
+    "diagnosis_text": "The dbt model `unit_01` failed due to a Database Error: 'column \"value\" does not exist'. This occurred because the SQL query 'select id, value from operations_source.unit_input' references a column 'value' that is not present in the table 'operations_source.unit_input'.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log entry shows the command exited with return code 1.",
+            "native_name": "dag-run.log",
+            "pointer": "2026-08-21T21:22:55.203819Z",
+            "quoted_value": 1,
+            "source": "airflow"
+          }
+        ],
+        "text": "The model 'unit_01' execution resulted in a failure with exit code 1."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "PostgreSQL database reported that the column does not exist.",
+            "native_name": "dag-run.log",
+            "pointer": "2026-08-21T21:22:53.117210Z",
+            "quoted_value": "column \"value\" does not exist",
+            "source": "airflow"
+          }
+        ],
+        "text": "The error was specifically 'column \"value\" does not exist' when running the query 'select id, value from operations_source.unit_input'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Database Error message indicates the column 'value' does not exist in the referenced table.",
+        "native_name": "dag-run.log",
+        "pointer": "2026-08-21T21:22:53.117210Z",
+        "quoted_value": "column \"value\" does not exist",
+        "source": "airflow"
+      },
+      {
+        "description": "The specific query causing the error is identified in the log.",
+        "native_name": "dag-run.log",
+        "pointer": "2026-08-21T21:22:53.117368Z",
+        "quoted_value": "select id, value from operations_source.unit_input",
+        "source": "airflow"
+      }
+    ]
+  },
+  "output_tokens": 635,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:19:57.476456+00:00",
+    "request_id": "KxKPatHmAqK9sOIPqo2SmAg",
+    "requested_at": "2026-08-26T16:19:54.685167+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 635,
+      "promptTokenCount": 164439,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 164439
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 165074
+    }
+  },
+  "started_at": 168785.581537526,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

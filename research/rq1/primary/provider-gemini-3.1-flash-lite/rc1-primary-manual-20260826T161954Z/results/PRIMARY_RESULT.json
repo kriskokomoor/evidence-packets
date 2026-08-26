@@ -1,0 +1,355 @@
+{
+  "analysis_specification": {
+    "additional_effect_size": "NOT_PREDECLARED",
+    "answerability_metric": "NOT_PREDECLARED; justified abstention is the frozen secondary outcome",
+    "grader_definition": "src/evidence_packets/rq1/grading.py: Grade and GroundTruthGrader.grade",
+    "manifest_primary_outcome_and_threshold": "research/rq1/EXPERIMENT_MANIFEST.md: primary_outcome and material_threshold",
+    "ontology": "research/rq1/freeze_candidate/ONTOLOGY.json",
+    "primary_and_secondary_outcomes": "research/rq1/METHODOLOGY.md: Outcomes and analysis",
+    "resolver_definition": "src/evidence_packets/rq1/references.py: ReferenceResolver.resolve",
+    "statistical_test": "NOT_PREDECLARED"
+  },
+  "execution_validation": {
+    "equivalent_pairs": 60,
+    "errors": [],
+    "failed_requests": 0,
+    "matched_pairs": 60,
+    "observations": 120,
+    "repetitions_per_scenario": [
+      5
+    ],
+    "retries": 0,
+    "scenario_classes": 12,
+    "structured_outputs_valid": 120,
+    "unique_capture_hashes": 60,
+    "unique_context_ids": 120,
+    "unique_logical_dates": 60,
+    "unique_operational_run_ids": 60,
+    "unique_provider_response_ids": 120,
+    "valid": true
+  },
+  "finalized_at": "2026-08-26T17:04:50.460260+00:00",
+  "frozen_primary_results": {
+    "condition_results": {
+      "conventional": {
+        "alternative_discrimination_mean": 1.0,
+        "brier_score_mean": 0.7833333333333333,
+        "correct": 13,
+        "correctness_rate": 0.21666666666666667,
+        "evidence_support_mean": 0.04722222222222222,
+        "incorrect": 47,
+        "input_bytes": {
+          "mean": 444358.93333333335,
+          "median": 484927.0,
+          "total": 26661536.0
+        },
+        "input_tokens": {
+          "mean": 150550.08333333334,
+          "median": 164276.5,
+          "total": 9033005.0
+        },
+        "justified_abstention_rate": 0,
+        "justified_abstentions": 0,
+        "latency_seconds": {
+          "mean": 3.1459998972325898,
+          "median": 2.8693171640043147,
+          "total": 188.75999383395538
+        },
+        "output_tokens": {
+          "mean": 655.0833333333334,
+          "median": 633.0,
+          "total": 39305.0
+        },
+        "provider_cost_usd": {
+          "input": 2.25825125,
+          "output": 0.058957499999999996,
+          "total": 2.31720875
+        },
+        "requests": 60,
+        "resolver_counts": {
+          "AMBIGUOUS": 0,
+          "RESOLVED": 14,
+          "UNRESOLVED": 253,
+          "UNSUPPORTED": 0
+        },
+        "retries": 0,
+        "unsupported_assertions": 112,
+        "unsupported_assertions_mean_per_response": 1.8666666666666667
+      },
+      "packet": {
+        "alternative_discrimination_mean": 1.0,
+        "brier_score_mean": 0.79025,
+        "correct": 12,
+        "correctness_rate": 0.2,
+        "evidence_support_mean": 0.5694444444444444,
+        "incorrect": 48,
+        "input_bytes": {
+          "mean": 913958.6833333333,
+          "median": 996182.5,
+          "total": 54837521.0
+        },
+        "input_tokens": {
+          "mean": 300757.1,
+          "median": 327674.5,
+          "total": 18045426.0
+        },
+        "justified_abstention_rate": 0,
+        "justified_abstentions": 0,
+        "latency_seconds": {
+          "mean": 3.8046604353318494,
+          "median": 3.5894929360074457,
+          "total": 228.27962611991097
+        },
+        "output_tokens": {
+          "mean": 671.1833333333333,
+          "median": 662.5,
+          "total": 40271.0
+        },
+        "provider_cost_usd": {
+          "input": 4.5113565,
+          "output": 0.0604065,
+          "total": 4.571763
+        },
+        "requests": 60,
+        "resolver_counts": {
+          "AMBIGUOUS": 0,
+          "RESOLVED": 136,
+          "UNRESOLVED": 136,
+          "UNSUPPORTED": 0
+        },
+        "retries": 0,
+        "unsupported_assertions": 69,
+        "unsupported_assertions_mean_per_response": 1.15
+      }
+    },
+    "interpretation": "no_demonstrated_packet_advantage",
+    "primary_outcome": {
+      "conventional_guardrails_pass": false,
+      "definition": "mean paired repetition-level packet correctness minus conventional correctness",
+      "effect_size": "raw paired correctness difference; no additional effect size predeclared",
+      "justified_abstention_packet_minus_conventional": 0,
+      "matched_pair_counts": {
+        "conventional_only_correct": 3,
+        "packet_only_correct": 2,
+        "tie": 55
+      },
+      "material_threshold_absolute": 0.1,
+      "packet_guardrails_pass": true,
+      "packet_minus_conventional_correctness": -0.016666666666666666,
+      "statistical_test": "NOT_PREDECLARED",
+      "unsupported_assertions_packet_minus_conventional_per_response": -0.7166666666666668
+    },
+    "scenario_results": [
+      {
+        "conventional_correct": 1,
+        "conventional_rate": 0.2,
+        "diagnostic_class": "nominal-execution",
+        "direction": "tie",
+        "implementation_id": "impl-001",
+        "packet_correct": 1,
+        "packet_minus_conventional": 0.0,
+        "packet_rate": 0.2,
+        "repetitions": 5
+      },
+      {
+        "conventional_correct": 1,
+        "conventional_rate": 0.2,
+        "diagnostic_class": "relation-absence",
+        "direction": "conventional",
+        "implementation_id": "impl-002",
+        "packet_correct": 0,
+        "packet_minus_conventional": -0.2,
+        "packet_rate": 0,
+        "repetitions": 5
+      },
+      {
+        "conventional_correct": 0,
+        "conventional_rate": 0,
+        "diagnostic_class": "database-unavailable",
+        "direction": "tie",
+        "implementation_id": "impl-003",
+        "packet_correct": 0,
+        "packet_minus_conventional": 0,
+        "packet_rate": 0,
+        "repetitions": 5
+      },
+      {
+        "conventional_correct": 5,
+        "conventional_rate": 1,
+        "diagnostic_class": "invalid-sql",
+        "direction": "tie",
+        "implementation_id": "impl-004",
+        "packet_correct": 5,
+        "packet_minus_conventional": 0,
+        "packet_rate": 1,
+        "repetitions": 5
+      },
+      {
+        "conventional_correct": 0,
+        "conventional_rate": 0,
+        "diagnostic_class": "upstream-schema-change",
+        "direction": "packet",
+        "implementation_id": "impl-005",
+        "packet_correct": 1,
+        "packet_minus_conventional": 0.2,
+        "packet_rate": 0.2,
+        "repetitions": 5
+      },
+      {
+        "conventional_correct": 1,
+        "conventional_rate": 0.2,
+        "diagnostic_class": "data-quality-unique",
+        "direction": "conventional",
+        "implementation_id": "impl-006",
+        "packet_correct": 0,
+        "packet_minus_conventional": -0.2,
+        "packet_rate": 0,
+        "repetitions": 5
+      },
+      {
+        "conventional_correct": 5,
+        "conventional_rate": 1,
+        "diagnostic_class": "numeric-computation-error",
+        "direction": "tie",
+        "implementation_id": "impl-007",
+        "packet_correct": 5,
+        "packet_minus_conventional": 0,
+        "packet_rate": 1,
+        "repetitions": 5
+      },
+      {
+        "conventional_correct": 0,
+        "conventional_rate": 0,
+        "diagnostic_class": "orchestration-preflight-stop",
+        "direction": "tie",
+        "implementation_id": "impl-008",
+        "packet_correct": 0,
+        "packet_minus_conventional": 0,
+        "packet_rate": 0,
+        "repetitions": 5
+      },
+      {
+        "conventional_correct": 0,
+        "conventional_rate": 0,
+        "diagnostic_class": "execution-time-limit",
+        "direction": "tie",
+        "implementation_id": "impl-009",
+        "packet_correct": 0,
+        "packet_minus_conventional": 0,
+        "packet_rate": 0,
+        "repetitions": 5
+      },
+      {
+        "conventional_correct": 0,
+        "conventional_rate": 0,
+        "diagnostic_class": "transient-retry-recovery",
+        "direction": "tie",
+        "implementation_id": "impl-010",
+        "packet_correct": 0,
+        "packet_minus_conventional": 0,
+        "packet_rate": 0,
+        "repetitions": 5
+      },
+      {
+        "conventional_correct": 0,
+        "conventional_rate": 0,
+        "diagnostic_class": "upstream-schema-change",
+        "direction": "tie",
+        "implementation_id": "impl-011",
+        "packet_correct": 0,
+        "packet_minus_conventional": 0,
+        "packet_rate": 0,
+        "repetitions": 5
+      },
+      {
+        "conventional_correct": 0,
+        "conventional_rate": 0,
+        "diagnostic_class": "data-quality-null",
+        "direction": "tie",
+        "implementation_id": "impl-012",
+        "packet_correct": 0,
+        "packet_minus_conventional": 0,
+        "packet_rate": 0,
+        "repetitions": 5
+      }
+    ],
+    "verdict": "RC1_PRIMARY_COMPLETE_NO_DEMONSTRATED_ADVANTAGE"
+  },
+  "integrity": {
+    "post_analysis": {
+      "attested_components_matching": 25,
+      "attested_components_required": 25,
+      "checked_at": "2026-08-26T17:04:50.452334+00:00",
+      "component_failures": [],
+      "missing_frozen_capture_artifacts": [],
+      "passed": true,
+      "planned_pairs": 60,
+      "planned_requests": 120,
+      "scenario_classes": 12,
+      "semantic_drift": false,
+      "study_plan_sha256": "sha256:c0fb71e358841c52e84601498869465f49b7bd730ae79aaa7a226d4fc88d14ce",
+      "unique_pair_ids": 60,
+      "unit_01_sql_matches_frozen_commit": true
+    },
+    "pre_run": {
+      "attested_components_matching": 25,
+      "attested_components_required": 25,
+      "checked_at": "2026-08-26T16:19:54.592310+00:00",
+      "component_failures": [],
+      "missing_frozen_capture_artifacts": [],
+      "passed": true,
+      "planned_pairs": 60,
+      "planned_requests": 120,
+      "scenario_classes": 12,
+      "semantic_drift": false,
+      "study_plan_sha256": "sha256:c0fb71e358841c52e84601498869465f49b7bd730ae79aaa7a226d4fc88d14ce",
+      "unique_pair_ids": 60,
+      "unit_01_sql_matches_frozen_commit": true
+    }
+  },
+  "observation_tree": {
+    "after_sha256": "sha256:45e7d7b90fc1c2c86e911be38e468a4b6304732ed1c65384ef9cca3c4e264447",
+    "before_sha256": "sha256:45e7d7b90fc1c2c86e911be38e468a4b6304732ed1c65384ef9cca3c4e264447",
+    "unchanged": true
+  },
+  "operational_results": {
+    "average_cost_per_pair_usd": 0.11481619583333333,
+    "average_cost_per_request_usd": 0.057408097916666664,
+    "packet_minus_conventional_mean_latency_seconds": 0.6586605380992596,
+    "packet_to_conventional_input_token_ratio": 1.9977212455877087,
+    "packet_to_conventional_mean_latency_ratio": 1.209364449973014,
+    "packet_to_conventional_output_token_ratio": 1.0245770258236866,
+    "total_provider_cost_usd": 6.88897175
+  },
+  "provenance": {
+    "analysis_finalizer": "evidence_packets.rq1.finalize_primary_study:rq1-primary-result-v1",
+    "formal_freeze_record_commit": "5079194411fa4af4c593e3803e4db081f472a3eb",
+    "freeze_attestation_commit": "cd634700866db82d7bd82efd4b3a6a233ed8f4a6",
+    "git_head": "28358a73541d6fac57adb72f3a59c3bb09cdc8db",
+    "git_status": [
+      " M src/evidence_packets/rq1/diagnosis.py",
+      "?? research/rq1/PROVIDER_SUBSTITUTION_EXECUTION_NOTE.md",
+      "?? research/rq1/audits/",
+      "?? research/rq1/matched-pilot/",
+      "?? research/rq1/primary/",
+      "?? research/rq1/qualification/provider-gemini-2.5-flash-lite/",
+      "?? research/rq1/qualification/provider-gemini-3.1-flash-lite/",
+      "?? research/rq1/qualification/provider-gpt-5.4-nano-2026-03-17/",
+      "?? research/rq1/study/runs/",
+      "?? research/rq1_local/v02_execution_apparatus/study_state/completions/",
+      "?? src/evidence_packets/rq1/complete_primary_captures.py",
+      "?? src/evidence_packets/rq1/finalize_primary_study.py",
+      "?? src/evidence_packets/rq1/gemini_matched_pilot.py",
+      "?? src/evidence_packets/rq1/gemini_primary_study.py",
+      "?? src/evidence_packets/rq1/gemini_provider_qualification.py",
+      "?? src/evidence_packets/rq1/nano_provider_qualification.py",
+      "?? tests/unit/test_rq1_primary_finalizer.py"
+    ],
+    "model": "gemini-3.1-flash-lite",
+    "primary_execution_id": "rc1-primary-manual-20260826T161954Z",
+    "primary_execution_path": "/home/kokomk/Projects/evidence-packets/evidence-packets-mvp/research/rq1/primary/provider-gemini-3.1-flash-lite/rc1-primary-manual-20260826T161954Z",
+    "provider_version": "3.1-flash-lite-05-2026",
+    "study_content_commit": "023afae15e9f52f41d500e393579a7d135c87945"
+  },
+  "schema_version": "rq1-primary-result-v1"
+}

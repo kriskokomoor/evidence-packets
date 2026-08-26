@@ -1,0 +1,75 @@
+{
+  "context_id": "552edc2548e284dcdd414da71718aa86",
+  "elapsed_seconds": 2.1728032329992857,
+  "input_bytes": 485384,
+  "input_tokens": 164438,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Connection failure to database",
+      "Insufficient permissions on source table",
+      "SQL syntax error unrelated to column existence"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model 'unit_01' failed due to a SQL 'Database Error' indicating that the column 'value' does not exist in the source table 'operations_source.unit_input'. The execution log and dbt run results confirm this error occurred during the compilation and execution of the model.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The specific database error reported by dbt.",
+            "native_name": "run_results.json",
+            "pointer": "run_results.json",
+            "quoted_value": "column \"value\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt model 'unit_01' failed execution because the column 'value' could not be found in the table 'operations_source.unit_input'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Database Error in dbt log indicating non-existent column 'value'.",
+        "native_name": "dag-run.log",
+        "pointer": "dag-run.log",
+        "quoted_value": "column \"value\" does not exist",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt run result confirms error in model 'unit_01'.",
+        "native_name": "run_results.json",
+        "pointer": "run_results.json",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 449,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:29:00.716964+00:00",
+    "request_id": "ShSPaoLLNb-bjrEPpZ7zqAc",
+    "requested_at": "2026-08-26T16:28:58.544328+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 449,
+      "promptTokenCount": 164438,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 164438
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 164887
+    }
+  },
+  "started_at": 169329.440698976,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

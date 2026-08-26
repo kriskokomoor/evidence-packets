@@ -1,0 +1,13 @@
+{
+  "adjudicated_class": "nominal-execution",
+  "alternative_discrimination": 1.0,
+  "brier_score": 1.0,
+  "correct": false,
+  "elapsed_seconds": 2.6661060249898583,
+  "evidence_support": 0.0,
+  "input_bytes": 482774,
+  "input_tokens": 163471,
+  "justified_abstention": false,
+  "output_tokens": 650,
+  "unsupported_assertions": 2
+}

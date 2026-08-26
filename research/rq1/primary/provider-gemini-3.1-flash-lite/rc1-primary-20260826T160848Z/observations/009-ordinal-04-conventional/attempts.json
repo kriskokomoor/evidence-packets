@@ -1,0 +1,11 @@
+[
+  {
+    "attempt_number": 1,
+    "completed_at": "2026-08-26T16:11:24.233378+00:00",
+    "context_id": "fde2a14be1df241b94fbeaa6a924234a",
+    "provider_response_id": "KRCPaomfLcqcjrEPi5epsAk",
+    "same_frozen_request_hash": "sha256:f3de617b57d0666ab9f982c294c3e94cbd007414d0ba63df657875f12eebb258",
+    "started_at": "2026-08-26T16:11:21.558299+00:00",
+    "status": "COMPLETED"
+  }
+]

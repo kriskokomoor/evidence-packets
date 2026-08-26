@@ -1,0 +1,86 @@
+{
+  "context_id": "6685fb56e353583ee8620b6ff561ea3d",
+  "elapsed_seconds": 2.65139064998948,
+  "input_bytes": 484665,
+  "input_tokens": 164225,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Connection timeout due to 'statement_timeout' configuration",
+      "Missing database privileges"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The task failure is caused by a Database Error in the dbt model 'unit_01'. Specifically, the query 'select pg_sleep(3), 1 as id' fails because the 'pg_sleep' function returns a 'void' pseudo-type, which cannot be used as a column in a table result set in PostgreSQL.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Compiled SQL code for model 'unit_01'.",
+            "native_name": "manifest.json",
+            "pointer": "nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select pg_sleep(3), 1 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' executes 'select pg_sleep(3), 1 as id'."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Error message from dbt execution.",
+            "native_name": "dag-run.log",
+            "pointer": "2026-08-21T21:47:56.136493Z",
+            "quoted_value": "column \"pg_sleep\" has pseudo-type void",
+            "source": "airflow"
+          }
+        ],
+        "text": "The database returned an error stating that column 'pg_sleep' has pseudo-type void."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Database Error indicating that the column 'pg_sleep' has a pseudo-type void.",
+        "native_name": "dag-run.log",
+        "pointer": "2026-08-21T21:47:56.136493Z",
+        "quoted_value": "column \"pg_sleep\" has pseudo-type void",
+        "source": "airflow"
+      },
+      {
+        "description": "The SQL compiled for the model 'unit_01' which contains the offending function call.",
+        "native_name": "manifest.json",
+        "pointer": "nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select pg_sleep(3), 1 as id",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 628,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:22:26.040305+00:00",
+    "request_id": "vxKPasOyLva5sOIPj4uGsAw",
+    "requested_at": "2026-08-26T16:22:23.388970+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 628,
+      "promptTokenCount": 164225,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 164225
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 164853
+    }
+  },
+  "started_at": 168934.285340206,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

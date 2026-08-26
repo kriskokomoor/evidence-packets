@@ -1,0 +1,86 @@
+{
+  "context_id": "7faa6ec71210695dd1ac4c66a565892a",
+  "elapsed_seconds": 3.855972822988406,
+  "input_bytes": 484649,
+  "input_tokens": 164181,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection timeout due to statement_timeout setting",
+      "Invalid syntax or malformed SQL"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model `unit_01` failed with a 'Database Error' indicating that 'column \"pg_sleep\" has pseudo-type void'. This is caused by selecting the return value of `pg_sleep(3)` directly in the model. In PostgreSQL, `pg_sleep` returns `void`, and in many contexts, including column projection in a `SELECT` statement, a column cannot have a `void` type. The error is consistently reproducible as shown in the log.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The manifest shows the compiled code for the model.",
+            "native_name": "manifest.json",
+            "pointer": "nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "\nselect pg_sleep(3), 1 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model `unit_01` explicitly contains `select pg_sleep(3), 1 as id`."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The run_results.json records the error status for the model.",
+            "native_name": "run_results.json",
+            "pointer": "results/0/status",
+            "quoted_value": "error",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build execution resulted in an error status for model `unit_01`."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The error message explicitly identifies the cause as the pg_sleep function returning a void pseudo-type.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "column \"pg_sleep\" has pseudo-type void",
+        "source": "airflow"
+      },
+      {
+        "description": "The compiled SQL for the model contains the problematic selection of the void-returning function.",
+        "native_name": "manifest.json",
+        "pointer": "nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "\nselect pg_sleep(3), 1 as id",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 611,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:21:26.962894+00:00",
+    "request_id": "gxKPasqYKdGxjMcPm4OZyAo",
+    "requested_at": "2026-08-26T16:21:23.106979+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 611,
+      "promptTokenCount": 164181,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 164181
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 164792
+    }
+  },
+  "started_at": 168874.003349345,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

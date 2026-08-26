@@ -1,0 +1,94 @@
+{
+  "context_id": "d475a77a28b4f3f137902f8940350bdf",
+  "elapsed_seconds": 3.9429016899957787,
+  "input_bytes": 1006670,
+  "input_tokens": 332014,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity failure",
+      "Schema mismatch in the target database",
+      "Airflow operator timeout or infrastructure failure"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure is due to a data quality violation in the dbt model `unit_01`. The test `unique_unit_01_id` failed because the source data defined in the `unit_01` model contains duplicate entries for the `id` column. Specifically, the model `unit_01` generates two rows with the same `id` value (`select 1::integer as id union all select 1::integer as id`), causing the uniqueness constraint to be violated.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Compiled SQL for the model contains duplicate selections.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1::integer as id union all select 1::integer as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model `unit_01` explicitly selects duplicate IDs."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Run result status for the unique test.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/status",
+            "quoted_value": "fail",
+            "source": "dbt"
+          }
+        ],
+        "text": "The test `unique_unit_01_id` failed because it found a duplicate value in the `id` column."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt run result indicates the test failed with status 'fail' and message 'Got 1 result, configured to fail if != 0'.",
+        "native_name": "run_results.json",
+        "pointer": "/results/1/message",
+        "quoted_value": "Got 1 result, configured to fail if != 0",
+        "source": "dbt"
+      },
+      {
+        "description": "The model `unit_01` code explicitly selects the same ID twice.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select 1::integer as id union all select 1::integer as id",
+        "source": "dbt"
+      },
+      {
+        "description": "The failing test is `unique_unit_01_id`, which asserts that the `id` column must be unique.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/test.rq1_operations.unique_unit_01_id.d645108380/column_name",
+        "quoted_value": "id",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 740,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:28:45.349795+00:00",
+    "request_id": "ORSPaqOMMMqcjrEPi5epsAk",
+    "requested_at": "2026-08-26T16:28:41.406956+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 740,
+      "promptTokenCount": 332014,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 332014
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 332754
+    }
+  },
+  "started_at": 169312.303326967,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

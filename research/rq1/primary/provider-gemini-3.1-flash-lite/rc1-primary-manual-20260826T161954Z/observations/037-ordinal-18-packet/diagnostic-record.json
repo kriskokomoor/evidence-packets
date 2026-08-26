@@ -1,0 +1,87 @@
+{
+  "context_id": "5004d10155e68e0e27482a0cf2e70e17",
+  "elapsed_seconds": 3.4720478969975375,
+  "input_bytes": 984729,
+  "input_tokens": 323153,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database server down",
+      "Incorrect database credentials",
+      "Database load/performance degradation"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure is due to a network timeout when attempting to connect to the PostgreSQL database at 203.0.113.1:5432. The dbt execution within the 'transform' task failed because it could not reach the database server, leading to the non-zero exit code 2 and the failure of evidence collection.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The task runner logs a failure with a non-zero exit code.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "Bash command failed. The command returned a non-zero exit code 2.",
+            "source": "airflow"
+          }
+        ],
+        "text": "The Bash command running the dbt process exited with code 2."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Log shows explicit timeout error from the PostgreSQL adapter.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "connection to server at \"203.0.113.1\", port 5432 failed: timeout expired",
+            "source": "airflow"
+          }
+        ],
+        "text": "The dbt process failed due to a database connection timeout."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log indicates connection failure to PostgreSQL server with a timeout.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "connection to server at \"203.0.113.1\", port 5432 failed: timeout expired",
+        "source": "airflow"
+      },
+      {
+        "description": "Task exited with non-zero code.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Command exited with return code 2",
+        "source": "airflow"
+      }
+    ]
+  },
+  "output_tokens": 550,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:23:30.985247+00:00",
+    "request_id": "_xKPapvrO_a5sOIPj4uGsAw",
+    "requested_at": "2026-08-26T16:23:27.513270+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 550,
+      "promptTokenCount": 323153,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 323153
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 323703
+    }
+  },
+  "started_at": 168998.409640401,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

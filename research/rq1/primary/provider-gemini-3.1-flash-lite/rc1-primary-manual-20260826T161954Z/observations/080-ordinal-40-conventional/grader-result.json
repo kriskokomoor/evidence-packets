@@ -1,0 +1,13 @@
+{
+  "adjudicated_class": "invalid-sql",
+  "alternative_discrimination": 1.0,
+  "brier_score": 0.0,
+  "correct": true,
+  "elapsed_seconds": 2.542408391018398,
+  "evidence_support": 0.0,
+  "input_bytes": 485185,
+  "input_tokens": 164387,
+  "justified_abstention": false,
+  "output_tokens": 616,
+  "unsupported_assertions": 2
+}

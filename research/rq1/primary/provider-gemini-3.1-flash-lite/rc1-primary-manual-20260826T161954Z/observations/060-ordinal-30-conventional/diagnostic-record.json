@@ -1,0 +1,87 @@
+{
+  "context_id": "b5c8c0d5dc23ecbd0ee026dfa802cf64",
+  "elapsed_seconds": 2.277211765991524,
+  "input_bytes": 488247,
+  "input_tokens": 165641,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection failure",
+      "Environment misconfiguration",
+      "SQL syntax error in model"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure was caused by a data quality issue in the dbt model 'unit_01'. The model contained duplicate rows for the 'id' column (specifically, the result of 'select 1::integer as id union all select 1::integer as id' produces two rows with the value 1), which triggered a failure in the 'unique_unit_01_id' test that expects values to be unique.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The compiled SQL code explicitly performs a union all of two identical values.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1::integer as id union all select 1::integer as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt model 'unit_01' definition produces duplicate rows."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The run results confirm the failure of the unique test.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/status",
+            "quoted_value": "fail",
+            "source": "dbt"
+          }
+        ],
+        "text": "The test 'unique_unit_01_id' failed because the 'id' column was not unique."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The dbt model 'unit_01' creates a table with two identical 'id' values.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select 1::integer as id union all select 1::integer as id",
+        "source": "dbt"
+      },
+      {
+        "description": "The 'unique_unit_01_id' test failed due to finding one duplicate record.",
+        "native_name": "run_results.json",
+        "pointer": "/results/1/message",
+        "quoted_value": "Got 1 result, configured to fail if != 0",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 614,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:25:36.768312+00:00",
+    "request_id": "fhOPaoO6MY7UjMcPneKyuQo",
+    "requested_at": "2026-08-26T16:25:34.491219+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 614,
+      "promptTokenCount": 165641,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 165641
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 166255
+    }
+  },
+  "started_at": 169125.38758897,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

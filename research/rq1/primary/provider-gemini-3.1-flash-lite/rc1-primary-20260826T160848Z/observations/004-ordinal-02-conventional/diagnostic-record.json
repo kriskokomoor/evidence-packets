@@ -1,0 +1,87 @@
+{
+  "context_id": "164e3deaaadcaf1b2891c9afed52d3d6",
+  "elapsed_seconds": 2.5246979400108103,
+  "input_bytes": 485349,
+  "input_tokens": 164418,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Connection failure to PostgreSQL database",
+      "Missing table schema 'operations_source'",
+      "Syntax error in SQL model"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt build operation for model 'unit_01' failed due to a Database Error: 'column \"value\" does not exist'. This indicates a schema mismatch between the SQL query defined in 'models/unit_01.sql' and the actual structure of the source table 'operations_source.unit_input'. The query is attempting to select a column named 'value' that is missing from the target source table.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Task failure log.",
+            "native_name": "dag-run.log",
+            "pointer": "dag-run.log",
+            "quoted_value": "Failure in model unit_01 (models/unit_01.sql) ... column \"value\" does not exist",
+            "source": "airflow"
+          }
+        ],
+        "text": "The dbt build process for the model 'unit_01' terminated with a return code of 1 due to a column missing error."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Model raw code definition.",
+            "native_name": "manifest.json",
+            "pointer": "manifest.json",
+            "quoted_value": "select id, value from operations_source.unit_input",
+            "source": "dbt"
+          }
+        ],
+        "text": "The SQL query in model unit_01 specifically requests a column named 'value'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt run error indicating a missing column.",
+        "native_name": "dag-run.log",
+        "pointer": "dag-run.log",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist",
+        "source": "airflow"
+      },
+      {
+        "description": "SQL query attempting to select the missing column.",
+        "native_name": "manifest.json",
+        "pointer": "manifest.json",
+        "quoted_value": "select id, value from operations_source.unit_input",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 590,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:10:56.847724+00:00",
+    "request_id": "DhCPaujoMdCV_uMPk4e5uA8",
+    "requested_at": "2026-08-26T16:10:54.323229+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 590,
+      "promptTokenCount": 164418,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 164418
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 165008
+    }
+  },
+  "started_at": 168245.21959916,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

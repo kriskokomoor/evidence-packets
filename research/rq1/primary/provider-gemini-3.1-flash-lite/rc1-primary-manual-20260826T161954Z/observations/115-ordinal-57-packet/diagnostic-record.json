@@ -1,0 +1,87 @@
+{
+  "context_id": "cd4b369a64eb5b237f7858715d21fb31",
+  "elapsed_seconds": 2.6073994759935886,
+  "input_bytes": 996493,
+  "input_tokens": 327745,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Permission error",
+      "Missing database schema"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model `unit_01` failed during execution because it attempts to select from the relation `operations_source.unit_02`, which does not exist in the database.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt execution result status",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/status",
+            "quoted_value": "error",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt model `unit_01` query execution failed with a 'relation does not exist' error."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Error message from dbt confirming missing relation",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "relation \"operations_source.unit_02\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The queried relation `operations_source.unit_02` is missing from the target database `rq1_qualification`."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt execution error for model unit_01",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/message",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  relation \"operations_source.unit_02\" does not exist\n  LINE 12:     select * from operations_source.unit_02\n                             ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+        "source": "dbt"
+      },
+      {
+        "description": "Compiled SQL code for model unit_01",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select * from operations_source.unit_02",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 593,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:30:39.355183+00:00",
+    "request_id": "rRSPavO9CKPJ-8YP4KXd4QM",
+    "requested_at": "2026-08-26T16:30:36.747853+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 593,
+      "promptTokenCount": 327745,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 327745
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 328338
+    }
+  },
+  "started_at": 169427.64422357,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

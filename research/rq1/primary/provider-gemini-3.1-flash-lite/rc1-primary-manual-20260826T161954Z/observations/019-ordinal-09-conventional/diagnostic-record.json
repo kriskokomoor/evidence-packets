@@ -1,0 +1,87 @@
+{
+  "context_id": "afaf1c688741ebce74f632efa8d55a58",
+  "elapsed_seconds": 2.4644070449867286,
+  "input_bytes": 488165,
+  "input_tokens": 165626,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Task timeout during execution",
+      "Missing database schema or table",
+      "Dependency configuration error"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure occurred because a dbt test, specifically 'not_null_unit_01_value', failed for the model 'unit_01'. The test identified one null value in the 'value' column of the 'unit_01' table, which triggered the failure condition configured for the test.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The run results indicate the 'unit_01' model status was success.",
+            "native_name": "run_results.json",
+            "pointer": "$.results[0].status",
+            "quoted_value": "success",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' was created successfully."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt run results show 1 failure for the test.",
+            "native_name": "run_results.json",
+            "pointer": "$.results[1].failures",
+            "quoted_value": 1,
+            "source": "dbt"
+          }
+        ],
+        "text": "The test 'not_null_unit_01_value' failed because it identified 1 null record."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The dbt run results show that the model 'unit_01' executed successfully, but the test 'not_null_unit_01_value' failed with 1 failure.",
+        "native_name": "run_results.json",
+        "pointer": "$.results[1].failures",
+        "quoted_value": 1,
+        "source": "dbt"
+      },
+      {
+        "description": "The Bash command executed by the Airflow task failed with a non-zero exit code (1) due to the dbt test failure.",
+        "native_name": "dag-run.log",
+        "pointer": "$.content",
+        "quoted_value": "Failure in test not_null_unit_01_value (models/schema.yml)",
+        "source": "airflow"
+      }
+    ]
+  },
+  "output_tokens": 572,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:21:50.400386+00:00",
+    "request_id": "nBKPaoKyGOWujrEPmaXm2Qc",
+    "requested_at": "2026-08-26T16:21:47.936033+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 572,
+      "promptTokenCount": 165626,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 165626
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 166198
+    }
+  },
+  "started_at": 168898.832403506,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

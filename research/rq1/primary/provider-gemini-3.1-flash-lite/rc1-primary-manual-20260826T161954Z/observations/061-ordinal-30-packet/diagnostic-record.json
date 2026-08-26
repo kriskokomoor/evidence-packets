@@ -1,0 +1,87 @@
+{
+  "context_id": "98d3c4487b436d703543eccd01713802",
+  "elapsed_seconds": 3.1387880879919976,
+  "input_bytes": 1006683,
+  "input_tokens": 332086,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection issues",
+      "Missing source table schema",
+      "Environment variable configuration error"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The task 'transform' failed during the dbt build process due to a test failure in 'unique_unit_01_id'. This test enforces uniqueness on the 'id' column of the 'unit_01' model. The model 'unit_01' definition performs a 'union all' between two 'select 1' queries, resulting in a duplicate 'id' value (1) in the generated table. Consequently, the unique test correctly failed when it encountered these duplicate entries.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt test result status is 'fail'.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/status",
+            "quoted_value": "fail",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt 'unique' test failed on model 'unit_01' because the column 'id' contains duplicate values."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Compiled code for model 'unit_01'.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1::integer as id union all select 1::integer as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' is defined by a query that generates two identical rows with id=1."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The dbt run results show that the test 'unique_unit_01_id' failed with 1 result, configured to fail if not equal to 0.",
+        "native_name": "run_results.json",
+        "pointer": "/results/1/message",
+        "quoted_value": "Got 1 result, configured to fail if != 0",
+        "source": "dbt"
+      },
+      {
+        "description": "The compiled SQL for model 'unit_01' clearly shows a 'union all' of two identical selects, which inherently violates the uniqueness of the 'id' column.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select 1::integer as id union all select 1::integer as id",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 663,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:25:41.980536+00:00",
+    "request_id": "gxOPaoCWFsysjrEPrMTAwQg",
+    "requested_at": "2026-08-26T16:25:38.841917+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 663,
+      "promptTokenCount": 332086,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 332086
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 332749
+    }
+  },
+  "started_at": 169129.738287529,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

@@ -1,0 +1,87 @@
+{
+  "context_id": "d6108c6c097862b6d93965b550deec30",
+  "elapsed_seconds": 7.041346681013238,
+  "input_bytes": 996527,
+  "input_tokens": 327800,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Table operations_source.unit_input does not exist",
+      "Database connection issue",
+      "Incorrect schema pathing"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model 'unit_01' failed due to a database error: 'column \"value\" does not exist'. This indicates a mismatch between the SQL query defined in 'models/unit_01.sql' and the actual schema of the source table 'operations_source.unit_input'.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Run results status for unit_01 is 'error'.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/status",
+            "quoted_value": "error",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build command failed on the model 'unit_01'."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The specific database error message pointing to the missing column.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "column \"value\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The error was caused by the column 'value' being referenced in the SQL but not existing in the database."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The dbt model unit_01 failed because the column 'value' does not exist in the source table.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/message",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input\n                          ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+        "source": "dbt"
+      },
+      {
+        "description": "The SQL query defined for the unit_01 model.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select id, value from operations_source.unit_input",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 628,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:20:13.054959+00:00",
+    "request_id": "NhKPatDpJMXc_uMPoZXKkQw",
+    "requested_at": "2026-08-26T16:20:06.013673+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 628,
+      "promptTokenCount": 327800,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 327800
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 328428
+    }
+  },
+  "started_at": 168796.910043849,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

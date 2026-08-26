@@ -1,0 +1,87 @@
+{
+  "context_id": "7b9fcbfe53acc8613108927b4bd327a7",
+  "elapsed_seconds": 2.6011856159893796,
+  "input_bytes": 485366,
+  "input_tokens": 164457,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Schema mismatch in the target database",
+      "Invalid connection settings to the source database",
+      "Stale manifest causing dbt to execute an outdated query"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model 'unit_01' failed to build due to a database error: 'column \"value\" does not exist'. The SQL query attempts to select the column 'value' from the table 'operations_source.unit_input', but this column is missing from the underlying source table.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Execution status from run results",
+            "native_name": "run_results.json",
+            "pointer": "results[0].status",
+            "quoted_value": "error",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build execution failed for the 'unit_01' model with a return code of 1."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Database error details",
+            "native_name": "run_results.json",
+            "pointer": "results[0].message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The error message explicitly states that the column 'value' does not exist in the source table 'operations_source.unit_input'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Database error reported in the execution logs",
+        "native_name": "dag-run.log",
+        "pointer": "2026-08-21T21:52:26.090904Z",
+        "quoted_value": "column \"value\" does not exist",
+        "source": "airflow"
+      },
+      {
+        "description": "The specific query causing the error",
+        "native_name": "manifest.json",
+        "pointer": "nodes.model.rq1_operations.unit_01.compiled_code",
+        "quoted_value": "select id, value from operations_source.unit_input",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 585,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:22:57.136296+00:00",
+    "request_id": "3hKPavmCOL6n1MkP9Z-fyAg",
+    "requested_at": "2026-08-26T16:22:54.535171+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 585,
+      "promptTokenCount": 164457,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 164457
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 165042
+    }
+  },
+  "started_at": 168965.431541928,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

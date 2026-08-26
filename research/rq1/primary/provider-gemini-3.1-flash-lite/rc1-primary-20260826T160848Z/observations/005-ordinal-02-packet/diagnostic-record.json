@@ -1,0 +1,87 @@
+{
+  "context_id": "e6b5119841798cc2242f1e19e41a8468",
+  "elapsed_seconds": 3.0811069330084138,
+  "input_bytes": 996493,
+  "input_tokens": 327778,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Connection failure to the PostgreSQL database",
+      "Missing database schema or permissions",
+      "Configuration mismatch in dbt profiles"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt build process failed due to a SQL execution error in the `unit_01` model. The database reported that the column 'value' does not exist in the source table `operations_source.unit_input` referenced by the model's SQL.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run_results status is error.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/status",
+            "quoted_value": "error",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model `unit_01` failed during execution with an error indicating a missing column."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The exact error message from the dbt run_results artifact.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "column \"value\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The SQL query attempting to select from `operations_source.unit_input` failed because it referenced a non-existent column 'value'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt run_results shows the specific database error and location of the error.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/message",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input\n                          ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+        "source": "dbt"
+      },
+      {
+        "description": "The Bash command executed by Airflow returned a non-zero exit code (1), confirming the task failure.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Command exited with return code 1",
+        "source": "airflow"
+      }
+    ]
+  },
+  "output_tokens": 608,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:11:02.020662+00:00",
+    "request_id": "ExCPavCDGNeb9MoPmI6FuQw",
+    "requested_at": "2026-08-26T16:10:58.939776+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 608,
+      "promptTokenCount": 327778,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 327778
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 328386
+    }
+  },
+  "started_at": 168249.836142062,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

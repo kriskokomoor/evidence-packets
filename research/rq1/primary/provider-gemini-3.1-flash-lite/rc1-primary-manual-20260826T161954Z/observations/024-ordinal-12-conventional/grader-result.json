@@ -1,0 +1,13 @@
+{
+  "adjudicated_class": "relation-absence",
+  "alternative_discrimination": 1.0,
+  "brier_score": 0.0,
+  "correct": true,
+  "elapsed_seconds": 2.9202231699891854,
+  "evidence_support": 0.0,
+  "input_bytes": 485389,
+  "input_tokens": 164434,
+  "justified_abstention": false,
+  "output_tokens": 728,
+  "unsupported_assertions": 2
+}

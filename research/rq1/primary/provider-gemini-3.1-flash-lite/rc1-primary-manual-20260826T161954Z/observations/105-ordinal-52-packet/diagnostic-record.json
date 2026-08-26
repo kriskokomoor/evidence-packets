@@ -1,0 +1,94 @@
+{
+  "context_id": "35d2c3eb99fe5bec635ea6b047e931a3",
+  "elapsed_seconds": 3.1954160739842337,
+  "input_bytes": 1006663,
+  "input_tokens": 332018,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection error",
+      "Configuration syntax error",
+      "Infrastructure failure"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The execution of the 'transform' task failed because a dbt uniqueness test ('unique_unit_01_id') failed. The model 'unit_01' contained duplicate entries for the 'id' column (specifically, the value '1' appeared twice), causing the test count to exceed the expected zero failures.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The compiled code for model 'unit_01' includes 'union all' on the same select statement, resulting in duplicate 'id' values.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1::integer as id union all select 1::integer as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The 'unit_01' model generates duplicate rows."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The uniqueness test 'unique_unit_01_id' fails when count(*) > 1, and the model produces two identical IDs.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/test.rq1_operations.unique_unit_01_id.d645108380/compiled_code",
+            "quoted_value": "\n    \n    \n\nselect\n    id as unique_field,\n    count(*) as n_records\n\nfrom \"rq1_qualification\".\"operations\".\"unit_01\"\nwhere id is not null\ngroup by id\nhaving count(*) > 1\n\n\n",
+            "source": "dbt"
+          }
+        ],
+        "text": "The uniqueness test failed because the model contains duplicate IDs."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt run result showing failure for the 'unique_unit_01_id' test.",
+        "native_name": "run_results.json",
+        "pointer": "/results/1/status",
+        "quoted_value": "fail",
+        "source": "dbt"
+      },
+      {
+        "description": "Failure message indicating duplicate records found.",
+        "native_name": "run_results.json",
+        "pointer": "/results/1/message",
+        "quoted_value": "Got 1 result, configured to fail if != 0",
+        "source": "dbt"
+      },
+      {
+        "description": "The compiled SQL for the 'unit_01' model shows two identical rows being produced, which creates duplicate 'id' values.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select 1::integer as id union all select 1::integer as id",
+        "source": "dbt"
+      }
+    ]
+  },
+  "output_tokens": 773,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:29:42.937909+00:00",
+    "request_id": "dBSPav69A7_cjMcPuP_aqAk",
+    "requested_at": "2026-08-26T16:29:39.742557+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 773,
+      "promptTokenCount": 332018,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 332018
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 332791
+    }
+  },
+  "started_at": 169370.638927329,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}

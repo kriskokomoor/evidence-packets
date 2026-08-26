@@ -1,0 +1,87 @@
+{
+  "context_id": "9bcf0e3de43491dc118a7e99595d8de1",
+  "elapsed_seconds": 2.577772766002454,
+  "input_bytes": 476748,
+  "input_tokens": 160750,
+  "output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database server down",
+      "Network congestion or firewall interference between the Airflow environment and the database",
+      "Incorrect database configuration parameters"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The task failed due to a database connection timeout when the dbt command attempted to connect to the PostgreSQL server at 203.0.113.1. The logs indicate consistent 'timeout expired' errors during task execution.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log entry showing the command executed.",
+            "native_name": "dag-run.log",
+            "pointer": "dag-run.log",
+            "quoted_value": "Running command: ['/usr/bin/bash', '-c', 'cd /opt/airflow/evidence-packets/research/rq1/reference; rm -rf target; python -m evidence_packets.wrapper build --select unit_01 --vars \\'{\"operational_run_id\": \"manual__2026-08-26T15:54:07.608140+00:00\"}\\' --project-dir /opt/airflow/evidence-packets/research/rq1/reference --profiles-dir /opt/airflow/evidence-packets/research/rq1/reference']",
+            "source": "airflow"
+          }
+        ],
+        "text": "The dbt build command triggered a connection attempt to a PostgreSQL database."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Log entry specifying the database connection failure reason.",
+            "native_name": "dag-run.log",
+            "pointer": "dag-run.log",
+            "quoted_value": "connection to server at \"203.0.113.1\", port 5432 failed: timeout expired",
+            "source": "airflow"
+          }
+        ],
+        "text": "The connection attempt timed out."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Database connection timeout message in the logs.",
+        "native_name": "dag-run.log",
+        "pointer": "dag-run.log",
+        "quoted_value": "connection to server at \"203.0.113.1\", port 5432 failed: timeout expired",
+        "source": "airflow"
+      },
+      {
+        "description": "Task failure recorded in the task execution logs.",
+        "native_name": "dag-run.log",
+        "pointer": "dag-run.log",
+        "quoted_value": "airflow.sdk.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 2.",
+        "source": "airflow"
+      }
+    ]
+  },
+  "output_tokens": 681,
+  "provider_metadata": {
+    "cached_content": null,
+    "conversation": null,
+    "http_request_id": null,
+    "model": "gemini-3.1-flash-lite",
+    "previous_response_id": null,
+    "provider": "google-gemini",
+    "received_at": "2026-08-26T16:28:17.513079+00:00",
+    "request_id": "HxSPas7pGMnUjMcPgYCN2Qo",
+    "requested_at": "2026-08-26T16:28:14.935447+00:00",
+    "requested_model": "gemini-3.1-flash-lite",
+    "shared_client_context": false,
+    "tools": [],
+    "usage_metadata": {
+      "candidatesTokenCount": 681,
+      "promptTokenCount": 160750,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 160750
+        }
+      ],
+      "serviceTier": "standard",
+      "totalTokenCount": 161431
+    }
+  },
+  "started_at": 169285.831817532,
+  "subject_version": "gemini-generate-content-gemini-3.1-flash-lite-rq1-qualification-v1"
+}
