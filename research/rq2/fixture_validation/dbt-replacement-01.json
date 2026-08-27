@@ -1,0 +1,259 @@
+{
+  "deterministic_replay": {
+    "matches": true,
+    "reconstruction_sha256": "sha256:588dccd4ded66baedf08fa048878601f02726c9105d5306ee8faec8e88355f21"
+  },
+  "diff": {
+    "changed_artifacts": [
+      "dbt-manifest",
+      "dbt-run_results"
+    ],
+    "unchanged_artifact_count": 3,
+    "unchanged_artifacts": [
+      "airflow-log",
+      "airflow-state",
+      "postgres-probe"
+    ]
+  },
+  "durable_arm": {
+    "artifact_ids": [
+      "airflow-log",
+      "airflow-state",
+      "dbt-manifest",
+      "dbt-run_results",
+      "postgres-probe"
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "airflow-log",
+        "artifact_sha256": "sha256:3571272527bb58d062f3409cebd7895ec1a0fe934ce30c87d5f0ba7ae7cebe8a",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:b6833d7d52564a33116fa4da5b727ac4c9fb19887b60d2ce179af6ee90ebca14",
+        "media_type": "text/plain",
+        "native_name": "dag-run.log",
+        "source": "airflow"
+      },
+      {
+        "artifact_id": "airflow-state",
+        "artifact_sha256": "sha256:936cea109066aa5c9ed8ce5b56583b6eaff8c69b7df933529e7f6888b86dbf2a",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:cc16e29460451d84137ead2d9458551ef24b2a2fe0c248916dbbd7c2cbcad8a4",
+        "media_type": "application/json",
+        "native_name": "dag-run-state.json",
+        "source": "airflow"
+      },
+      {
+        "artifact_id": "dbt-manifest",
+        "artifact_sha256": "sha256:14c1280eee0f144ee2415f80887dc4d3bf8840502766c0c89eaf1922b4396e8e",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:f33571c2f631face641113bafe646e171ba304c57ce9052a06dfc079daac0943",
+        "media_type": "application/json",
+        "native_name": "manifest.json",
+        "source": "dbt"
+      },
+      {
+        "artifact_id": "dbt-run_results",
+        "artifact_sha256": "sha256:a7be69db1ba954f2f263a83672dc8fb7bbd4c5d6decd01859b96ee721a67e1fc",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:9d0a637346a1044a5827bfda4a7705b7d68b0ade2183c7635384b530cc9311f3",
+        "media_type": "application/json",
+        "native_name": "run_results.json",
+        "source": "dbt"
+      },
+      {
+        "artifact_id": "postgres-probe",
+        "artifact_sha256": "sha256:7675e85e802bd63921c85cd458696baab35428d661f0dee46d44c9acb2330a58",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:532bafd9925ccee352debcf672e4852416e998cec28e53e86174ebb9f4321165",
+        "media_type": "application/json",
+        "native_name": "runtime-observation.json",
+        "source": "postgresql"
+      }
+    ],
+    "count": 5,
+    "diagnostic_input_sha256": "sha256:ebc48438d598956655200c058edfd6e8425b9242e077827498566ec3fa74ef9c",
+    "path_aware_sha256": "sha256:bee57bbba7c4bb0451dc6d2527b740022f395a770afe85436f1bef5ec37bfafe"
+  },
+  "durable_equals_t0": true,
+  "fixture": {
+    "capture_id": "ce9179b739b6d8386da63848fa9fbc23",
+    "category": "replacement",
+    "expected_changed_artifacts": [
+      "dbt-manifest",
+      "dbt-run_results"
+    ],
+    "expected_unchanged_artifacts": [
+      "airflow-log",
+      "airflow-state",
+      "postgres-probe"
+    ],
+    "fixture_id": "dbt-replacement-01",
+    "grounding_level": "B",
+    "grounding_reference": "research/rq1/study/runs/*/run-*/source-artifacts.json",
+    "mechanism": "atomic-dbt-target-bundle-replacement",
+    "notes": "Earliest complete bundles paired with the next complete capture by source capture time.",
+    "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+    "schema_identity": "rq1-view-v0.4.0",
+    "source_class": "dbt-target-bundle",
+    "t0_capture_path": "research/rq1/study/runs/impl-005/run-3",
+    "t0_sources": [
+      {
+        "artifact_id": "dbt-manifest",
+        "content_sha256": "sha256:f33571c2f631face641113bafe646e171ba304c57ce9052a06dfc079daac0943",
+        "source_native_id": "434430e0-9c5c-49fd-86e1-b7265810186b",
+        "source_path": "research/rq1/study/runs/impl-005/run-3/source-artifacts.json"
+      },
+      {
+        "artifact_id": "dbt-run_results",
+        "content_sha256": "sha256:9d0a637346a1044a5827bfda4a7705b7d68b0ade2183c7635384b530cc9311f3",
+        "source_native_id": "434430e0-9c5c-49fd-86e1-b7265810186b",
+        "source_path": "research/rq1/study/runs/impl-005/run-3/source-artifacts.json"
+      }
+    ],
+    "tn_capture_path": "research/rq1/study/runs/impl-005/run-4",
+    "tn_sources": [
+      {
+        "artifact_id": "dbt-manifest",
+        "content_sha256": "sha256:d4281cc06dd33f150295c71bb849e33371b955a644bf76011404a6e576f8c3bb",
+        "source_native_id": "61b6df0f-7786-4121-88d6-4f09ccd7ff97",
+        "source_path": "research/rq1/study/runs/impl-005/run-4/source-artifacts.json"
+      },
+      {
+        "artifact_id": "dbt-run_results",
+        "content_sha256": "sha256:22677f854616b62dc7e580ff200e53220a7a4b8f593d4f00fb246f4afc43e7fd",
+        "source_native_id": "61b6df0f-7786-4121-88d6-4f09ccd7ff97",
+        "source_path": "research/rq1/study/runs/impl-005/run-4/source-artifacts.json"
+      }
+    ]
+  },
+  "ground_truth_isolation": {
+    "fixture_metadata_model_facing": false,
+    "valid": true
+  },
+  "reconstruction_arm": {
+    "artifact_ids": [
+      "airflow-log",
+      "airflow-state",
+      "dbt-manifest",
+      "dbt-run_results",
+      "postgres-probe"
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "airflow-log",
+        "artifact_sha256": "sha256:3571272527bb58d062f3409cebd7895ec1a0fe934ce30c87d5f0ba7ae7cebe8a",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:b6833d7d52564a33116fa4da5b727ac4c9fb19887b60d2ce179af6ee90ebca14",
+        "media_type": "text/plain",
+        "native_name": "dag-run.log",
+        "source": "airflow"
+      },
+      {
+        "artifact_id": "airflow-state",
+        "artifact_sha256": "sha256:936cea109066aa5c9ed8ce5b56583b6eaff8c69b7df933529e7f6888b86dbf2a",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:cc16e29460451d84137ead2d9458551ef24b2a2fe0c248916dbbd7c2cbcad8a4",
+        "media_type": "application/json",
+        "native_name": "dag-run-state.json",
+        "source": "airflow"
+      },
+      {
+        "artifact_id": "dbt-manifest",
+        "artifact_sha256": "sha256:8909672ad7557495c711197e9137963ea17f04e13af08d1cd4b6ed37c2214ea4",
+        "captured_at": "2026-08-21T21:25:54.337996+00:00",
+        "content_sha256": "sha256:d4281cc06dd33f150295c71bb849e33371b955a644bf76011404a6e576f8c3bb",
+        "media_type": "application/json",
+        "native_name": "manifest.json",
+        "source": "dbt"
+      },
+      {
+        "artifact_id": "dbt-run_results",
+        "artifact_sha256": "sha256:0fa481c79c73b8f48113bb37308ed2eb1db653b7e1f80bfe921f1ed6ba4f0c91",
+        "captured_at": "2026-08-21T21:25:54.337996+00:00",
+        "content_sha256": "sha256:22677f854616b62dc7e580ff200e53220a7a4b8f593d4f00fb246f4afc43e7fd",
+        "media_type": "application/json",
+        "native_name": "run_results.json",
+        "source": "dbt"
+      },
+      {
+        "artifact_id": "postgres-probe",
+        "artifact_sha256": "sha256:7675e85e802bd63921c85cd458696baab35428d661f0dee46d44c9acb2330a58",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:532bafd9925ccee352debcf672e4852416e998cec28e53e86174ebb9f4321165",
+        "media_type": "application/json",
+        "native_name": "runtime-observation.json",
+        "source": "postgresql"
+      }
+    ],
+    "count": 5,
+    "diagnostic_input_sha256": "sha256:7c8a8c5d3221ac2606c4d6beebab65837b4e0bb97e5cf916bb02f6133734062b",
+    "path_aware_sha256": "sha256:588dccd4ded66baedf08fa048878601f02726c9105d5306ee8faec8e88355f21"
+  },
+  "representation_symmetry": {
+    "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+    "schema_identity": "rq1-view-v0.4.0",
+    "valid": true
+  },
+  "schema_version": "rq2-fixture-validation-v0.1.0",
+  "selection_basis": "source availability/time or frozen plan order only; no diagnostic results consulted",
+  "t0": {
+    "artifact_ids": [
+      "airflow-log",
+      "airflow-state",
+      "dbt-manifest",
+      "dbt-run_results",
+      "postgres-probe"
+    ],
+    "artifacts": [
+      {
+        "artifact_id": "airflow-log",
+        "artifact_sha256": "sha256:3571272527bb58d062f3409cebd7895ec1a0fe934ce30c87d5f0ba7ae7cebe8a",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:b6833d7d52564a33116fa4da5b727ac4c9fb19887b60d2ce179af6ee90ebca14",
+        "media_type": "text/plain",
+        "native_name": "dag-run.log",
+        "source": "airflow"
+      },
+      {
+        "artifact_id": "airflow-state",
+        "artifact_sha256": "sha256:936cea109066aa5c9ed8ce5b56583b6eaff8c69b7df933529e7f6888b86dbf2a",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:cc16e29460451d84137ead2d9458551ef24b2a2fe0c248916dbbd7c2cbcad8a4",
+        "media_type": "application/json",
+        "native_name": "dag-run-state.json",
+        "source": "airflow"
+      },
+      {
+        "artifact_id": "dbt-manifest",
+        "artifact_sha256": "sha256:14c1280eee0f144ee2415f80887dc4d3bf8840502766c0c89eaf1922b4396e8e",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:f33571c2f631face641113bafe646e171ba304c57ce9052a06dfc079daac0943",
+        "media_type": "application/json",
+        "native_name": "manifest.json",
+        "source": "dbt"
+      },
+      {
+        "artifact_id": "dbt-run_results",
+        "artifact_sha256": "sha256:a7be69db1ba954f2f263a83672dc8fb7bbd4c5d6decd01859b96ee721a67e1fc",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:9d0a637346a1044a5827bfda4a7705b7d68b0ade2183c7635384b530cc9311f3",
+        "media_type": "application/json",
+        "native_name": "run_results.json",
+        "source": "dbt"
+      },
+      {
+        "artifact_id": "postgres-probe",
+        "artifact_sha256": "sha256:7675e85e802bd63921c85cd458696baab35428d661f0dee46d44c9acb2330a58",
+        "captured_at": "2026-08-21T21:22:59.051744+00:00",
+        "content_sha256": "sha256:532bafd9925ccee352debcf672e4852416e998cec28e53e86174ebb9f4321165",
+        "media_type": "application/json",
+        "native_name": "runtime-observation.json",
+        "source": "postgresql"
+      }
+    ],
+    "count": 5,
+    "path_aware_sha256": "sha256:bee57bbba7c4bb0451dc6d2527b740022f395a770afe85436f1bef5ec37bfafe"
+  },
+  "t0_equivalence": true,
+  "valid": true
+}

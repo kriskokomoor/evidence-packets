@@ -142,4 +142,4 @@ significance test was predeclared.
 4. What happens to diagnostic capability when the evidence available at diagnosis time is
    *not* held equivalent to execution-time evidence — i.e., when conventional operational
    sources have mutated, expired, or become inaccessible by the time diagnosis occurs?
-   This is the premise of RC2 (see `research/rq1/RC2_DESIGN.md`).
+   This is the premise of RQ2 (see `research/rq2/DESIGN.md`).

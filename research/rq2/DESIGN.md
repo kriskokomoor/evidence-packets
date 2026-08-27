@@ -5,6 +5,46 @@ It defines what a future freeze package should contain; it does not itself freez
 anything. No RC2 code beyond what is explicitly noted as small dry-run scaffolding exists
 yet.
 
+## Mechanical substrate status — 2026-08-27
+
+The first fixture-validation milestone is complete, but RC2 remains proposed and
+unfrozen. `src/evidence_packets/rq2/fixture_validation.py` mechanically validates four
+tiny fixtures without inference:
+
+- two coherent dbt target-bundle replacements selected by capture time, with each later
+  manifest and run-results document proven to share one source-native invocation ID;
+- two bounded `unit_01.sql` substitutions selected from the first two `impl-010` entries
+  in frozen plan order, using only the revisions recorded by the reconciliation audit.
+
+All four fixtures prove identical T0 arms, reconstruction-only changes, deterministic
+replay, unchanged unrelated artifacts, ground-truth isolation, and a common packet
+renderer/schema. Records are under `research/rq2/fixture_validation/`.
+
+This validation changes one earlier recommendation in this proposal: representation
+symmetry is now mandatory. Both arms must use the same deterministic final renderer; the
+natural-format packet-versus-conventional proposal below is retained as design history
+but is superseded by `EVIDENCE_DURABILITY_MATRIX.md` and the validated fixture
+structure.
+
+Airflow log loss remains proposed only. Local inspection found no concrete retention
+duration, cleanup schedule, or remote-log lifecycle configuration for the reference stack;
+see `AIRFLOW_RETENTION_VALIDATION.md`. PostgreSQL value drift also remains unvalidated
+because existing probes do not retain row values. The next milestone is adversarial review
+and freeze-candidate design for the two validated mechanisms—not a primary run and not a
+general degradation engine.
+
+Adversarial review now further limits that substrate: the rolling dbt examples and the two
+SQL examples are not independent event samples. `ADVERSARIAL_REVIEW.md` predeclares a
+disjoint dbt successor rule and treats the audited SQL change as one case. The resulting
+freeze-candidate draft is `FREEZE_CANDIDATE_DRAFT.md`; the pre-execution finalizer
+contract is `RESULT_FINALIZER_SPEC.md`. No RQ2 freeze or execution is authorized.
+
+The scope decision is now resolved: the formal primary candidate is dbt target-bundle
+replacement only; SQL is a non-pooled bounded case study. The mechanical selector produces
+25 disjoint events in `freeze_candidate/DBT_EVENT_MANIFEST.json`, and the candidate
+finalizer is implemented against synthetic observations. The draft is ready for one
+independent review, not yet frozen.
+
 ## Why this follows from RC1, not around it
 
 RC1 (`research/rq1/RC1_CONCLUSION.md`) held evidence content equivalent between conditions
@@ -14,7 +54,7 @@ different model or a bigger sample — that would not be a new question, it woul
 again with the knob turned to see if the null result goes away.
 
 The repository's own engineering record independently motivates a different axis. The
-`docs/research/current-state-and-gap-analysis.md` gap analysis of the execution-packet
+`docs/research/current-state-and-gap-analysis.md` gap analysis of the historically named
 collector — written before RC1 existed — found: "A collector failure or missing artifact
 produces no durable evidence record," "Raw `manifest.json` and `run_results.json` content
 is not retained... hashes and local paths cannot reconstruct it," and listed a durable,
