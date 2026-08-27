@@ -1,0 +1,41 @@
+{
+  "checked_at_utc": "2026-08-27T21:30:26Z",
+  "component_hashes": {
+    "matching": 26,
+    "required": 26
+  },
+  "event_manifest": {
+    "canonical_sha256": "sha256:64e225733987227bcb379150c37edca6c05c43be5ae2e94e842fb0adb67a8f9d",
+    "file_sha256": "3460543527ecb2e47afe2cf8ad3e9f62e932ca499467e17243fc193498fdc0fc",
+    "invariants": {
+      "ambiguous_ties": 0,
+      "capture_reuse": 0,
+      "disjoint_events": 25,
+      "eligible_bundles": 50,
+      "represented_classes": 10,
+      "unique_captures": 50,
+      "unique_invocation_ids": 50
+    }
+  },
+  "finalizer_sha256": "e8bbfc010c88e199724565c599525be771679df53461af857e5636e7c9d4c8b8",
+  "freeze_attestation_commit": "00ee528d69f58ade46b17cb8fdb6fd7d71dcd232",
+  "freeze_attestation_parent": "2a0018e7714d84563d0ab50cfdbdae7a05af7705",
+  "git_head": "00ee528d69f58ade46b17cb8fdb6fd7d71dcd232",
+  "qualification_gate": {
+    "minimum_correct": 10,
+    "minimum_correct_classes": 4,
+    "requests": 25,
+    "validity_required": 1.0
+  },
+  "qualification_runner_sha256": "2a43aae72b36761db45cdecc515b6576ff42f40eccbc8419168c848a2852fd5f",
+  "stage_a_scientific_content_commit": "2a0018e7714d84563d0ab50cfdbdae7a05af7705",
+  "stage_a_validation": "PASS",
+  "status": "PASS",
+  "worktree_state": {
+    "clean_before_qualification_artifact_creation": true,
+    "downstream_dirty_paths_allowed": [
+      "research/rq2/qualification/provider-gemini-3.1-flash-lite/20260827T213026Z/"
+    ],
+    "uncommitted_stage_a_paths": []
+  }
+}

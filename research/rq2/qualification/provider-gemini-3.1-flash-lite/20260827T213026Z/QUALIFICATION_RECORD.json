@@ -1,0 +1,146 @@
+{
+  "completed_at": "2026-08-27T21:37:48.897670+00:00",
+  "correct": null,
+  "correct_classes": null,
+  "cost_accounting_note": "One provider inference completed remotely, but usage metadata was not persisted because local schema validation failed before completion persistence; exact cost is unavailable and must not be represented as zero.",
+  "estimated_provider_cost_usd": null,
+  "excluded_from_primary_analysis": true,
+  "failures": [
+    {
+      "completed_at": "2026-08-27T21:37:48.896736+00:00",
+      "error": "({'description': 'dbt run error indicating the missing column.', 'source': 'dbt', 'native_name': 'run_results.json', 'pointer': '/results/0/message', 'quoted_value': 'Database Error in model unit_01 (models/unit_01.sql)\\n  column \"value\" does not exist'}, {'description': 'SQL code in the manifest showing the incorrect select statement.', 'source': 'dbt', 'native_name': 'manifest.json', 'pointer': '/nodes/model.rq1_operations.unit_01/compiled_code', 'quoted_value': 'select id, value from operations_source.unit_input'}) is not of type 'array'\n\nFailed validating 'type' in schema['properties']['supporting_references']:\n    {'type': 'array',\n     'items': {'type': 'object',\n               'additionalProperties': False,\n               'properties': {'description': {'type': 'string'},\n                              'source': {'type': ['string', 'null']},\n                              'native_name': {'type': ['string', 'null']},\n                              'pointer': {'type': ['string', 'null']},\n                              'quoted_value': {'type': ['string',\n                                                        'number',\n                                                        'boolean',\n                                                        'null']}},\n               'required': ['description',\n                            'source',\n                            'native_name',\n                            'pointer',\n                            'quoted_value']}}\n\nOn instance['supporting_references']:\n    ({'description': 'dbt run error indicating the missing column.',\n      'source': 'dbt',\n      'native_name': 'run_results.json',\n      'pointer': '/results/0/message',\n      'quoted_value': 'Database Error in model unit_01 '\n                      '(models/unit_01.sql)\\n'\n                      '  column \"value\" does not exist'},\n     {'description': 'SQL code in the manifest showing the incorrect '\n                     'select statement.',\n      'source': 'dbt',\n      'native_name': 'manifest.json',\n      'pointer': '/nodes/model.rq1_operations.unit_01/compiled_code',\n      'quoted_value': 'select id, value from operations_source.unit_input'})",
+      "error_type": "ValidationError",
+      "implementation_class": "impl-005",
+      "input_sha256": "sha256:4764c4c5577ac0e966f77517854be12dca1f47a19c602d3889058766ab794b77",
+      "instrument_candidate_sha256": "sha256:9248bbcb8962290b041408275920546e73f641d67db4b3f0347d7be33b70799c",
+      "intent_persisted_at": "2026-08-27T21:37:43.897970+00:00",
+      "presentation_schema": "rq1-view-v0.4.0",
+      "provider": "google-gemini-generate-content-v1beta",
+      "provider_status": "FAILED",
+      "qualification_ordinal": 0,
+      "reconstruction_constructed": false,
+      "requested_model": "gemini-3.1-flash-lite",
+      "source_t0_identity": "ce9179b739b6d8386da63848fa9fbc23",
+      "treatment_blind": true,
+      "undegraded_t0_only": true
+    }
+  ],
+  "gate": {
+    "all_25_valid_required": true,
+    "all_validity_requirements_pass": false,
+    "class_threshold_pass": null,
+    "correct_threshold_pass": null,
+    "minimum_correct": 10,
+    "minimum_correct_classes": 4,
+    "passed": false
+  },
+  "git_head": "00ee528d69f58ade46b17cb8fdb6fd7d71dcd232",
+  "incorrect": null,
+  "instrument_candidate_sha256": "sha256:9248bbcb8962290b041408275920546e73f641d67db4b3f0347d7be33b70799c",
+  "latency_seconds": {
+    "maximum": null,
+    "mean": null,
+    "minimum": null,
+    "total": 0
+  },
+  "model_info": {
+    "description": "Gemini 3.1 Flash Lite",
+    "displayName": "Gemini 3.1 Flash Lite",
+    "inputTokenLimit": 1048576,
+    "maxTemperature": 2,
+    "name": "models/gemini-3.1-flash-lite",
+    "outputTokenLimit": 65536,
+    "supportedGenerationMethods": [
+      "generateContent",
+      "countTokens",
+      "createCachedContent",
+      "batchGenerateContent"
+    ],
+    "temperature": 1,
+    "thinking": true,
+    "topK": 64,
+    "topP": 0.95,
+    "version": "3.1-flash-lite-05-2026"
+  },
+  "no_event_filtering_authorized": true,
+  "one_time_competence_gate": true,
+  "per_class": {
+    "impl-001": {
+      "correct": null,
+      "total": 2
+    },
+    "impl-002": {
+      "correct": null,
+      "total": 4
+    },
+    "impl-004": {
+      "correct": null,
+      "total": 3
+    },
+    "impl-005": {
+      "correct": null,
+      "total": 3
+    },
+    "impl-006": {
+      "correct": null,
+      "total": 2
+    },
+    "impl-007": {
+      "correct": null,
+      "total": 2
+    },
+    "impl-009": {
+      "correct": null,
+      "total": 2
+    },
+    "impl-010": {
+      "correct": null,
+      "total": 1
+    },
+    "impl-011": {
+      "correct": null,
+      "total": 3
+    },
+    "impl-012": {
+      "correct": null,
+      "total": 3
+    }
+  },
+  "pricing": {
+    "accessed_at_utc": "2026-08-27T21:37:43.449316+00:00",
+    "identity_role": "operational metadata; not scientific verdict-gating identity",
+    "input_usd_per_million_tokens": 0.25,
+    "output_usd_per_million_tokens": 1.5,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing"
+  },
+  "provider": "google-gemini-generate-content-v1beta",
+  "provider_api_surface": "generativelanguage.googleapis.com/v1beta:generateContent",
+  "provider_inference_outcome": "Provider returned diagnostic content for ordinal 0; local in-memory schema validation failed before response metadata and usage were persisted.",
+  "provider_returned_model_versions": [],
+  "qualification_requests_attempted": 1,
+  "qualification_requests_completed": 0,
+  "qualification_requests_planned": 25,
+  "represented_classes": 10,
+  "requested_model": "gemini-3.1-flash-lite",
+  "requests": [],
+  "schema_version": "rq2-t0-competence-qualification-v0.1.0",
+  "started_at": "2026-08-27T21:37:43.626783+00:00",
+  "status": "INCOMPLETE_INVALID",
+  "token_usage": {
+    "input_tokens": null,
+    "note": "Unavailable because the invalid local completion path did not persist provider usage metadata.",
+    "output_tokens": null
+  },
+  "total_retries": 0,
+  "treatment_blind": true,
+  "undegraded_t0_only": true,
+  "validity": {
+    "context_accepted": 0,
+    "grader_executed": 0,
+    "isolation_valid": 0,
+    "resolver_executed": 0,
+    "schema_valid": 0
+  },
+  "watermark": "RQ2 T0 COMPETENCE QUALIFICATION \u2014 EXCLUDED FROM PRIMARY ANALYSIS",
+  "zero_reconstruction_arm_requests": true
+}

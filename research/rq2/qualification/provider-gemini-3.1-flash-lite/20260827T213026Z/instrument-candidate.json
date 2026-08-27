@@ -1,0 +1,61 @@
+{
+  "candidate_contract_sha256": "sha256:9248bbcb8962290b041408275920546e73f641d67db4b3f0347d7be33b70799c",
+  "diagnostic_adapter_identity": "gemini-generate-content-gemini-3.1-flash-lite-rq2-t0-qualification-v1",
+  "grader_identity": "evidence_packets.rq1.grading.GroundTruthGrader",
+  "hashes": {
+    "diagnostic_adapter_config": "sha256:2a43aae72b36761db45cdecc515b6576ff42f40eccbc8419168c848a2852fd5f",
+    "grader": "sha256:0be2a41fdc5a407ee0e28b661c06ea5296324e34aa964bde1c4cde97e3ec5e5c",
+    "renderer": "sha256:86a35d3fe4a2ca3eb000aeb5d0b111504dee3aa337b09faadaadb346cf76dd44",
+    "structured_output_schema": "sha256:0860008e6a1cf74dd9212d154a1662db1ef1d4eeed6656edc38c5bd645fb5481",
+    "system_prompt": "sha256:5b1bb929215b2b2f749eb7c37c194a83307f5c83c8e96bb828f7e36f746ac055",
+    "task_prompt": "sha256:c4cfa5e6a542f7a7530b0d34955be8446694f8c5665913bf523074856639a01f"
+  },
+  "pricing": {
+    "accessed_at_utc": "2026-08-27T21:37:43.449316+00:00",
+    "identity_role": "operational metadata; not scientific verdict-gating identity",
+    "input_usd_per_million_tokens": 0.25,
+    "output_usd_per_million_tokens": 1.5,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing"
+  },
+  "provider": "google-gemini-generate-content-v1beta",
+  "provider_api_surface": "generativelanguage.googleapis.com/v1beta:generateContent",
+  "provider_configuration": {
+    "arm_neutral_pacing_seconds": 2,
+    "cached_content": null,
+    "candidate_count": 1,
+    "conversation": null,
+    "max_output_tokens": 2000,
+    "max_transient_retries": 1,
+    "previous_response_id": null,
+    "response_mime_type": "application/json",
+    "retry_delay_seconds": 1,
+    "retryable": [
+      "transport failure",
+      "HTTP 408",
+      "HTTP 429",
+      "HTTP 500",
+      "HTTP 502",
+      "HTTP 503",
+      "HTTP 504"
+    ],
+    "safety_overrides": null,
+    "stateless_one_shot": true,
+    "stop_sequences": null,
+    "temperature": 1.0,
+    "timeout_seconds": 180,
+    "tools": [],
+    "top_k": 64,
+    "top_p": 0.95
+  },
+  "renderer_identity": "evidence_packets.rq1.presentations.build_packet:rq1-view-v0.4.0",
+  "requested_model_identifier": "gemini-3.1-flash-lite",
+  "returned_model_binding_rule": "record per response; qualification requires one uniform exposed version",
+  "returned_model_version": null,
+  "schema_version": "rq2-instrument-candidate-v0.1.0",
+  "status": "CANDIDATE_FOR_T0_QUALIFICATION_NOT_STAGE_B_FROZEN",
+  "usage_accounting": [
+    "promptTokenCount",
+    "candidatesTokenCount",
+    "totalTokenCount"
+  ]
+}

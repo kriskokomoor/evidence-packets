@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-08-27T21:38:21Z",
+  "component_hashes": {
+    "matching": 26,
+    "required": 26
+  },
+  "event_manifest_canonical_sha256": "sha256:64e225733987227bcb379150c37edca6c05c43be5ae2e94e842fb0adb67a8f9d",
+  "event_manifest_file_sha256": "3460543527ecb2e47afe2cf8ad3e9f62e932ca499467e17243fc193498fdc0fc",
+  "finalizer_sha256": "e8bbfc010c88e199724565c599525be771679df53461af857e5636e7c9d4c8b8",
+  "freeze_attestation_commit": "00ee528d69f58ade46b17cb8fdb6fd7d71dcd232",
+  "freeze_attestation_parent": "2a0018e7714d84563d0ab50cfdbdae7a05af7705",
+  "qualification": {
+    "provider_inferences_sent": 1,
+    "requests_attempted": 1,
+    "reconstruction_arm_requests": 0,
+    "retries": 0,
+    "valid_completions": 0
+  },
+  "rc1": {
+    "attested_components_matching": 25,
+    "attested_components_required": 25,
+    "authoritative_observation_tree_sha256": "sha256:45e7d7b90fc1c2c86e911be38e468a4b6304732ed1c65384ef9cca3c4e264447",
+    "planned_pairs": 60,
+    "planned_requests": 120,
+    "scenario_classes": 12,
+    "semantic_drift": false,
+    "status": "PASS"
+  },
+  "stage_a_scientific_content_commit": "2a0018e7714d84563d0ab50cfdbdae7a05af7705",
+  "status": "PASS"
+}

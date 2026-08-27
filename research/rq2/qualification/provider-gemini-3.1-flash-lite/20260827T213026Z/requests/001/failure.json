@@ -1,0 +1,18 @@
+{
+  "completed_at": "2026-08-27T21:37:48.896736+00:00",
+  "error": "({'description': 'dbt run error indicating the missing column.', 'source': 'dbt', 'native_name': 'run_results.json', 'pointer': '/results/0/message', 'quoted_value': 'Database Error in model unit_01 (models/unit_01.sql)\\n  column \"value\" does not exist'}, {'description': 'SQL code in the manifest showing the incorrect select statement.', 'source': 'dbt', 'native_name': 'manifest.json', 'pointer': '/nodes/model.rq1_operations.unit_01/compiled_code', 'quoted_value': 'select id, value from operations_source.unit_input'}) is not of type 'array'\n\nFailed validating 'type' in schema['properties']['supporting_references']:\n    {'type': 'array',\n     'items': {'type': 'object',\n               'additionalProperties': False,\n               'properties': {'description': {'type': 'string'},\n                              'source': {'type': ['string', 'null']},\n                              'native_name': {'type': ['string', 'null']},\n                              'pointer': {'type': ['string', 'null']},\n                              'quoted_value': {'type': ['string',\n                                                        'number',\n                                                        'boolean',\n                                                        'null']}},\n               'required': ['description',\n                            'source',\n                            'native_name',\n                            'pointer',\n                            'quoted_value']}}\n\nOn instance['supporting_references']:\n    ({'description': 'dbt run error indicating the missing column.',\n      'source': 'dbt',\n      'native_name': 'run_results.json',\n      'pointer': '/results/0/message',\n      'quoted_value': 'Database Error in model unit_01 '\n                      '(models/unit_01.sql)\\n'\n                      '  column \"value\" does not exist'},\n     {'description': 'SQL code in the manifest showing the incorrect '\n                     'select statement.',\n      'source': 'dbt',\n      'native_name': 'manifest.json',\n      'pointer': '/nodes/model.rq1_operations.unit_01/compiled_code',\n      'quoted_value': 'select id, value from operations_source.unit_input'})",
+  "error_type": "ValidationError",
+  "implementation_class": "impl-005",
+  "input_sha256": "sha256:4764c4c5577ac0e966f77517854be12dca1f47a19c602d3889058766ab794b77",
+  "instrument_candidate_sha256": "sha256:9248bbcb8962290b041408275920546e73f641d67db4b3f0347d7be33b70799c",
+  "intent_persisted_at": "2026-08-27T21:37:43.897970+00:00",
+  "presentation_schema": "rq1-view-v0.4.0",
+  "provider": "google-gemini-generate-content-v1beta",
+  "provider_status": "FAILED",
+  "qualification_ordinal": 0,
+  "reconstruction_constructed": false,
+  "requested_model": "gemini-3.1-flash-lite",
+  "source_t0_identity": "ce9179b739b6d8386da63848fa9fbc23",
+  "treatment_blind": true,
+  "undegraded_t0_only": true
+}

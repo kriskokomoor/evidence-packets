@@ -1,0 +1,18 @@
+{
+  "authorization": "exactly one treatment-blind 25-request undegraded-T0 competence gate",
+  "created_at_utc": "2026-08-27T21:30:26Z",
+  "excluded_from_primary_analysis": true,
+  "future_primary_order_exposed": false,
+  "ground_truth_model_facing": false,
+  "model_candidate": "gemini-3.1-flash-lite",
+  "model_selection_fallback": null,
+  "no_event_filtering_authorized": true,
+  "one_time_qualification": true,
+  "qualification_run_id": "20260827T213026Z",
+  "reconstruction_arm_authorized": false,
+  "runner": "run_qualification.py",
+  "runner_sha256": "2a43aae72b36761db45cdecc515b6576ff42f40eccbc8419168c848a2852fd5f",
+  "stage_b_creation_authorized": false,
+  "treatment_blind": true,
+  "undegraded_t0_only": true
+}
