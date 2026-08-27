@@ -1,0 +1,8 @@
+{
+  "branch": "main",
+  "captured_at_utc": "2026-08-27T21:14:24Z",
+  "scientific_content_commit": "2a0018e7714d84563d0ab50cfdbdae7a05af7705",
+  "scientific_content_parent": "04dcb600c9744cf60617ef5e52b06b53152eca4c",
+  "scientific_content_subject": "Add reviewed RQ2 pre-freeze study contract",
+  "worktree_clean_before_attestation_creation": true
+}

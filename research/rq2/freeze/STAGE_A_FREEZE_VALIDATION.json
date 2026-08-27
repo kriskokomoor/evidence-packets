@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "all_recorded_component_hashes_match": true,
+    "all_required_stage_a_components_present": true,
+    "boundary_complete": true,
+    "competence_gate_matches_reviewed_contract": true,
+    "deterministic_event_manifest_regeneration_byte_identical": true,
+    "event_manifest_canonical_hash_matches": true,
+    "event_manifest_file_hash_matches": true,
+    "event_manifest_invariants_match": true,
+    "finalizer_hash_matches": true,
+    "freeze_attestation_expected_parent_is_scientific_content_commit": true,
+    "model_selection_rule_matches_reviewed_contract": true,
+    "rc1_integrity_passed": true,
+    "review_provenance_present": true,
+    "scientific_content_commit_exists": true,
+    "scientific_worktree_clean_before_attestation_creation": true,
+    "stage_a_tests_passed": true
+  },
+  "event_manifest_regeneration": {
+    "byte_identical": true,
+    "canonical_sha256": "sha256:64e225733987227bcb379150c37edca6c05c43be5ae2e94e842fb0adb67a8f9d",
+    "file_sha256": "3460543527ecb2e47afe2cf8ad3e9f62e932ca499467e17243fc193498fdc0fc"
+  },
+  "expected_attestation_parent": "2a0018e7714d84563d0ab50cfdbdae7a05af7705",
+  "finalizer_sha256": "e8bbfc010c88e199724565c599525be771679df53461af857e5636e7c9d4c8b8",
+  "rc1": {
+    "attested_components_matching": 25,
+    "attested_components_required": 25,
+    "authoritative_observation_tree_sha256": "sha256:45e7d7b90fc1c2c86e911be38e468a4b6304732ed1c65384ef9cca3c4e264447",
+    "planned_pairs": 60,
+    "planned_requests": 120,
+    "scenario_classes": 12,
+    "semantic_drift": false
+  },
+  "schema_version": "rq2-stage-a-freeze-validation-v1",
+  "scientific_content_commit": "2a0018e7714d84563d0ab50cfdbdae7a05af7705",
+  "status": "PASS",
+  "tests": {
+    "full_unit_suite": "189 passed",
+    "rq2_event_manifest": "6 passed",
+    "rq2_fixture_validation": "10 passed",
+    "rq2_primary_finalizer": "26 passed",
+    "rq2_scoped_ruff": "PASS"
+  },
+  "validated_at_utc": "2026-08-27T21:17:04Z"
+}

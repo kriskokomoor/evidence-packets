@@ -1,0 +1,142 @@
+{
+  "competence_gate": {
+    "canonical_definition_sha256": "sha256:1148736d07428bbfa6dd9be352b098cc033f24e53b39156c32c2ba2c84199ba8",
+    "context_acceptance": 1.0,
+    "event_filtering": false,
+    "grader_execution": 1.0,
+    "input": "undegraded durable-T0",
+    "isolation": 1.0,
+    "minimum_classes_with_correct": 4,
+    "minimum_correct": 10,
+    "represented_classes": 10,
+    "requests": 25,
+    "resolver_execution": 1.0,
+    "schema_validity": 1.0
+  },
+  "component_inventory": {
+    "component_count": 26,
+    "path": "research/rq2/freeze/STAGE_A_COMPONENT_HASHES.json"
+  },
+  "event_manifest": {
+    "canonical_manifest_sha256": "sha256:64e225733987227bcb379150c37edca6c05c43be5ae2e94e842fb0adb67a8f9d",
+    "event_count": 25,
+    "file_sha256": "3460543527ecb2e47afe2cf8ad3e9f62e932ca499467e17243fc193498fdc0fc",
+    "path": "research/rq2/freeze_candidate/DBT_EVENT_MANIFEST.json",
+    "selection_rule": "DBT-NEXT-DISJOINT-v1"
+  },
+  "event_manifest_invariants": {
+    "ambiguous_ordering_ties": 0,
+    "capture_reuse": 0,
+    "disjoint_events": 25,
+    "eligible_complete_bundles": 50,
+    "represented_implementation_classes": 10,
+    "unique_captures": 50,
+    "unique_invocation_ids": 50
+  },
+  "exact_test": {
+    "method": "two-sided exact discordant-pair McNemar/binomial",
+    "role": "descriptive only; not a verdict gate"
+  },
+  "exclusions": [
+    "Airflow log loss",
+    "PostgreSQL drift",
+    "external-reference decay",
+    "generalized source-code drift",
+    "long-term retention claims",
+    "generalization to all dbt deployments"
+  ],
+  "finalizer": {
+    "identity": "evidence_packets.rq2.finalize_primary:v0.1.0",
+    "path": "src/evidence_packets/rq2/finalize_primary.py",
+    "sha256": "e8bbfc010c88e199724565c599525be771679df53461af857e5636e7c9d4c8b8",
+    "spec_path": "research/rq2/RESULT_FINALIZER_SPEC.md",
+    "spec_sha256": "7f40c1afbc67d2af6ede67457f4e89e0357be485806ac49eef8048d49f70718a"
+  },
+  "freeze_stage": "A",
+  "frozen_at_utc": "2026-08-27T21:14:24Z",
+  "git": {
+    "attestation_commit_must_be_direct_child_of": "2a0018e7714d84563d0ab50cfdbdae7a05af7705",
+    "scientific_content_commit": "2a0018e7714d84563d0ab50cfdbdae7a05af7705",
+    "worktree_clean_before_attestation_creation": true
+  },
+  "guardrails": {
+    "canonical_definition_sha256": "sha256:d4abb656a52a23e0c7cf22f88e4217f7e7e9fd5f3ef4fbb1fcc6be662fc6b57c",
+    "durable_credit": {"abstention_delta_max": 0.1, "unsupported_delta_max": 0.1},
+    "reconstruction_credit": {"abstention_delta_min": -0.1, "unsupported_delta_min": -0.1},
+    "semantics": "symmetric upper-bound-only credited-arm worsening"
+  },
+  "instrument_independent_identities": {
+    "grader": {"path": "src/evidence_packets/rq1/grading.py", "sha256": "0be2a41fdc5a407ee0e28b661c06ea5296324e34aa964bde1c4cde97e3ec5e5c"},
+    "manipulation_validator": {"path": "src/evidence_packets/rq2/fixture_validation.py", "sha256": "127d946672e61ee2695795f90d225421359816c8229655e3aab7bb0168b85c70"},
+    "prompt_semantics": {
+      "source_path": "src/evidence_packets/rq1/diagnosis.py",
+      "source_sha256": "583ba7ccc78a016e00bb7b2f29f01301f28c08735a0f3b88dc7d2ef571351e8d",
+      "system_prompt_sha256": "sha256:5b1bb929215b2b2f749eb7c37c194a83307f5c83c8e96bb828f7e36f746ac055",
+      "task_prompt_sha256": "sha256:c4cfa5e6a542f7a7530b0d34955be8446694f8c5665913bf523074856639a01f"
+    },
+    "renderer": {"identity": "evidence_packets.rq1.presentations.build_packet:rq1-view-v0.4.0", "path": "src/evidence_packets/rq1/presentations.py", "sha256": "86a35d3fe4a2ca3eb000aeb5d0b111504dee3aa337b09faadaadb346cf76dd44"},
+    "schema": {"identity": "rq1-view-v0.4.0 plus frozen diagnostic output schema", "sha256": "sha256:0860008e6a1cf74dd9212d154a1662db1ef1d4eeed6656edc38c5bd645fb5481"}
+  },
+  "materiality": {
+    "canonical_definition_sha256": "sha256:d8d2ea69527f427dcfaba2749060cd4f06bee9cce5656e75c4ecf31169ef8c5f",
+    "effective_first_material_net_difference": 0.12,
+    "effective_net_pairs": 3,
+    "nominal_absolute_threshold": 0.1,
+    "pairs": 25,
+    "uses_unrounded_values": true
+  },
+  "metrics": {
+    "exploratory": "explicitly labeled non-verdict-bearing",
+    "operational": ["input tokens", "output tokens", "latency", "retries", "failures", "provider cost"],
+    "primary": "mean paired event-level durable correctness minus reconstruction correctness",
+    "secondary": ["evidence completeness", "justified abstention", "unsupported assertions"]
+  },
+  "model_selection": {
+    "candidate": "gemini-3.1-flash-lite",
+    "canonical_definition_sha256": "sha256:71cf98cf6f2b4208a22b693591d413de45c85843a4183ad5da60f217b162a379",
+    "failure_action": "new independently reviewed Stage-A cycle",
+    "fallback": null,
+    "gate_executions": 1
+  },
+  "provenance": {
+    "candidate_draft": "research/rq2/FREEZE_CANDIDATE_DRAFT.md",
+    "finalizer_reporting_closure": "implemented in scientific_content_commit and verified by Stage-A validation",
+    "independent_closure_review": "research/rq2/INDEPENDENT_CLOSURE_REVIEW.md",
+    "independent_review": "research/rq2/INDEPENDENT_REVIEW.md"
+  },
+  "research_question": "Within this captured reference stack, for 25 disjoint source-native dbt target-bundle replacement events, does preserving exact T0 evidence improve paired diagnostic correctness relative to reconstruction after replacing only the coherent T0 dbt manifest/run_results bundle with its Tn successor?",
+  "scope": "One dbt project/reference stack; within-corpus paired experiment; predominantly near-term source-native replacement; not long-term retention and not generalized beyond this controlled stack.",
+  "sql_case_study": {
+    "identity": "UNIT01-AUDITED-DRIFT-v1",
+    "included_in_primary_estimate": false,
+    "role": "bounded descriptive case study"
+  },
+  "stage_b_permissible_fields": [
+    "provider identity",
+    "exact requested model identifier",
+    "returned model version or snapshot where exposed",
+    "provider API surface",
+    "exact predeclared provider-specific generation/runtime values",
+    "transport-wrapper prompt/schema hashes where applicable",
+    "randomized primary execution order",
+    "instrument-contract hash"
+  ],
+  "status": "STAGE-A FROZEN",
+  "timing_limitation": {
+    "capture_batches": 2,
+    "cross_batch_events": 1,
+    "events_under_180_seconds": 24,
+    "maximum_gap_days_approx": 4.72,
+    "maximum_gap_seconds": 408196.277,
+    "median_gap_seconds": 110.712,
+    "minimum_gap_seconds": 29.821,
+    "required_interpretation": "primarily near-term replacement; does not establish long-term durability or realistic postmortem diagnosis delays generally; does not test retention expiration, log loss, PostgreSQL drift, or external-reference decay"
+  },
+  "treatment": {
+    "canonical_definition_sha256": "sha256:1008d17bea872c6a075637c146110b3af5ae8edee5a59e22570f5830e7859dde",
+    "common_representation": "identical diagnostic representation",
+    "durable": "preserve exact T0 evidence",
+    "reconstruction": "replace only the coherent T0 dbt target bundle with the source-native Tn manifest/run_results bundle"
+  },
+  "warning": "NO RECONSTRUCTION-ARM INFERENCE AUTHORIZED BEFORE STAGE-B FREEZE"
+}

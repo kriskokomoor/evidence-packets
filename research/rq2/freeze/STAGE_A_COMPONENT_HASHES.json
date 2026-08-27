@@ -1,0 +1,33 @@
+{
+  "component_count": 26,
+  "components": [
+    {"ownership": "owned-rq2", "path": "research/rq2/README.md", "sha256": "9cb9e5867a7a30a42a867e1448f43e2bcb86f81871f3e222086df050a8d71def"},
+    {"ownership": "owned-rq2", "path": "research/rq2/DESIGN.md", "sha256": "eeb557b25e08e9aaabc0a40c53fa980903413b1a77147d486998c81dd89d5ba8"},
+    {"ownership": "owned-rq2", "path": "research/rq2/EVIDENCE_DURABILITY_MATRIX.md", "sha256": "a91d53dbacada6b29993d20cf8c2fe6fb128a3fe50025a1ff5f936cfb066fd69"},
+    {"ownership": "owned-rq2", "path": "research/rq2/ADVERSARIAL_REVIEW.md", "sha256": "aff114720f582fb367ae55a396b640400ef0a164157026a07dd507b469a1b465"},
+    {"ownership": "owned-rq2", "path": "research/rq2/FREEZE_CANDIDATE_DRAFT.md", "sha256": "85c8ce8ec208b7d004e1c6af388e323ade1ec6e3796ddea8c6dbae8e8e745b62"},
+    {"ownership": "owned-rq2", "path": "research/rq2/RESULT_FINALIZER_SPEC.md", "sha256": "7f40c1afbc67d2af6ede67457f4e89e0357be485806ac49eef8048d49f70718a"},
+    {"ownership": "owned-rq2", "path": "research/rq2/freeze_candidate/DBT_EVENT_MANIFEST.json", "sha256": "3460543527ecb2e47afe2cf8ad3e9f62e932ca499467e17243fc193498fdc0fc"},
+    {"ownership": "owned-rq2", "path": "research/rq2/fixture_validation/SUMMARY.md", "sha256": "03fb8971ee545d834c4b8197256a44f6f3b422a40d9b2497688708c56dc38886"},
+    {"ownership": "owned-rq2", "path": "research/rq2/fixture_validation/VALIDATION_SET.json", "sha256": "b1a269745257548aa15ddaa93f8ae646d75a6b481da2aaa9f279e9ca5fc0f515"},
+    {"ownership": "owned-rq2", "path": "research/rq2/fixture_validation/dbt-replacement-01.json", "sha256": "34e2392d70c66969a04149ca436d47ce09f7909c51c2742f7dd8a1aef162d908"},
+    {"ownership": "owned-rq2", "path": "research/rq2/fixture_validation/dbt-replacement-02.json", "sha256": "119c025ac8ede1c8335d9e0560def851ed0e9919a0d499ba916026928a42bb0c"},
+    {"ownership": "owned-rq2", "path": "research/rq2/fixture_validation/unit-01-sql-drift-01.json", "sha256": "c7d75caad1ec0569fef1f397fc492c0ab2643b97824c03103b6bb98038a77b94"},
+    {"ownership": "owned-rq2", "path": "research/rq2/fixture_validation/unit-01-sql-drift-02.json", "sha256": "3bffcc57036b4c8b081d1faa130f1db4ef04aad37167dc5e72b721e1b3ec8535"},
+    {"ownership": "owned-rq2", "path": "src/evidence_packets/rq2/event_manifest.py", "sha256": "5e4fe078f4c52926fd668e443385d4f0fb6806da727a6fbf72ad1d0da28423cf"},
+    {"ownership": "owned-rq2", "path": "src/evidence_packets/rq2/fixture_validation.py", "sha256": "127d946672e61ee2695795f90d225421359816c8229655e3aab7bb0168b85c70"},
+    {"ownership": "owned-rq2", "path": "src/evidence_packets/rq2/finalize_primary.py", "sha256": "e8bbfc010c88e199724565c599525be771679df53461af857e5636e7c9d4c8b8"},
+    {"ownership": "owned-rq2", "path": "tests/unit/test_rq2_event_manifest.py", "sha256": "1c529144ff327957c996eaac1db9b7413832e6b9d04f7bef7eafd0e86c7f7305"},
+    {"ownership": "owned-rq2", "path": "tests/unit/test_rq2_fixture_validation.py", "sha256": "75eae114ee47d75b1485eee6a8fb4172690ca6c573e6e5668b4efc7463151ff8"},
+    {"ownership": "owned-rq2", "path": "tests/unit/test_rq2_primary_finalizer.py", "sha256": "f16dc78fe4931f9901abfd5099c2e04b2deca8a60d1023136de353fe3fdc1277"},
+    {"ownership": "inherited-rq1", "path": "src/evidence_packets/rq1/presentations.py", "sha256": "86a35d3fe4a2ca3eb000aeb5d0b111504dee3aa337b09faadaadb346cf76dd44"},
+    {"ownership": "inherited-rq1", "path": "src/evidence_packets/rq1/diagnosis.py", "sha256": "583ba7ccc78a016e00bb7b2f29f01301f28c08735a0f3b88dc7d2ef571351e8d"},
+    {"ownership": "inherited-rq1", "path": "src/evidence_packets/rq1/grading.py", "sha256": "0be2a41fdc5a407ee0e28b661c06ea5296324e34aa964bde1c4cde97e3ec5e5c"},
+    {"ownership": "inherited-rq1", "path": "research/rq1/study/STUDY_PLAN.json", "sha256": "c0fb71e358841c52e84601498869465f49b7bd730ae79aaa7a226d4fc88d14ce"},
+    {"ownership": "inherited-rq1", "path": "research/rq1/freeze_candidate/FREEZE_CANDIDATE.json", "sha256": "458e45d6b69e2ed6285d5bbf59b7e2898c59ab9355c05bc4ad9f51f40cfbde6c"},
+    {"ownership": "review-provenance", "path": "research/rq2/INDEPENDENT_REVIEW.md", "sha256": "106d4bd308484c2cff5aeaf4dff74f815527fa18f09cad433c948ea5dec46fbf"},
+    {"ownership": "review-provenance", "path": "research/rq2/INDEPENDENT_CLOSURE_REVIEW.md", "sha256": "41da8e03dd2262d889e3f43107a246ed4aee31f1285dee1ee9ec2c6c76e7b347"}
+  ],
+  "hash_algorithm": "sha256-file-bytes-v1",
+  "schema_version": "rq2-stage-a-component-hashes-v1"
+}
