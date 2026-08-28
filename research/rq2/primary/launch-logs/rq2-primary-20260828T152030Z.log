@@ -1,0 +1,64 @@
+nohup: ignoring input
+REQUEST 01/50 COMPLETE dbt-replacement-event-018:reconstruction_tn
+REQUEST 02/50 COMPLETE dbt-replacement-event-018:durable_t0
+REQUEST 03/50 COMPLETE dbt-replacement-event-013:durable_t0
+REQUEST 04/50 COMPLETE dbt-replacement-event-013:reconstruction_tn
+REQUEST 05/50 COMPLETE dbt-replacement-event-021:durable_t0
+REQUEST 06/50 COMPLETE dbt-replacement-event-021:reconstruction_tn
+REQUEST 07/50 COMPLETE dbt-replacement-event-016:reconstruction_tn
+REQUEST 08/50 COMPLETE dbt-replacement-event-016:durable_t0
+REQUEST 09/50 COMPLETE dbt-replacement-event-005:durable_t0
+REQUEST 10/50 COMPLETE dbt-replacement-event-005:reconstruction_tn
+REQUEST 11/50 COMPLETE dbt-replacement-event-023:reconstruction_tn
+REQUEST 12/50 COMPLETE dbt-replacement-event-023:durable_t0
+REQUEST 13/50 COMPLETE dbt-replacement-event-001:durable_t0
+REQUEST 14/50 COMPLETE dbt-replacement-event-001:reconstruction_tn
+REQUEST 15/50 COMPLETE dbt-replacement-event-010:reconstruction_tn
+REQUEST 16/50 COMPLETE dbt-replacement-event-010:durable_t0
+REQUEST 17/50 COMPLETE dbt-replacement-event-004:durable_t0
+REQUEST 18/50 COMPLETE dbt-replacement-event-004:reconstruction_tn
+REQUEST 19/50 COMPLETE dbt-replacement-event-007:reconstruction_tn
+REQUEST 20/50 COMPLETE dbt-replacement-event-007:durable_t0
+REQUEST 21/50 COMPLETE dbt-replacement-event-017:reconstruction_tn
+REQUEST 22/50 COMPLETE dbt-replacement-event-017:durable_t0
+REQUEST 23/50 COMPLETE dbt-replacement-event-008:reconstruction_tn
+REQUEST 24/50 COMPLETE dbt-replacement-event-008:durable_t0
+REQUEST 25/50 COMPLETE dbt-replacement-event-019:reconstruction_tn
+REQUEST 26/50 COMPLETE dbt-replacement-event-019:durable_t0
+REQUEST 27/50 COMPLETE dbt-replacement-event-025:durable_t0
+REQUEST 28/50 COMPLETE dbt-replacement-event-025:reconstruction_tn
+REQUEST 29/50 COMPLETE dbt-replacement-event-002:reconstruction_tn
+REQUEST 30/50 COMPLETE dbt-replacement-event-002:durable_t0
+REQUEST 31/50 COMPLETE dbt-replacement-event-024:durable_t0
+REQUEST 32/50 COMPLETE dbt-replacement-event-024:reconstruction_tn
+REQUEST 33/50 COMPLETE dbt-replacement-event-012:reconstruction_tn
+REQUEST 34/50 COMPLETE dbt-replacement-event-012:durable_t0
+REQUEST 35/50 COMPLETE dbt-replacement-event-015:reconstruction_tn
+REQUEST 36/50 COMPLETE dbt-replacement-event-015:durable_t0
+REQUEST 37/50 COMPLETE dbt-replacement-event-009:durable_t0
+REQUEST 38/50 COMPLETE dbt-replacement-event-009:reconstruction_tn
+REQUEST 39/50 COMPLETE dbt-replacement-event-022:durable_t0
+REQUEST 40/50 COMPLETE dbt-replacement-event-022:reconstruction_tn
+REQUEST 41/50 COMPLETE dbt-replacement-event-003:reconstruction_tn
+REQUEST 42/50 COMPLETE dbt-replacement-event-003:durable_t0
+REQUEST 43/50 COMPLETE dbt-replacement-event-011:reconstruction_tn
+REQUEST 44/50 COMPLETE dbt-replacement-event-011:durable_t0
+REQUEST 45/50 COMPLETE dbt-replacement-event-014:reconstruction_tn
+REQUEST 46/50 COMPLETE dbt-replacement-event-014:durable_t0
+REQUEST 47/50 COMPLETE dbt-replacement-event-006:durable_t0
+REQUEST 48/50 COMPLETE dbt-replacement-event-006:reconstruction_tn
+REQUEST 49/50 COMPLETE dbt-replacement-event-020:reconstruction_tn
+REQUEST 50/50 COMPLETE dbt-replacement-event-020:durable_t0
+{
+  "ambiguous_outcomes": 0,
+  "finalization_executed": false,
+  "instrument_contract_sha256": "sha256:e34543e61d2506ffeb7c91b0e56cf9c359b0bc8d68ae9263e969a39d4fac29a4",
+  "order_sha256": "sha256:4f643f2181893e36b30d585413e774973b8f96180d9c8f0be7db3ed900a2f12b",
+  "provider_responses_persisted": 50,
+  "requests_completed": 50,
+  "requests_planned": 50,
+  "retries": 0,
+  "schema_version": "rq2-cycle-2-primary-completion-verification-v1",
+  "status": "PASS",
+  "unique_provider_response_ids": 50
+}

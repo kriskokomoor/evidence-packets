@@ -1,0 +1,1 @@
+{"run_id":"rq2-primary-20260828T152030Z","pid":223584,"launched_at_utc":"2026-08-28T15:20:31Z","command":"python -u -m evidence_packets.rq2.primary_execution run"}

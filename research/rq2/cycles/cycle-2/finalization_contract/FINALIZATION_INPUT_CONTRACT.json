@@ -1,0 +1,68 @@
+{
+  "adapter_implemented": false,
+  "contract_scope": "finalization input mapping only; no inference, regrading, or primary result calculation",
+  "corrected_finalizer_required": true,
+  "decisions": {
+    "diagnostic_adapter_config": {
+      "attestation_required": true,
+      "disposition": "canonical projection of already-frozen Stage-B execution configuration",
+      "currently_resolvable": false,
+      "reason": "projection is fully specified but has no independently reviewed attestation"
+    },
+    "evidence_completeness": {
+      "disposition": "remove from observation contract and corrected finalizer",
+      "reason": "not emitted by production Grade; synthetic-test-only field; frozen completeness construct is a manipulation measure"
+    },
+    "pricing": {
+      "classification": "operational-only deterministic estimate",
+      "currently_resolvable": false,
+      "missing": "persisted cited rate schedule with tier, effective date, retrieval date, currency, and rates",
+      "verdict_gating": false
+    },
+    "sql_case_study": {
+      "cycle_2_state": "ABSENT_NOT_EXECUTED",
+      "required": false
+    }
+  },
+  "format": {
+    "encoding": "UTF-8",
+    "json": "sorted keys, two-space indentation, one trailing newline"
+  },
+  "immutable_trees": {
+    "compatibility_view": {
+      "excludes": ["results/"],
+      "hash_algorithm": "SHA-256 over sorted POSIX relative path + NUL + exact file bytes + NUL",
+      "role": "certifies deterministic materialization"
+    },
+    "completed_requests": {
+      "hash_algorithm": "SHA-256 over sorted POSIX relative path + NUL + exact file bytes + NUL",
+      "path": "research/rq2/primary/provider-gemini-3.1-flash-lite/rq2-primary-20260828T152030Z/requests",
+      "role": "authoritative immutable execution evidence"
+    },
+    "legacy_observations": {
+      "role": "narrow before/after finalizer check; not a substitute for either full-tree hash"
+    }
+  },
+  "source_identities": {
+    "finalizer_sha256": "e8bbfc010c88e199724565c599525be771679df53461af857e5636e7c9d4c8b8",
+    "instrument_contract_sha256": "sha256:e34543e61d2506ffeb7c91b0e56cf9c359b0bc8d68ae9263e969a39d4fac29a4",
+    "order_sha256": "sha256:4f643f2181893e36b30d585413e774973b8f96180d9c8f0be7db3ed900a2f12b",
+    "primary_run_id": "rq2-primary-20260828T152030Z",
+    "stage_a_content_commit": "94c582209b40f2d8917261b74d32ea81a43186bf",
+    "stage_a_freeze_commit": "800d2c55f2e5e0fd759b9322abf4b004700f5e50",
+    "stage_b_content_commit": "18fbe216fd48b1bd66a41d92e2e89ccbebd8d812",
+    "stage_b_freeze_commit": "357d544d897cb0cdab617811662a7d3ce53f29a4"
+  },
+  "status": "READY_FOR_INDEPENDENT_REVIEW",
+  "target_artifacts": [
+    "EVENT_MANIFEST.json",
+    "INSTRUMENT_CONTRACT.json",
+    "EXECUTION_RECORD.json",
+    "observations/<event-id>--<arm>/completion.json",
+    "manipulations/<event-id>.json",
+    "sql-case-study/<event-id>--<arm>/completion.json (optional; absent for cycle 2)",
+    "VIEW_PROVENANCE.json"
+  ],
+  "target_view_location_rule": "new empty directory outside the immutable primary execution root",
+  "version": "rq2-cycle-2-finalization-input-contract-v1"
+}
