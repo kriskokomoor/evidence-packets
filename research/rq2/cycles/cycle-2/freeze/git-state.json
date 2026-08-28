@@ -1,0 +1,9 @@
+{
+  "content_commit": "94c582209b40f2d8917261b74d32ea81a43186bf",
+  "content_commit_parent": "8fc13dd3f83c58a9b7652c390244599b84026d9d",
+  "content_tree": "d3754831d6b3140deaeaec7295f36fcd806649fe",
+  "freeze_attestation_commit_requirement": "direct child of content_commit",
+  "head_when_attestation_generated": "94c582209b40f2d8917261b74d32ea81a43186bf",
+  "schema_version": "rq2-cycle-2-stage-a-git-state-v1",
+  "worktree_clean_before_attestation_generation": true
+}

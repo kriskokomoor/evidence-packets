@@ -1,0 +1,126 @@
+{
+  "apparatus": {
+    "ambiguous_outcome_rule": "Once submission may have occurred, consume the event unless affirmative evidence proves inference definitely did not occur.",
+    "implementation_path": "src/evidence_packets/rq2/qualification_apparatus.py",
+    "implementation_sha256": "8e47920687626cefcee861569d132b97933f865ea8d238059f48701aea8262cd",
+    "normalization": "deterministic conversion to JSON data model before unchanged-schema validation",
+    "persistence_order": [
+      "intent",
+      "submission-attempt state",
+      "provider invocation",
+      "complete provider response persistence",
+      "normalized output persistence",
+      "schema validation",
+      "resolver",
+      "grader",
+      "completion"
+    ],
+    "recovery_rule_path": "research/rq2/cycles/cycle-2/PROVIDER_RESPONSE_RECOVERY_RULE.md",
+    "recovery_rule_sha256": "7610ee663ff145af651abb28d0b479bf2c57511b2526d42eb54bafdc9664953a",
+    "response_received_but_unpersisted": "event consumed; no retry; incomplete-invalid",
+    "retryable_classification_only": "DEFINITELY_NOT_EXECUTED",
+    "state_machine": [
+      "PREPARED",
+      "NOT_SENT",
+      "SUBMISSION_ATTEMPTED",
+      "DEFINITIVELY_REJECTED_PRE_INFERENCE",
+      "RESPONSE_RECEIVED",
+      "RESPONSE_PERSISTED",
+      "OUTCOME_AMBIGUOUS",
+      "LOCAL_PROCESSING",
+      "COMPLETE"
+    ]
+  },
+  "boundary": {
+    "path": "research/rq2/cycles/cycle-2/freeze/STAGE_A_BOUNDARY.md",
+    "sha256": "9073dd18f8f04fa2c4ea666cd1378ae06a59bf338b2cebaa5944e7b11a5f7232"
+  },
+  "canary": {
+    "contract_path": "research/rq2/cycles/cycle-2/PROVIDER_CANARY_CONTRACT.json",
+    "contract_sha256": "eb7175e26fa1bb9630bdbec48f0b10be41c470c110f7b135df1992411fd0e0f9",
+    "input": "synthetic non-study only",
+    "model": "gemini-3.1-flash-lite",
+    "provider": "Google Gemini",
+    "retry": "at most the predeclared bound and only after DEFINITELY_NOT_EXECUTED",
+    "status": "FROZEN_NOT_EXECUTED"
+  },
+  "competence_gate": {
+    "all_events_required": true,
+    "input": "undegraded durable-T0",
+    "minimum_classes_with_correct": 4,
+    "minimum_correct": 10,
+    "represented_classes": 10,
+    "requests": 25,
+    "status": "FROZEN_NOT_EXECUTED"
+  },
+  "component_inventory": {
+    "component_count": 41,
+    "path": "research/rq2/cycles/cycle-2/freeze/STAGE_A_COMPONENT_HASHES.json",
+    "sha256": "e923770d6f19a8051da41f5ace1143bf79085f6cefb81eed2798ea17d224de79"
+  },
+  "cycle": 2,
+  "event_manifest": {
+    "canonical_manifest_sha256": "sha256:64e225733987227bcb379150c37edca6c05c43be5ae2e94e842fb0adb67a8f9d",
+    "event_count": 25,
+    "file_sha256": "3460543527ecb2e47afe2cf8ad3e9f62e932ca499467e17243fc193498fdc0fc",
+    "path": "research/rq2/freeze_candidate/DBT_EVENT_MANIFEST.json",
+    "selection_rule": "DBT-NEXT-DISJOINT-v1"
+  },
+  "external_inference_boundary": {
+    "authorized": false,
+    "next_action": "separately authorize execution of exactly the frozen synthetic provider canary",
+    "not_authorized": [
+      "provider canary execution",
+      "T0 competence qualification",
+      "reconstruction-arm inference",
+      "primary-study inference",
+      "fallback model use"
+    ]
+  },
+  "finalizer": {
+    "path": "src/evidence_packets/rq2/finalize_primary.py",
+    "scientific_logic_unchanged": true,
+    "sha256": "e8bbfc010c88e199724565c599525be771679df53461af857e5636e7c9d4c8b8"
+  },
+  "freeze_stage": "A",
+  "frozen_at_utc": "2026-08-28T14:02:35Z",
+  "git": {
+    "content_commit": "94c582209b40f2d8917261b74d32ea81a43186bf",
+    "content_commit_parent": "8fc13dd3f83c58a9b7652c390244599b84026d9d",
+    "freeze_attestation_commit_must_be_direct_child_of": "94c582209b40f2d8917261b74d32ea81a43186bf",
+    "git_state_path": "research/rq2/cycles/cycle-2/freeze/git-state.json",
+    "git_state_sha256": "b0b0e9fcd23c424df9f4a9ca2504775bffd6cd5aebc24bc3e478249c7c69a821"
+  },
+  "limitations": [
+    {"severity": "P2", "limitation": "no filesystem fsync; sudden-power-loss durability is not claimed"},
+    {"severity": "P2/P3", "limitation": "stale-temporary and decode-stage audit coverage remains incomplete"},
+    {"severity": "P3", "limitation": "non-finite JSON-number rejection is not hardened"}
+  ],
+  "model_selection": {
+    "candidate": "gemini-3.1-flash-lite",
+    "fallback": null,
+    "qualification_executions": 1
+  },
+  "predecessor": {
+    "cycle": 1,
+    "cycle_closure_path": "research/rq2/cycles/cycle-1/CYCLE_CLOSURE_RECORD.json",
+    "cycle_closure_sha256": "4cee0060af3fd8684bad4b132e22567240e346e18b63dd771a6dd099e9b61500",
+    "failed_qualification_commit": "8fc13dd3f83c58a9b7652c390244599b84026d9d",
+    "scientific_content_commit": "2a0018e7714d84563d0ab50cfdbdae7a05af7705",
+    "stage_a_attestation_commit": "00ee528d69f58ade46b17cb8fdb6fd7d71dcd232"
+  },
+  "provenance": {
+    "independent_apparatus_review_path": "research/rq2/cycles/cycle-2/INDEPENDENT_APPARATUS_REVIEW.md",
+    "independent_apparatus_review_sha256": "4036a80818054df8aae1653c149701df249034b287b3817728852d653d72d162",
+    "independent_finding_a_closure_path": "research/rq2/cycles/cycle-2/INDEPENDENT_FINDING_A_CLOSURE.md",
+    "independent_finding_a_closure_sha256": "0e87c5fb9a41df3dd21827f12ab0f1807541e9e80605e1ff214a2402fd717716",
+    "independent_scientific_closure_path": "research/rq2/INDEPENDENT_CLOSURE_REVIEW.md",
+    "independent_scientific_closure_sha256": "41da8e03dd2262d889e3f43107a246ed4aee31f1285dee1ee9ec2c6c76e7b347"
+  },
+  "research_question": "Within this captured reference stack, for 25 disjoint source-native dbt target-bundle replacement events, does preserving exact T0 evidence improve paired diagnostic correctness relative to reconstruction after replacing only the coherent T0 dbt manifest/run_results bundle with its Tn successor?",
+  "schema_version": "rq2-cycle-2-replacement-stage-a-freeze-v1",
+  "scientific_semantic_diff": 0,
+  "status": "STAGE-A FROZEN",
+  "treatment_and_scientific_contract": "inherited byte-identically from cycle-1 Stage A",
+  "warning": "NO EXTERNAL INFERENCE AUTHORIZED BY THIS FREEZE"
+}

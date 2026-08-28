@@ -1,0 +1,62 @@
+{
+  "checks": {
+    "all_41_recorded_component_hashes_match": true,
+    "all_required_cycle_2_freeze_artifacts_present": true,
+    "apparatus_closure_has_zero_p0_p1_findings": true,
+    "boundary_complete": true,
+    "canary_contract_frozen_not_executed": true,
+    "content_commit_exists": true,
+    "deterministic_event_manifest_regeneration_byte_identical": true,
+    "event_manifest_canonical_hash_matches": true,
+    "event_manifest_file_hash_matches": true,
+    "external_inference_executed": false,
+    "finalizer_hash_matches": true,
+    "freeze_attestation_expected_parent_is_content_commit": true,
+    "rc1_integrity_passed": true,
+    "review_provenance_present_and_hashed": true,
+    "scientific_semantic_diff_is_zero": true,
+    "tests_passed": true
+  },
+  "component_inventory": {
+    "components_matching": 41,
+    "components_required": 41,
+    "path": "research/rq2/cycles/cycle-2/freeze/STAGE_A_COMPONENT_HASHES.json",
+    "sha256": "e923770d6f19a8051da41f5ace1143bf79085f6cefb81eed2798ea17d224de79"
+  },
+  "content_commit": "94c582209b40f2d8917261b74d32ea81a43186bf",
+  "event_manifest": {
+    "byte_identical_regeneration": true,
+    "canonical_sha256": "sha256:64e225733987227bcb379150c37edca6c05c43be5ae2e94e842fb0adb67a8f9d",
+    "file_sha256": "3460543527ecb2e47afe2cf8ad3e9f62e932ca499467e17243fc193498fdc0fc"
+  },
+  "expected_attestation_parent": "94c582209b40f2d8917261b74d32ea81a43186bf",
+  "finalizer_sha256": "e8bbfc010c88e199724565c599525be771679df53461af857e5636e7c9d4c8b8",
+  "freeze_record": {
+    "path": "research/rq2/cycles/cycle-2/freeze/STAGE_A_FREEZE_RECORD.json",
+    "sha256": "c3a9adfeff8527e3738fd1ce4f12633d77b2e73881da86aa07dac2ad991f9cb2"
+  },
+  "rc1": {
+    "attested_components_matching": 25,
+    "attested_components_required": 25,
+    "planned_pairs": 60,
+    "planned_requests": 120,
+    "scenario_classes": 12,
+    "semantic_drift": false,
+    "status": "PASS"
+  },
+  "remaining_findings": {
+    "p0": 0,
+    "p1": 0,
+    "p2_p3_nonblocking_limitations": 3
+  },
+  "schema_version": "rq2-cycle-2-stage-a-freeze-validation-v1",
+  "scientific_semantic_diff": 0,
+  "status": "PASS",
+  "tests": {
+    "apparatus": "17 passed",
+    "full_unit_suite": "206 passed",
+    "rq2_scoped_ruff": "PASS",
+    "rq2_targeted": "59 passed"
+  },
+  "validated_at_utc": "2026-08-28T14:03:28Z"
+}
