@@ -1,0 +1,71 @@
+{
+  "assumptions": {
+    "exact_local_provider_tokenization_available": false,
+    "input_price_usd_per_million_tokens": 0.25,
+    "output_price_usd_per_million_tokens": 1.5,
+    "pricing_role": "operational estimate only; not scientific identity or verdict input",
+    "retries_assumed": 0,
+    "retry_note": "DEFINITELY_NOT_EXECUTED remains eligible under the frozen policy but is not included as expected spend"
+  },
+  "primary_estimate": {
+    "central": {
+      "estimated_input_tokens": 16407852.945,
+      "estimated_output_tokens": 32140,
+      "estimated_usd": 4.150173,
+      "method": "actual T0 tokens plus each reconstruction's exact local byte size multiplied by its matched event's observed T0 provider-token/byte ratio; qualification output total duplicated"
+    },
+    "conservative_range_usd": [4.133627, 4.387253],
+    "empirical_reference": {
+      "estimated_input_tokens": 16408096,
+      "estimated_output_tokens": 32140,
+      "estimated_usd": 4.150234,
+      "method": "double the complete 25-request qualification usage"
+    },
+    "lower": {
+      "estimated_input_tokens": 16374486.878,
+      "estimated_output_tokens": 26670,
+      "estimated_usd": 4.133627,
+      "method": "actual durable usage plus reconstruction bytes at the minimum observed qualification token/byte ratio; reconstruction output at observed minimum"
+    },
+    "normal_successful_requests": 50,
+    "reconstruction_size_adjustment": {
+      "durable_rendered_input_bytes": 24942067,
+      "estimated_reconstruction_input_tokens": 8203804.945,
+      "reconstruction_rendered_input_bytes": 24941485,
+      "reconstruction_to_durable_byte_ratio": 0.999976666
+    },
+    "upper": {
+      "estimated_input_tokens": 17252910.831,
+      "estimated_output_tokens": 49350,
+      "estimated_usd": 4.387253,
+      "method": "actual durable usage plus all reconstruction bytes at 110% of the maximum observed token/byte ratio; every reconstruction output at observed qualification maximum"
+    }
+  },
+  "qualification_empirical": {
+    "input_tokens": {
+      "maximum": 332220,
+      "mean": 328161.92,
+      "median": 327769,
+      "minimum": 322663,
+      "total": 8204048
+    },
+    "mean_cost_per_request_usd_at_frozen_rates": 0.083005,
+    "output_tokens": {
+      "maximum": 987,
+      "mean": 642.8,
+      "median": 640,
+      "minimum": 424,
+      "total": 16070
+    },
+    "requests": 25,
+    "token_to_rendered_byte_ratio": {
+      "maximum": 0.329821538,
+      "median": 0.328841622,
+      "minimum": 0.327584299
+    },
+    "total_cost_usd_at_frozen_rates": 2.075117
+  },
+  "schema_version": "rq2-cycle-2-primary-cost-estimate-v1",
+  "status": "NON_PROVIDER_LOCAL_ESTIMATE",
+  "external_provider_requests": 0
+}
