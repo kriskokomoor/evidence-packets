@@ -1,10 +1,16 @@
 {
   "artifact_sha256": {
-    "FINALIZATION_CONTRACT_DECISIONS.md": "0a2f21c9d124afea01f6a04d537e55ac9f07ffb7361c1e2788fb0fd0563b4426",
-    "FINALIZATION_FIELD_PROVENANCE.json": "39a9fd05a2bd1d2a3b5874713f72c2c8e124ee562c0e2bdb7da896594284a4cf",
-    "FINALIZATION_INPUT_CONTRACT.json": "3f23d378050d020232fc0f58d0e6431129a37921ef6d7439be5c2d224ec87980",
-    "FINALIZATION_INPUT_CONTRACT.md": "d046d7b8c12e429f1ea5379e7c6f7dcd9c63426e129f54ee9b535631bcf24503"
+    "FINALIZATION_CONTRACT_DECISIONS.md": "12e95fe4435e04a3ceab22dffdb65b6a62e8d1576e2bda3db5842da3d18100a4",
+    "FINALIZATION_FIELD_PROVENANCE.json": "9782aa9925a989f19f9ed78187dbb095021231d698ae74de8e6b6bb35d7791f8",
+    "FINALIZATION_INPUT_CONTRACT.json": "336daf62613972ed4aa4def47d64f4128fdfa3d363c35cabee103fe26b6de79d",
+    "FINALIZATION_INPUT_CONTRACT.md": "4aed127f42dda3bd29d97d19a8489327c8d48b9ed179d07894927b1b39e368bb"
   },
+  "contract_history": {
+    "attestation_and_markdown_closure_commit": "dc6980e1e3a48a5aba22cb5b63c997e90b7d5328",
+    "initial_content_mixed_commit": "bc13f644d3dd404c021bcabc7e1b289528895263"
+  },
+  "contract_payload_hash_algorithm": "SHA-256 over four canonical contract files in sorted UTF-8 POSIX relative-path order: path bytes + NUL + exact file bytes + NUL",
+  "contract_payload_sha256": "sha256:f9837a6b6304e3b2ca1afeba25b7e65485b380a13ccf0effd151df1e0d958b71",
   "external_inference_during_contract_generation": false,
   "finalizer_executed_during_contract_generation": false,
   "primary_result_computed_during_contract_generation": false,

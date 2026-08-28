@@ -20,6 +20,27 @@ Status: **READY FOR INDEPENDENT REVIEW; NO IMPLEMENTATION OR RESULT AUTHORIZED**
 6. Both the completed requests tree and compatibility view are immutable and separately
    hashed. The legacy observations-only hash remains an additional narrow check.
 7. The cycle-2 SQL case-study input is absent. The adapter must not synthesize it.
+8. `primary_execution.py` is operational-prep apparatus from commit
+   `f9b133faf04e075d9d95f87ecac88deb70687d82`, not a Stage-B inventory component. Its
+   blob SHA-256 is independently bound by the corrected adapter projection.
+9. Grader class identity, `GroundTruthGrader.VERSION`, and grader source hash are three
+   distinct required identities and must never substitute for one another.
+10. The compatibility identity is `compatibility_payload_hash`; it excludes provenance,
+    attestations/hashes, and results, and rejects links, special, hidden, temporary, and
+    unexpected files.
+11. Unavailable pricing is represented by `provider_cost_usd: null`, status
+    `UNAVAILABLE`, and a null source ID. It is never represented by zero.
+12. Ground-truth and fixture isolation use the closed vocabularies, normalization, token
+    expression, full outbound-payload domain, and fail behavior in the input contract.
+
+## Contract history
+
+Initial content was introduced in mixed commit
+`bc13f644d3dd404c021bcabc7e1b289528895263`; closure attestation and the final Markdown
+formatting byte followed in `dc6980e1e3a48a5aba22cb5b63c997e90b7d5328`. The contract
+therefore spans both commits. The updated attestation records an independent
+`contract_payload_sha256` rather than treating either commit shorthand as the content
+identity.
 
 ## Resolvability and blockers
 

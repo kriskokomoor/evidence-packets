@@ -7,7 +7,9 @@
       "attestation_required": true,
       "disposition": "canonical projection of already-frozen Stage-B execution configuration",
       "currently_resolvable": false,
-      "reason": "projection is fully specified but has no independently reviewed attestation"
+      "operational_prep_commit": "f9b133faf04e075d9d95f87ecac88deb70687d82",
+      "primary_execution_blob_sha256": "7781408d00a6449a7348202acaf2aed5e0ab22c0b69a113b86ff9ea4f04c9186",
+      "reason": "closed projection is specified but has no independently reviewed attestation"
     },
     "evidence_completeness": {
       "disposition": "remove from observation contract and corrected finalizer",
@@ -17,6 +19,15 @@
       "classification": "operational-only deterministic estimate",
       "currently_resolvable": false,
       "missing": "persisted cited rate schedule with tier, effective date, retrieval date, currency, and rates",
+      "unavailable_execution_record": {
+        "source_id": null,
+        "status": "UNAVAILABLE"
+      },
+      "unavailable_observation": {
+        "pricing_source_id": null,
+        "pricing_status": "UNAVAILABLE",
+        "provider_cost_usd": null
+      },
       "verdict_gating": false
     },
     "sql_case_study": {
@@ -30,9 +41,25 @@
   },
   "immutable_trees": {
     "compatibility_view": {
-      "excludes": ["results/"],
+      "excludes": [
+        "VIEW_PROVENANCE.json",
+        "attestation/hash files",
+        "results/"
+      ],
       "hash_algorithm": "SHA-256 over sorted POSIX relative path + NUL + exact file bytes + NUL",
-      "role": "certifies deterministic materialization"
+      "identity_name": "compatibility_payload_hash",
+      "includes": [
+        "EVENT_MANIFEST.json",
+        "INSTRUMENT_CONTRACT.json",
+        "EXECUTION_RECORD.json",
+        "observations/*/completion.json",
+        "manipulations/*.json",
+        "sql-case-study/*/completion.json only if separately authorized"
+      ],
+      "regular_files_only": true,
+      "reject_dotfiles_temporary_editor_os_special_and_unexpected_files": true,
+      "reject_symlinks": true,
+      "role": "certifies deterministic materialization without self-reference"
     },
     "completed_requests": {
       "hash_algorithm": "SHA-256 over sorted POSIX relative path + NUL + exact file bytes + NUL",
@@ -44,8 +71,14 @@
     }
   },
   "source_identities": {
+    "contract_history": {
+      "attestation_and_markdown_closure_commit": "dc6980e1e3a48a5aba22cb5b63c997e90b7d5328",
+      "initial_content_mixed_commit": "bc13f644d3dd404c021bcabc7e1b289528895263"
+    },
     "finalizer_sha256": "e8bbfc010c88e199724565c599525be771679df53461af857e5636e7c9d4c8b8",
     "instrument_contract_sha256": "sha256:e34543e61d2506ffeb7c91b0e56cf9c359b0bc8d68ae9263e969a39d4fac29a4",
+    "operational_prep_commit": "f9b133faf04e075d9d95f87ecac88deb70687d82",
+    "primary_execution_blob_sha256": "7781408d00a6449a7348202acaf2aed5e0ab22c0b69a113b86ff9ea4f04c9186",
     "order_sha256": "sha256:4f643f2181893e36b30d585413e774973b8f96180d9c8f0be7db3ed900a2f12b",
     "primary_run_id": "rq2-primary-20260828T152030Z",
     "stage_a_content_commit": "94c582209b40f2d8917261b74d32ea81a43186bf",

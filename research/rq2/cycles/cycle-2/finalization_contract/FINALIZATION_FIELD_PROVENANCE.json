@@ -92,11 +92,22 @@
     {
       "target": "INSTRUMENT_CONTRACT.json.grader_identity",
       "type": "string",
-      "semantic_definition": "frozen production grader identity",
-      "authoritative_source": "src/evidence_packets/rq1/grading.py plus STAGE_B_COMPONENT_HASHES.json",
-      "source_field": "GroundTruthGrader.VERSION and component hash",
+      "semantic_definition": "production grader implementation/class identity persisted by execution",
+      "authoritative_source": "src/evidence_packets/rq2/primary_execution.py at operational-prep commit f9b133faf04e075d9d95f87ecac88deb70687d82",
+      "source_field": "literal observation.grader_identity",
+      "transformation": "rename/path remap",
+      "validation": "equals evidence_packets.rq1.grading.GroundTruthGrader in projected instrument and every observation",
+      "verdict_gating": true,
+      "currently_resolvable": true
+    },
+    {
+      "target": "INSTRUMENT_CONTRACT.json.grader_version and observation.grader_version",
+      "type": "string",
+      "semantic_definition": "production GroundTruthGrader semantic version, distinct from class identity and source hash",
+      "authoritative_source": "src/evidence_packets/rq1/grading.py frozen by STAGE_B_COMPONENT_HASHES.json",
+      "source_field": "GroundTruthGrader.VERSION",
       "transformation": "deterministic derivation",
-      "validation": "class/version and grader hash match Stage-B identities.grader_sha256",
+      "validation": "equals rq1-grader-v0.2.0 in projected instrument and every observation; frozen grader source hash independently verified",
       "verdict_gating": true,
       "currently_resolvable": true
     },
@@ -104,10 +115,10 @@
       "target": "INSTRUMENT_CONTRACT.json.diagnostic_adapter_identity",
       "type": "string",
       "semantic_definition": "cycle-2 provider adapter identity string",
-      "authoritative_source": "src/evidence_packets/rq2/primary_execution.py frozen in STAGE_B_COMPONENT_HASHES.json",
+      "authoritative_source": "src/evidence_packets/rq2/primary_execution.py at operational-prep commit f9b133faf04e075d9d95f87ecac88deb70687d82",
       "source_field": "SUBJECT_VERSION",
       "transformation": "deterministic derivation",
-      "validation": "exact frozen source hash and equality to all observations",
+      "validation": "operational-prep blob SHA-256 7781408d00a6449a7348202acaf2aed5e0ab22c0b69a113b86ff9ea4f04c9186 and equality to all observations",
       "verdict_gating": true,
       "currently_resolvable": true
     },
@@ -126,10 +137,10 @@
       "target": "INSTRUMENT_CONTRACT.json.hashes.diagnostic_adapter_config",
       "type": "SHA-256 string",
       "semantic_definition": "canonical identity of frozen adapter behavior",
-      "authoritative_source": "STAGE_B_INSTRUMENT_CONTRACT.json, STAGE_B_COMPONENT_HASHES.json, primary_execution.py",
-      "source_field": "provider_binding, generation_runtime, failure_policy, audit persistence flag, five scientific hashes, primary_execution.py hash, SUBJECT_VERSION",
+      "authoritative_source": "STAGE_B_INSTRUMENT_CONTRACT.json plus primary_execution.py at operational-prep commit f9b133faf04e075d9d95f87ecac88deb70687d82",
+      "source_field": "closed eight-key projection defined in FINALIZATION_INPUT_CONTRACT.md",
       "transformation": "independently governed semantic assertion",
-      "validation": "canonical projection and SHA-256 independently reviewed and attested before use",
+      "validation": "exact projection membership; full source objects; no defaults; canonical_json; SHA-256; operational-prep blob SHA-256 7781408d00a6449a7348202acaf2aed5e0ab22c0b69a113b86ff9ea4f04c9186; independent attestation before use",
       "verdict_gating": true,
       "currently_resolvable": false
     },
@@ -191,12 +202,12 @@
     },
     {
       "target": "EXECUTION_RECORD.json.pricing",
-      "type": "object or explicit unavailable record",
+      "type": "object",
       "semantic_definition": "cited operational price schedule, not scientific instrument identity",
       "authoritative_source": "separately persisted official schedule record",
       "source_field": "source URL/title, currency, service tier, effective/retrieval dates, input/output rates",
       "transformation": "independently governed semantic assertion",
-      "validation": "complete citation and applicable model/tier/date; never verdict-gating",
+      "validation": "unavailable is exactly {status: UNAVAILABLE, source_id: null}; estimated record has status ESTIMATED, non-null source_id, complete citation and applicable model/tier/date; never verdict-gating",
       "verdict_gating": false,
       "currently_resolvable": false
     },
@@ -235,7 +246,7 @@
       "currently_resolvable": true
     },
     {
-      "target": "observation.provider/requested_model_identifier/returned_model_version/provider_api_surface/renderer_identity/grader_identity/diagnostic_adapter_identity",
+      "target": "observation.provider/requested_model_identifier/returned_model_version/provider_api_surface/renderer_identity/grader_identity/grader_version/diagnostic_adapter_identity",
       "type": "strings",
       "semantic_definition": "per-observation scientific instrument identities",
       "authoritative_source": "observation.json, provider response, Stage-B contract and components",
@@ -269,12 +280,12 @@
     },
     {
       "target": "observation.provider_cost_usd",
-      "type": "number or unavailable",
+      "type": "number or null",
       "semantic_definition": "estimated cost from provider-reported tokens and cited applicable rates; never billed truth",
       "authoritative_source": "observation token fields plus EXECUTION_RECORD.json.pricing",
       "source_field": "input_tokens/output_tokens and input/output USD per million",
       "transformation": "deterministic derivation",
-      "validation": "full precision formula; provenance label estimated_provider_cost_usd; unavailable if rate record absent",
+      "validation": "UNAVAILABLE requires provider_cost_usd null, pricing_status UNAVAILABLE, pricing_source_id null; ESTIMATED requires full precision formula, numeric cost, pricing_status ESTIMATED, non-null matching pricing_source_id; mixed status invalid; never zero for unavailable",
       "verdict_gating": false,
       "currently_resolvable": false
     },
@@ -323,13 +334,35 @@
       "currently_resolvable": true
     },
     {
-      "target": "manipulation.t0_equivalent/durable_equals_t0/reconstruction_only_expected_changes/unrelated_artifacts_unchanged/same_renderer_schema/ground_truth_isolated/fixture_metadata_isolated/deterministic_replay/provenance_preserved",
+      "target": "manipulation.t0_equivalent/durable_equals_t0/reconstruction_only_expected_changes/unrelated_artifacts_unchanged/same_renderer_schema/deterministic_replay/provenance_preserved",
       "type": "nine booleans plus proof objects",
       "semantic_definition": "frozen manipulation gates",
       "authoritative_source": "sources enumerated in FINALIZATION_INPUT_CONTRACT.md Manipulation proof rules",
       "source_field": "per-check artifact, presentation, payload, provenance, and replay hashes",
       "transformation": "deterministic derivation",
       "validation": "each boolean must be supported by its named proof object; fail closed on absent evidence",
+      "verdict_gating": true,
+      "currently_resolvable": true
+    },
+    {
+      "target": "manipulation.ground_truth_isolated",
+      "type": "boolean plus proof object",
+      "semantic_definition": "absence of frozen answer/ground-truth labels from the exact provider-visible payload",
+      "authoritative_source": "hash-verified rebuilt outbound payload, frozen ground-truth registry vocabulary, and closed comparison algorithm in FINALIZATION_INPUT_CONTRACT.md",
+      "source_field": "all JSON keys and string leaves; fixed field-name and answer-label token vocabularies",
+      "transformation": "deterministic derivation",
+      "validation": "Unicode NFC plus casefold; exact whole-key and exact regex-token comparison; no exclusions; zero matches; payload hash equals attempt intent",
+      "verdict_gating": true,
+      "currently_resolvable": true
+    },
+    {
+      "target": "manipulation.fixture_metadata_isolated",
+      "type": "boolean plus proof object",
+      "semantic_definition": "absence of frozen fixture, treatment, and arm metadata from the exact provider-visible payload",
+      "authoritative_source": "hash-verified rebuilt outbound payload and closed fixture/treatment/arm vocabulary in FINALIZATION_INPUT_CONTRACT.md",
+      "source_field": "all JSON keys and string leaves; fixed field-name and token vocabularies",
+      "transformation": "deterministic derivation",
+      "validation": "Unicode NFC plus casefold; exact whole-key and exact regex-token comparison; no exclusions; zero matches; payload hash equals attempt intent",
       "verdict_gating": true,
       "currently_resolvable": true
     },
@@ -345,13 +378,13 @@
       "currently_resolvable": true
     },
     {
-      "target": "VIEW_PROVENANCE.json.source_requests_tree_sha256/view_tree_sha256/files[*]",
+      "target": "VIEW_PROVENANCE.json.source_requests_tree_sha256/compatibility_payload_hash/files[*]",
       "type": "strings and array",
       "semantic_definition": "immutable source evidence and deterministic view identities",
-      "authoritative_source": "completed requests tree and materialized view",
-      "source_field": "all regular files",
+      "authoritative_source": "completed requests tree and closed compatibility payload allowlist",
+      "source_field": "regular files in the exact domains defined in FINALIZATION_INPUT_CONTRACT.md",
       "transformation": "deterministic derivation",
-      "validation": "sorted relative-path/NUL/bytes/NUL SHA-256; before/after equality; per-file source and output SHA-256",
+      "validation": "VIEW_PROVENANCE, attestations/hashes, results, dotfiles, temporary/editor/OS artifacts excluded; symlinks and special/unexpected files rejected; UTF-8 POSIX relative-path-byte sort then path/NUL/bytes/NUL SHA-256; before/after equality; per-file source/output SHA-256",
       "verdict_gating": true,
       "currently_resolvable": true
     }
