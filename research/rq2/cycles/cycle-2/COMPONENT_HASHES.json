@@ -1,0 +1,20 @@
+{
+  "components": [
+    {"classification": "inherited scientific contract", "path": "research/rq2/freeze/STAGE_A_FREEZE_RECORD.json", "sha256": "25a8583d09ecd0f06a7650f332a533fc2542d31f225414a1d2077ee24d71df3e"},
+    {"classification": "inherited scientific inventory", "path": "research/rq2/freeze/STAGE_A_COMPONENT_HASHES.json", "sha256": "9cd4a1d42d59238f194e41162a8d1b6446c572f89b3342e5371f6168ffe9faca"},
+    {"classification": "inherited event corpus", "path": "research/rq2/freeze_candidate/DBT_EVENT_MANIFEST.json", "sha256": "3460543527ecb2e47afe2cf8ad3e9f62e932ca499467e17243fc193498fdc0fc"},
+    {"classification": "inherited finalizer", "path": "src/evidence_packets/rq2/finalize_primary.py", "sha256": "e8bbfc010c88e199724565c599525be771679df53461af857e5636e7c9d4c8b8"},
+    {"classification": "execution-apparatus correction", "path": "src/evidence_packets/rq2/qualification_apparatus.py", "sha256": "8e47920687626cefcee861569d132b97933f865ea8d238059f48701aea8262cd"},
+    {"classification": "test-only change", "path": "tests/unit/test_rq2_qualification_apparatus.py", "sha256": "5a0cfeb5e7508bb00bb47189904bf3732b4afde8804534e4d200a22bc4d1fb19"},
+    {"classification": "audit/provenance addition", "path": "research/rq2/cycles/cycle-1/CYCLE_CLOSURE_RECORD.json", "sha256": "4cee0060af3fd8684bad4b132e22567240e346e18b63dd771a6dd099e9b61500"},
+    {"classification": "execution-apparatus contract", "path": "research/rq2/cycles/cycle-2/PROVIDER_CANARY_CONTRACT.json", "sha256": "eb7175e26fa1bb9630bdbec48f0b10be41c470c110f7b135df1992411fd0e0f9"},
+    {"classification": "execution-apparatus contract", "path": "research/rq2/cycles/cycle-2/PROVIDER_RESPONSE_RECOVERY_RULE.md", "sha256": "7610ee663ff145af651abb28d0b479bf2c57511b2526d42eb54bafdc9664953a"},
+    {"classification": "candidate specification", "path": "research/rq2/cycles/cycle-2/STAGE_A_REPLACEMENT_CANDIDATE.md", "sha256": "5f349fed026addea60adf69f14e1230250c1d76cd1c886262ecc0c3db9b44399"},
+    {"classification": "change classification", "path": "research/rq2/cycles/cycle-2/CHANGE_CLASSIFICATION.json", "sha256": "b2c1359c099c510d4a272be4ee3384648c8669d508e2e9d0b0d8ece5bfb3db5b"}
+  ],
+  "hash_algorithm": "sha256-file-bytes-v1",
+  "new_or_directly_attested_component_count": 11,
+  "predecessor_frozen_component_count": 26,
+  "predecessor_frozen_components_unchanged": true,
+  "schema_version": "rq2-replacement-stage-a-candidate-components-v1"
+}

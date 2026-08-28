@@ -1,0 +1,21 @@
+{
+  "cause": "The qualification runner passed dataclasses.asdict(record.output), whose nested collections remained Python tuples, directly to a JSON Schema requiring arrays. Validation occurred before provider response persistence.",
+  "closed_at_utc": "2026-08-27T21:37:48.897670+00:00",
+  "closure_status": "PERMANENTLY_CLOSED",
+  "competence_result_exists": false,
+  "failed_qualification_artifact_root": "research/rq2/qualification/provider-gemini-3.1-flash-lite/20260827T213026Z",
+  "failed_qualification_artifact_tree_sha256": "sha256:d432c056c21b14c34ed4dcb70044ae84feeb21c7d4c6759a2e17a13ad5b03f80",
+  "failed_qualification_commit": "8fc13dd3f83c58a9b7652c390244599b84026d9d",
+  "provider_inferences": 1,
+  "provider_response_recoverable": false,
+  "provider_response_status": "event-1 response lost before persistence",
+  "prohibitions": [
+    "do not reopen this cycle",
+    "do not repeat event 1 in this cycle",
+    "do not reuse this cycle's one-time competence gate"
+  ],
+  "schema_version": "rq2-stage-a-cycle-closure-v1",
+  "stage_a_attestation_commit": "00ee528d69f58ade46b17cb8fdb6fd7d71dcd232",
+  "stage_a_scientific_content_commit": "2a0018e7714d84563d0ab50cfdbdae7a05af7705",
+  "zero_reconstruction_arm_inferences": true
+}

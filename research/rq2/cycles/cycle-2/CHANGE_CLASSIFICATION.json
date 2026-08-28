@@ -1,0 +1,43 @@
+{
+  "changes": [
+    {
+      "classification": "execution-apparatus correction",
+      "description": "Normalize dataclass tuples through the JSON data model before unchanged-schema validation.",
+      "scientific_semantic_change": false
+    },
+    {
+      "classification": "execution-apparatus correction",
+      "description": "Persist immutable complete provider evidence and normalized output before downstream processing.",
+      "scientific_semantic_change": false
+    },
+    {
+      "classification": "execution-apparatus correction",
+      "description": "Permit local-only replay from persisted provider evidence and close a cycle after unpersisted provider success.",
+      "scientific_semantic_change": false
+    },
+    {
+      "classification": "execution-apparatus correction",
+      "description": "Require a bounded real-provider synthetic transport canary before experimental qualification.",
+      "scientific_semantic_change": false
+    },
+    {
+      "classification": "execution-apparatus correction",
+      "description": "Persist the provider submission boundary and conservatively consume every ambiguous post-submission outcome; retry only with positive evidence that inference did not occur.",
+      "scientific_semantic_change": false
+    },
+    {
+      "classification": "audit/provenance addition",
+      "description": "Add immutable cycle-1 closure record and predecessor links.",
+      "scientific_semantic_change": false
+    },
+    {
+      "classification": "test-only change",
+      "description": "Reproduce nested tuple/array failure and verify persistence, recovery, canonical equivalence, terminal unpersisted success, transport ambiguity, crash reconciliation, and retry classification.",
+      "scientific_semantic_change": false
+    }
+  ],
+  "new_cycle": 2,
+  "previous_cycle": 1,
+  "scientific_semantic_change_count": 0,
+  "status": "PASS_ZERO_SCIENTIFIC_DRIFT"
+}

@@ -1,0 +1,75 @@
+{
+  "adaptive_tuning_permitted": false,
+  "ambiguous_outcome_result": "INCOMPLETE_INVALID_STAGE_A_CYCLE_MUST_CLOSE",
+  "canary_input": {
+    "records": [
+      {
+        "native_name": "canary.json",
+        "pointer": "/status",
+        "source": "synthetic-canary",
+        "value": "unavailable"
+      }
+    ],
+    "schema_version": "rq2-apparatus-canary-input-v1",
+    "watermark": "SYNTHETIC NON-STUDY TRANSPORT CANARY — NO RQ2 EVENT EVIDENCE"
+  },
+  "canary_task": "Diagnose the operational condition responsible for this execution outcome using only the supplied material. Identify the most likely condition, important alternatives, confidence, and supporting observations. Abstain when the material does not justify a diagnosis.",
+  "competence_or_correctness_evaluated": false,
+  "diagnostic_content_can_change_pass_fail": false,
+  "excluded_content": [
+    "all 25 frozen RQ2 T0 presentations",
+    "all RQ2 Tn/reconstruction evidence",
+    "experimental event identities",
+    "experimental ground truth"
+  ],
+  "generation_configuration": {
+    "cached_content": null,
+    "candidate_count": 1,
+    "chat_or_session": null,
+    "max_output_tokens": 2000,
+    "response_mime_type": "application/json",
+    "safety_overrides": null,
+    "stop_sequences": null,
+    "temperature": 1.0,
+    "tools": [],
+    "top_k": 64,
+    "top_p": 0.95
+  },
+  "maximum_provider_attempts": 2,
+  "model": "gemini-3.1-flash-lite",
+  "pass_criteria": [
+    "exactly one successful provider inference",
+    "complete provider response persisted before schema/resolver/grader processing",
+    "provider response and request identifiers captured where exposed",
+    "requested and returned model identities captured",
+    "usage metadata and latency captured",
+    "diagnostic output normalized to the JSON data model",
+    "normalized output validates against the unchanged frozen response schema",
+    "persisted response reloads with an identical byte hash",
+    "synthetic resolver plumbing executes",
+    "synthetic non-competence grader plumbing executes",
+    "processing state and immutable audit history are complete",
+    "no experimental evidence or identity is present"
+  ],
+  "provider": "google-gemini-generate-content-v1beta",
+  "provider_api_surface": "generativelanguage.googleapis.com/v1beta:generateContent",
+  "provider_requests": 1,
+  "purpose": "real-provider transport, normalization, persistence, reload, and local plumbing validation only",
+  "response_schema": {
+    "authoritative_source": "evidence_packets.rq1.diagnosis._diagnostic_schema",
+    "sha256": "sha256:0860008e6a1cf74dd9212d154a1662db1ef1d4eeed6656edc38c5bd645fb5481"
+  },
+  "retry_rule": {
+    "delay_seconds": 1,
+    "maximum_retries": 1,
+    "ambiguous_execution_status_consumes_attempt": true,
+    "classification_source": "research/rq2/cycles/cycle-2/PROVIDER_RESPONSE_RECOVERY_RULE.md",
+    "generic_timeout_connection_loss_or_unknown_http_outcome_retryable": false,
+    "retryable_only": ["DEFINITELY_NOT_EXECUTED"],
+    "retry_requires_positive_evidence_inference_did_not_occur": true,
+    "semantic_or_local_failure_retryable": false
+  },
+  "schema_version": "rq2-real-provider-apparatus-canary-v1",
+  "status": "PREDECLARED_NOT_EXECUTED",
+  "system_prompt_sha256": "sha256:5b1bb929215b2b2f749eb7c37c194a83307f5c83c8e96bb828f7e36f746ac055"
+}

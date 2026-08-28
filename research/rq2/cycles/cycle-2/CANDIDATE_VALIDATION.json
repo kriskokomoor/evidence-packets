@@ -1,0 +1,69 @@
+{
+  "apparatus_tests": {
+    "ambiguous_outcome_prevents_retry": "PASS",
+    "canary_retry_classification": "PASS",
+    "connection_loss_after_submission": "PASS_AMBIGUOUS_CONSUMED",
+    "explicit_pre_inference_rejection": "PASS_DEFINITELY_NOT_EXECUTED",
+    "hash_mismatch_rejected": "PASS",
+    "in_flight_restart_reconciliation": "PASS_AMBIGUOUS_CONSUMED",
+    "local_pre_submission_failure": "PASS_DEFINITELY_NOT_EXECUTED",
+    "normalization_regression": "PASS",
+    "nested_array_normalization": "PASS",
+    "persist_before_process": "PASS",
+    "qualification_retry_classification": "PASS",
+    "restart_before_submission": "PASS_DEFINITELY_NOT_EXECUTED",
+    "schema_failure_local_recovery": "PASS",
+    "resolver_failure_local_recovery": "PASS",
+    "grader_failure_local_recovery": "PASS",
+    "timeout_after_submission": "PASS_AMBIGUOUS_CONSUMED",
+    "unpersisted_success_terminal": "PASS"
+  },
+  "canary": {
+    "experimental_evidence_used": false,
+    "provider_requests_executed": 0,
+    "status": "PREDECLARED_NOT_EXECUTED"
+  },
+  "candidate_component_inventory": {
+    "components_matching": 11,
+    "components_required": 11,
+    "path": "research/rq2/cycles/cycle-2/COMPONENT_HASHES.json",
+    "sha256": "eb3912c47bb7927345520154c7d58977bcc8f3166c2c92d03b749e562e534eb5"
+  },
+  "event_manifest": {
+    "byte_identical_regeneration": true,
+    "canonical_sha256": "sha256:64e225733987227bcb379150c37edca6c05c43be5ae2e94e842fb0adb67a8f9d",
+    "file_sha256": "3460543527ecb2e47afe2cf8ad3e9f62e932ca499467e17243fc193498fdc0fc"
+  },
+  "failed_cycle_artifact_tree": {
+    "immutable": true,
+    "sha256": "sha256:d432c056c21b14c34ed4dcb70044ae84feeb21c7d4c6759a2e17a13ad5b03f80"
+  },
+  "finalizer": {
+    "scientific_semantics_unchanged": true,
+    "sha256": "e8bbfc010c88e199724565c599525be771679df53461af857e5636e7c9d4c8b8"
+  },
+  "predecessor_frozen_components": {
+    "matching": 26,
+    "required": 26,
+    "unchanged": true
+  },
+  "rc1": {
+    "attested_components_matching": 25,
+    "attested_components_required": 25,
+    "authoritative_observation_tree_sha256": "sha256:45e7d7b90fc1c2c86e911be38e468a4b6304732ed1c65384ef9cca3c4e264447",
+    "planned_pairs": 60,
+    "planned_requests": 120,
+    "scenario_classes": 12,
+    "semantic_drift": false,
+    "status": "PASS"
+  },
+  "scientific_semantic_change_count": 0,
+  "status": "PASS_READY_FOR_APPARATUS_REVIEW_NOT_FROZEN",
+  "tests": {
+    "full_unit_suite": "206 passed",
+    "new_apparatus_tests": "17 passed",
+    "rq2_targeted_suite": "59 passed",
+    "rq2_scoped_ruff": "PASS"
+  },
+  "validated_at_utc": "2026-08-28T12:02:12Z"
+}
