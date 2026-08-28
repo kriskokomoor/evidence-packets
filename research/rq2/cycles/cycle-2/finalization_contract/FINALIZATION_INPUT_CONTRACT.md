@@ -189,4 +189,3 @@ behavior. No missing item justifies a new provider request.
 4. Independently review and hash-lock the adapter, verifier, and corrected finalizer.
 5. Materialize a new compatibility view, validate exact provenance and immutability, then
    seek separate authorization to run finalization only.
-

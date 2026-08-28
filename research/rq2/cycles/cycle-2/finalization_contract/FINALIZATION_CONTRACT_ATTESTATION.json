@@ -1,0 +1,17 @@
+{
+  "artifact_sha256": {
+    "FINALIZATION_CONTRACT_DECISIONS.md": "0a2f21c9d124afea01f6a04d537e55ac9f07ffb7361c1e2788fb0fd0563b4426",
+    "FINALIZATION_FIELD_PROVENANCE.json": "39a9fd05a2bd1d2a3b5874713f72c2c8e124ee562c0e2bdb7da896594284a4cf",
+    "FINALIZATION_INPUT_CONTRACT.json": "3f23d378050d020232fc0f58d0e6431129a37921ef6d7439be5c2d224ec87980",
+    "FINALIZATION_INPUT_CONTRACT.md": "d046d7b8c12e429f1ea5379e7c6f7dcd9c63426e129f54ee9b535631bcf24503"
+  },
+  "external_inference_during_contract_generation": false,
+  "finalizer_executed_during_contract_generation": false,
+  "primary_result_computed_during_contract_generation": false,
+  "primary_run_tree_sha256_before": "sha256:4cc33fc7d36c5d6fd1eeb784a92b91d9a29405b2b834f8d82b105f68122796f1",
+  "primary_run_tree_sha256_precommit": "sha256:4cc33fc7d36c5d6fd1eeb784a92b91d9a29405b2b834f8d82b105f68122796f1",
+  "requests_tree_sha256_before": "sha256:9523c889b201bc9e5a53e209076aca5a1edae7155038058307d2031dd2fe105f",
+  "requests_tree_sha256_precommit": "sha256:9523c889b201bc9e5a53e209076aca5a1edae7155038058307d2031dd2fe105f",
+  "schema_version": "rq2-cycle-2-finalization-contract-attestation-v1",
+  "status": "CONTRACT_READY_FOR_INDEPENDENT_REVIEW"
+}
