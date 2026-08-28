@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327809,
+  "latency_seconds": 4.396032624004874,
+  "output_tokens": 485,
+  "provider_response_id": "U6eRaoCpELa9sOIPvoH6sA8",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:5041e92729522a08afc024c00c15faa194cefc7be0169abd20a988dbbcda7d93",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity failure\\\",\\n    \\\"Missing database schema\\\",\\n    \\\"Incorrect environment configuration\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt build execution failed because the SQL model 'unit_01' references a column 'value' that does not exist in the source table 'operations_source.unit_input'. This is a SQL-level error explicitly reported by the database, as shown in the dbt run_results and the task logs.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt run_results indicating the specific database error and location.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  column \\\\\\\"value\\\\\\\" does not exist\\\\n  LINE 12:     select id, value from operations_source.unit_input\\\\n                          ^\\\\n  compiled code at target/run/rq1_operations/models/unit_01.sql\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model 'unit_01' failed due to a missing column 'value' in the underlying source table 'operations_source.unit_input'.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Task failure error message in Airflow logs.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/facts/0/value\\\",\\n      \\\"quoted_value\\\": \\\"column \\\\\\\"value\\\\\\\" does not exist\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"dbt status field showing the model run result.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/status\\\",\\n      \\\"quoted_value\\\": \\\"error\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPiu65L8lpa/404CJkiIQ/Qle4f3JB3dVNpdBP/WWxS+QVFQAJMwhiNfiQP4SWt9QfRXaoTjTm21VneqG4x7UfBrnuAmYFRlGAqTnoKVm+sJHlM3Wf0nmjs63UC3nFFP3Hndk9BgwJkD1KTQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327809,\n    \"candidatesTokenCount\": 485,\n    \"totalTokenCount\": 328294,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327809\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"U6eRaoCpELa9sOIPvoH6sA8\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:20:53 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4299",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

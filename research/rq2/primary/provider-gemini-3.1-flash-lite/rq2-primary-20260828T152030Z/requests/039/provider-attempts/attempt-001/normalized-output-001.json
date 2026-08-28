@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection timeout",
+      "Invalid SQL syntax in dbt project",
+      "Dependency configuration error"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model 'model.rq1_operations.unit_01' failed due to a 'division by zero' error during execution. This indicates that the SQL logic in 'models/unit_01.sql' explicitly contains a calculation where a number is divided by zero, resulting in a database-level runtime error that caused the dbt build task to fail.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt model code for unit_01",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1 / 0 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model unit_01 contains the SQL expression 'select 1 / 0 as id'."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Error message from dbt run result",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  division by zero",
+            "source": "dbt"
+          }
+        ],
+        "text": "The execution of unit_01 failed with a 'division by zero' database error."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt run result indicates status error",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      },
+      {
+        "description": "Airflow task execution failed",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Command exited with return code 1",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:39eddb8e8d6d04b6a053df68c255e9ccc3ad4f467c96513d0a6bc7a2760f6211",
+  "provider_response_sha256": "sha256:379ef94446aafdf28e5ce8e4e3d190e24e683c91e681bc0e8c47b36ebfa64b5a",
+  "semantic_transform": "JSON data-model normalization only"
+}

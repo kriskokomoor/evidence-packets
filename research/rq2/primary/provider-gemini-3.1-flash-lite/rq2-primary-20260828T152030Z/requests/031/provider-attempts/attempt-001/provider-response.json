@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327730,
+  "latency_seconds": 3.4215720029897057,
+  "output_tokens": 643,
+  "provider_response_id": "E6iRap2hArfqjMcP0Nns-Qg",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:b24f774c17fa446bcaeed6436da5b7784110d4e790f64a1f530bba75b6f26432",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Connection timeout to the PostgreSQL database\\\",\\n    \\\"Dependency failure within the DAG sequence\\\",\\n    \\\"Missing table or schema in the target database\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The operational failure occurred due to a SQL syntax error within the dbt model 'unit_01'. The logs explicitly indicate a syntax error at or near a closing parenthesis in the generated SQL, which is confirmed by the error message in the dbt run_results.json file. The model definition confirms the raw code is 'select definitely_invalid_syntax from', which lacks a valid source or table, leading to the reported database error.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt run log shows a syntax error occurred at or near a parenthesis in the compiled code for model unit_01.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  syntax error at or near \\\\\\\")\\\\\\\"\\\\n  LINE 13:   );\\\\n             ^\\\\n  compiled code at target/run/rq1_operations/models/unit_01.sql\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model 'unit_01' execution failed with a database syntax error.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The manifest shows the raw code for unit_01 is an incomplete SQL select statement.\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/raw_code\\\",\\n          \\\"quoted_value\\\": \\\"select definitely_invalid_syntax from\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model 'unit_01' contains invalid SQL syntax.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"dbt run results confirm the status of the model execution as 'error'.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/status\\\",\\n      \\\"quoted_value\\\": \\\"error\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"Airflow task instance failed with return code 1, triggering a retry and subsequent final failure.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"Command exited with return code 1\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPtjrHAD/e9+m0TZvrTZRCaA5EQnmb3tYJOv+BWAcdROXCVsjfa+xH9G1DCF0Wyq9EDPRoLw27uzxiW2ZTrDxG7vcDSMRnzF7qY2Y+wv/Pa6k4959UweCVsfx8Euj63X/bk6OZh2ElxYNwdw==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327730,\n    \"candidatesTokenCount\": 643,\n    \"totalTokenCount\": 328373,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327730\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"E6iRap2hArfqjMcP0Nns-Qg\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:24:05 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3338",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

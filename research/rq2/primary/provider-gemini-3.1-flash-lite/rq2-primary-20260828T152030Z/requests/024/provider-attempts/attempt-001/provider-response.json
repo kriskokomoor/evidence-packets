@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327457,
+  "latency_seconds": 5.835565991990734,
+  "output_tokens": 656,
+  "provider_response_id": "6qeRao_YL5eD-8YPk9ONEA",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:b4d601d23895f30be0075e781483b60fdb0f78deedb8e9c6122c2202ec2806e5",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connection timeout\\\",\\n    \\\"Invalid SQL syntax\\\",\\n    \\\"Dependency configuration issue\\\",\\n    \\\"Resource exhaustion\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The operational failure is caused by a deliberate arithmetic error in the SQL model definition for 'unit_01'. Specifically, the compiled code contains 'select 1 / 0 as id', which triggers a 'division by zero' error within the database engine during the execution phase of the dbt build.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt manifest shows the model code for unit_01\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select 1 / 0 as id\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model unit_01 is defined with code that performs a division by zero.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt run results confirm the failure message\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  division by zero\\\\n  compiled code at target/run/rq1_operations/models/unit_01.sql\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt build failed during the execution of model unit_01 due to a division by zero database error.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Log indicates model failure due to division by zero\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/facts/0/value\\\",\\n      \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql) [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99\\\\n2026-08-21T21:54:06.721945Z [info     ]   division by zero\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"dbt run_results file status for unit_01 is error\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/status\\\",\\n      \\\"quoted_value\\\": \\\"error\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPPnFQSc1aeBZH3X6BRQbdMEZUpL1h/FS9WVDeiIzaf+cIFq7OmX2VDCSeMO8YiAozZGKPG2CF80vqSAyTwTQe9pyoliZhbBARe1Rk4wUzU2mz+/1kfLD5mcMyPA6VwFJ56gnMgnFT9YTs4A==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327457,\n    \"candidatesTokenCount\": 656,\n    \"totalTokenCount\": 328113,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327457\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"6qeRao_YL5eD-8YPk9ONEA\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:23:26 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4714",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

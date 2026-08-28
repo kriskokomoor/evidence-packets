@@ -1,0 +1,52 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Permissions error for the dbt user",
+      "Missing schema 'operations_source'"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model 'unit_01' failed due to a database error stating that the relation 'operations_source.unit_02' does not exist. This indicates that the SQL model is attempting to reference a source table that has not been created or is not accessible within the 'operations_source' schema in the 'rq1_qualification' database.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt build logs confirm a Database Error for model unit_01 where the relation does not exist.",
+            "native_name": "dag-run.log",
+            "pointer": "/materials/0/facts/0/value",
+            "quoted_value": "relation \"operations_source.unit_02\" does not exist",
+            "source": "airflow"
+          },
+          {
+            "description": "The run_results.json confirms the error status for the model unit_01.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  relation \"operations_source.unit_02\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The execution of dbt model 'unit_01' fails because the required source relation 'operations_source.unit_02' is missing from the database."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log entry indicating failure to find the relation.",
+        "native_name": "dag-run.log",
+        "pointer": "/materials/0/facts/0/value",
+        "quoted_value": "relation \"operations_source.unit_02\" does not exist",
+        "source": "airflow"
+      },
+      {
+        "description": "The dbt run results file shows the status as 'error' for the model 'unit_01'.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:edcb7162fcdacce11510d487f43541d0396c660e76dcd1eb4d0f3e46cabff5b5",
+  "provider_response_sha256": "sha256:b93c4cd6f08aa2fdd3aa62bfc33e88f1af8f33a104ee4beedc30fadee2958fcc",
+  "semantic_transform": "JSON data-model normalization only"
+}

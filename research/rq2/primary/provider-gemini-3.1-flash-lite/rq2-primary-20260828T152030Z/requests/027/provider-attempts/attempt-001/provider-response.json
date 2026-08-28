@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327745,
+  "latency_seconds": 3.2590260980068706,
+  "output_tokens": 477,
+  "provider_response_id": "_KeRaqutE7G4sOIPo87g6AM",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:a2f559787d790ca3692bcf84dda491edc107d96bdc789219ade6e5c4ef1ad7b7",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity failure\\\",\\n    \\\"Incorrect database schema/namespace configuration\\\",\\n    \\\"Downstream dependency not yet created by another job\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt model execution for 'unit_01' failed consistently due to a 'relation does not exist' error for 'operations_source.unit_02'. This indicates that the referenced table 'unit_02' within the 'operations_source' schema is missing from the database, preventing the dbt model from compiling or executing successfully.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt run_results indicating an error for model.rq1_operations.unit_01\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  relation \\\\\\\"operations_source.unit_02\\\\\\\" does not exist\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model 'unit_01' failed because it references a relation 'operations_source.unit_02' that does not exist in the database.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Execution log showing dbt error during model build\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"relation \\\\\\\"operations_source.unit_02\\\\\\\" does not exist\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"dbt run result showing error status for model unit_01\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/status\\\",\\n      \\\"quoted_value\\\": \\\"error\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPeQN+R2gMbRdaLpuSx00PRRyg4T2OC0gaHFG7BUVcRSTwGXT0m1NwT3lhwxvvx1JR8dMCCKD4em2dpjW6MQ6+j/YZcP5P+/VYJcFCDZOfMgdvBa/UCvlsE+t0MZVmkpKy0fnvgPUMShznPA==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327745,\n    \"candidatesTokenCount\": 477,\n    \"totalTokenCount\": 328222,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327745\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"_KeRaqutE7G4sOIPo87g6AM\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:23:43 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3198",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

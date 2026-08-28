@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327861,
+  "latency_seconds": 3.5504457890056074,
+  "output_tokens": 503,
+  "provider_response_id": "GKiRao_jIfWM_PUPg-L02Aw",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:14434c934b8527f5a8fe336421a2e8187af7a7b8d65314d60c419b0d9d03c4d3",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity issue\\\",\\n    \\\"Dependency configuration mismatch\\\",\\n    \\\"Environment variable misconfiguration\\\"\\n  ],\\n  \\\"confidence\\\": 0.95,\\n  \\\"diagnosis_text\\\": \\\"The dbt build task 'transform' failed due to a SQL syntax error within the 'unit_01' model. Specifically, the compiled code attempts to execute 'select pg_sleep(3), 1 as id' which resulted in a 'column \\\\\\\"pg_sleep\\\\\\\" has pseudo-type void' database error. This indicates that the SQL dialect or the environment's PostgreSQL configuration does not support using pg_sleep in a SELECT projection directly, or that the function is being misused in the context of creating a table.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The DAG log indicates that the 'transform' task failed with a syntax error at or near \\\\\\\")\\\\\\\" when creating the table.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"syntax error at or near \\\\\\\")\\\\\\\"\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The dbt run_results file specifies that the 'unit_01' model failed with a column pseudo-type error.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"column \\\\\\\"pg_sleep\\\\\\\" has pseudo-type void\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt model 'unit_01' failed execution because the PostgreSQL database rejected the SQL code.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"The compiled SQL code for the model includes an invalid function call.\\\",\\n      \\\"native_name\\\": \\\"manifest.json\\\",\\n      \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n      \\\"quoted_value\\\": \\\"select pg_sleep(3), 1 as id\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPE/MHjKH0/6KiQWHAKD2GuPOQfu7y7o22lmB2TowPUfLVC7xKdYVIVUTawJvswWU6VCBSsQOCx28mFr8dR5e6iq9X7eZTHSEBWOIbPWUJ1fzUK2W9rgb1mibBa+IUAudxJ+18mnblY9RL0Q==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327861,\n    \"candidatesTokenCount\": 503,\n    \"totalTokenCount\": 328364,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327861\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"GKiRao_jIfWM_PUPg-L02Aw\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:24:11 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3495",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

@@ -1,0 +1,59 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity error",
+      "Dependency configuration error in dbt",
+      "Airflow operator failure"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The operational failure is due to a data integrity issue detected by a dbt unique test. The dbt model 'unit_01' produced duplicate records (id=1), which triggered a failure in the 'unique_unit_01_id' test that validates column 'id'. This failure subsequently caused the bash operator in the Airflow DAG to exit with return code 1.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt run results show that the model 'unit_01' ran successfully, but the associated unique test failed.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/status",
+            "quoted_value": "fail",
+            "source": "dbt"
+          },
+          {
+            "description": "The failure message indicates one result found, but the test configuration requires zero results.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/message",
+            "quoted_value": "Got 1 result, configured to fail if != 0",
+            "source": "dbt"
+          },
+          {
+            "description": "The Bash command failed with exit code 1 because of the dbt test failure.",
+            "native_name": "dag-run.log",
+            "pointer": "/Traceback",
+            "quoted_value": "airflow.sdk.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.",
+            "source": "airflow"
+          }
+        ],
+        "text": "The transformation task in the DAG failed because the dbt unique constraint test detected duplicate records in the model output."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The manifest shows that the model 'unit_01' defines 'id' as a primary key, and a unique test is applied to this column.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/primary_key/0",
+        "quoted_value": "id",
+        "source": "dbt"
+      },
+      {
+        "description": "The model definition for 'unit_01' produces duplicate values (1, 1).",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select 1::integer as id union all select 1::integer as id",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:9cdbdee6db1d74f67ec258cfbff5f831fcc66a567e3e26b18b135f8981585b0a",
+  "provider_response_sha256": "sha256:a167e7c443dee26362b8fd40ae38670ad99cdda8fc7bc9ef35eda450f1b5253c",
+  "semantic_transform": "JSON data-model normalization only"
+}

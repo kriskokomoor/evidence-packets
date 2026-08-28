@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Dependency configuration mismatch",
+      "Upstream data availability failure"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt build task 'transform' failed due to a database error: 'column \"value\" does not exist'. The underlying cause is a structural mismatch between the query defined in the model 'unit_01.sql' and the schema of the source table 'operations_source.unit_input'. Subsequent test failure ('not_null_unit_01_value') was a consequence of the model failing to properly create or populate the table due to this structural error.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates the specific SQL error during dbt model execution.",
+            "native_name": "dag-run.log",
+            "pointer": "/facts/0/value",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql) [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99\n2026-08-21T21:37:32.718396Z [info     ]   column \"value\" does not exist",
+            "source": "airflow"
+          }
+        ],
+        "text": "The dbt model 'unit_01' failed execution because the column 'value' does not exist in the source table."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The compiled SQL code directly attempts to select the missing column from the source table.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select id, value from operations_source.unit_input",
+            "source": "dbt"
+          }
+        ],
+        "text": "The compiled model query explicitly selects 'id' and 'value' from 'operations_source.unit_input', which failed validation against the existing database schema."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The logs confirm the model execution error and subsequent task failure.",
+        "native_name": "dag-run.log",
+        "pointer": "/facts/0/value",
+        "quoted_value": "Failure in model unit_01 (models/unit_01.sql) ... column \"value\" does not exist",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt run results confirm the failure status of the model.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "success",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:dad041c0a3d52d4846c80005d278a9c7af2b1646aec556394357c09c7129ed14",
+  "provider_response_sha256": "sha256:747f2dbd0c0514bf5a0d0a31a78eb2705c953801a3f4dc1b408addc3de404019",
+  "semantic_transform": "JSON data-model normalization only"
+}

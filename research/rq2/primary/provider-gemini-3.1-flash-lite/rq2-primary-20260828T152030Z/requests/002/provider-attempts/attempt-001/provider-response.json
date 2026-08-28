@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327746,
+  "latency_seconds": 4.77994897699682,
+  "output_tokens": 717,
+  "provider_response_id": "S6eRar7XMJCa_uMP0evBgQ4",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:8543e69f9ab4a5508952d6070c7557204a372e1016b1a042d94fc15a2c6be66a",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connection issue\\\",\\n    \\\"Dependency configuration error in dbt project\\\",\\n    \\\"Missing table schema\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The DAG run failed due to a SQL syntax error in the dbt model 'unit_01'. The provided compiled SQL code 'select definitely_invalid_syntax from' is fundamentally invalid for the target PostgreSQL database, as it ends abruptly with a 'from' keyword without specifying a table or source. The dbt execution engine reported a Database Error during the execution phase.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt model unit_01 contains incomplete SQL.\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select definitely_invalid_syntax from\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The compiled SQL for the model 'unit_01' is 'select definitely_invalid_syntax from', which is syntactically incomplete.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The run_results output shows a database error indicating a syntax issue.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  syntax error at or near \\\\\\\")\\\\\\\"\\\\n  LINE 13:   );\\\\n             ^\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt execution reported a database syntax error at line 13.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"The Bash command for the dbt task returned exit code 1.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/2026-08-26T15:50:08.306210Z [info     ] Command exited with return code 1 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:103\\\",\\n      \\\"quoted_value\\\": \\\"1\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"The task execution log specifies a syntax error.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/2026-08-26T15:50:06.580350Z [info     ]   syntax error at or near \\\\\\\")\\\\\\\"  [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99\\\",\\n      \\\"quoted_value\\\": \\\"syntax error at or near \\\\\\\")\\\\\\\"\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPtorQaxN1N6PcGzzIIf2HHsouBdHVnkXH+gxXllxZ5maEHGcUAz+Uma4+lexAdd8mm3HMzEe4pLO2JWeaat+LnpfDHjV1QwWNa6m/6fEAGZuwPOiPxL+3k28h23TKHqDiQvTxmtE5acjU5Q==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327746,\n    \"candidatesTokenCount\": 717,\n    \"totalTokenCount\": 328463,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327746\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"S6eRar7XMJCa_uMP0evBgQ4\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:20:47 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4698",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327678,
+  "latency_seconds": 4.0930817440385,
+  "output_tokens": 816,
+  "provider_response_id": "cKiRauqAN4LGjMcP_KGjoA4",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:629bae849e3853ab2f568f1d1b87942fa92022d49677d392dd78db724bb06d67",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity issue to PostgreSQL\\\",\\n    \\\"Data corruption in source table\\\",\\n    \\\"Invalid SQL syntax in dbt models\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt build task 'transform' failed due to a constraint violation. Specifically, a 'unique' test (unique_unit_01_id) was executed on the model 'unit_01', which resulted in a failure because the data contained at least one duplicate record, violating the unique constraint requirement.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt log shows the execution of a test named 'unique_unit_01_id' failing.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"2026-08-26T15:37:27.288795Z [info     ] \\\\u0010[0m15:37:27  2 of 2 FAIL 1 unique_unit_01_id ................................................ [\\\\u0010[31mFAIL 1\\\\u0010[0m in 0.14s]\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The log explicitly states the failure cause for the unique_unit_01_id test.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"Failure in test unique_unit_01_id (models/schema.yml)\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The test failed because it found a duplicate result, which is indicated by 'Got 1 result' while expecting 0.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"Got 1 result, configured to fail if != 0\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt 'transform' task failed because the 'unique_unit_01_id' test returned 1 failure, indicating duplicate entries exist in the 'unit_01' model.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Airflow log showing the transformation task failing with exit code 1.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/facts/0/value\\\",\\n      \\\"quoted_value\\\": \\\"Command exited with return code 1\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"The test failure output clearly defines the test that failed.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/facts/0/value\\\",\\n      \\\"quoted_value\\\": \\\"2026-08-26T15:37:52.521520Z [info     ] \\\\u0010[0m15:37:52  2 of 2 FAIL 1 unique_unit_01_id ................................................ [\\\\u0010[31mFAIL 1\\\\u0010[0m in 0.14s]\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPSLfoRO0GB7t6Ezdyw5fqzR/4mlwknCgXIW7BlFc7hRQUmu9RVgoU79NhjIvM7Fx94hhGq+2OI47Z2a1wbgKvDZo+o3HLsCif3vd42GxinzTrhw5cjOuSF8q67oCqdI+YjmvDuyoXwpA6mw==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327678,\n    \"candidatesTokenCount\": 816,\n    \"totalTokenCount\": 328494,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327678\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"cKiRauqAN4LGjMcP_KGjoA4\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:25:40 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4041",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

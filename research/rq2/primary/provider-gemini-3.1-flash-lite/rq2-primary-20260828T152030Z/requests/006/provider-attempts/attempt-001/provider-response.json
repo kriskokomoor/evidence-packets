@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327736,
+  "latency_seconds": 4.495337821019348,
+  "output_tokens": 684,
+  "provider_response_id": "ZKeRauSNMYeY_uMP_MGz6A4",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:cceae37373138cf8342a56064bdadd4fbf2ccca2e8f4a8d24fbc965f8ba6b8a2",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Schema mismatch in the source database\\\",\\n    \\\"Missing table 'unit_input' in 'operations_source' schema\\\",\\n    \\\"Dependency configuration error\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The operational failure is caused by a 'column \\\\\\\"value\\\\\\\" does not exist' error during the execution of a dbt SQL model ('unit_01'). The dbt logs explicitly state that the model failed to create because it attempted to select a column named 'value' from 'operations_source.unit_input', but this column is absent in that source relation. A separate attempt to run this task (which was logged as a 'division by zero' error in the dbt run_results.json, likely referring to a different attempt or a modified query version) confirms that the underlying issue is rooted in flawed SQL transformation logic or a mismatch between the expected schema and the actual database state for the source table 'unit_input'.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt log indicates the error occurred while building the 'unit_01' model.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"Failure in model unit_01 (models/unit_01.sql)\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The SQL query in the model failed because the 'value' column was not found.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"column \\\\\\\"value\\\\\\\" does not exist\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The specific SQL line causing the failure.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"select id, value from operations_source.unit_input\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The SQL execution failed because the model 'unit_01' referenced a column 'value' that does not exist in 'operations_source.unit_input'.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Log entry showing the specific database error.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/facts/0/value\\\",\\n      \\\"quoted_value\\\": \\\"column \\\\\\\"value\\\\\\\" does not exist\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"Result status showing the failed task.\\\",\\n      \\\"native_name\\\": \\\"dag-run-state.json\\\",\\n      \\\"pointer\\\": \\\"/facts/3/value\\\",\\n      \\\"quoted_value\\\": 1,\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPfw1KA8ggaWAbacuIjsxfPF0sb+4z6V54dXLculS7BgztFxdOb6EJF5xRk/noBwIN8GsNbyT1LU5dfNoFqb7ehcHdx+ewGSRI142xWXXOBez5A3DZNW8bkVGG2yZnix9K8skWC+6qLgC5RA==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327736,\n    \"candidatesTokenCount\": 684,\n    \"totalTokenCount\": 328420,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327736\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"ZKeRauSNMYeY_uMP_MGz6A4\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:21:12 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4390",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

@@ -1,0 +1,50 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Permission denied on table operations.unit_01",
+      "Missing schema 'operations'",
+      "Database connection interruption"
+    ],
+    "confidence": 1,
+    "diagnosis_text": "The dbt model 'unit_01' execution consistently fails with a database error: 'column \"pg_sleep\" has pseudo-type void'. This error is caused by attempting to project a column in a table model that uses the 'pg_sleep' function, which returns a 'void' type. Void types are not allowed as table columns in PostgreSQL.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The run_results.json file confirms a database error during model execution.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"pg_sleep\" has pseudo-type void",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' encountered a database error because it attempted to create a column with a 'void' return type from the 'pg_sleep' function."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The raw code of the model shows the usage of pg_sleep in a select statement.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/raw_code",
+            "quoted_value": "{{ config(pre_hook=\"set statement_timeout = '1000ms'\") }}\nselect pg_sleep(3), 1 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model's SQL code selects 'pg_sleep(3)' as a column."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Execution failure detail in logs.",
+        "native_name": "dag-run.log",
+        "pointer": "/2026-08-21T21:41:35.558056Z [info     ]",
+        "quoted_value": "column \"pg_sleep\" has pseudo-type void",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:49f6f2e203b5bffd3d6270a85355f46262dcd00082d877508ae6851cc376dc98",
+  "provider_response_sha256": "sha256:b3316bbcf84c9dd88bac7bc7ff15e409187bfcb9c93738a640eb51d87a72cc34",
+  "semantic_transform": "JSON data-model normalization only"
+}

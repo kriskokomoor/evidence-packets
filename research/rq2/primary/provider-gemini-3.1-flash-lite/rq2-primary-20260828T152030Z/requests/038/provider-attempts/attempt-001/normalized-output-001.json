@@ -1,0 +1,64 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Downstream data dependency failure",
+      "Database connectivity issue during test",
+      "Environment configuration drift"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The DAG run failed due to a data quality issue in the 'transform' task. The dbt model 'operations.unit_01' passed initial creation, but the subsequent test 'not_null_unit_01_value' failed because it identified at least one null value in the 'value' column of the 'unit_01' table. The test is configured to fail if any null values are detected (Got 1 result, configured to fail if != 0).",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Task transform failed with a non-zero exit code due to test failure",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "Command exited with return code 1",
+            "source": "airflow"
+          }
+        ],
+        "text": "The Bash command executed by the 'transform' task returned a non-zero exit code 1, indicating a task failure."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "dbt test result for not_null_unit_01_value",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "Failure in test not_null_unit_01_value (models/schema.yml)",
+            "source": "airflow"
+          },
+          {
+            "description": "Failure details",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "Got 1 result, configured to fail if != 0",
+            "source": "airflow"
+          }
+        ],
+        "text": "The dbt test 'not_null_unit_01_value' failed because it returned 1 result, violating the constraint."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The DAG run final state in logs",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "state=failed",
+        "source": "airflow"
+      },
+      {
+        "description": "Task runner logs confirming dbt failure",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Bash command failed. The command returned a non-zero exit code 1.",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:dae93af0f31d43078c41fde81d2821c38463dcf20555aea10d2d6e8e2bca8d9a",
+  "provider_response_sha256": "sha256:eac726200074554939c999c381395cfdbf670c205fa78c7b0f3cd6a6dd0cb855",
+  "semantic_transform": "JSON data-model normalization only"
+}

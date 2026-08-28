@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327647,
+  "latency_seconds": 5.248908890993334,
+  "output_tokens": 545,
+  "provider_response_id": "baeRaoO8I5jOjrEPmcib2QE",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:dddceb87cde998817e829c83ccacf4b75aead515c7939b1ea0aeb555b36b811c",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity failure\\\",\\n    \\\"Dependency configuration error\\\",\\n    \\\"Missing source table\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt model 'unit_01' failed due to a division by zero error during the execution of the SQL transformation. Specifically, the compiled code 'select 1 / 0 as id' explicitly attempts to divide by zero, which is not allowed in SQL.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt model 'unit_01' compiled code\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select 1 / 0 as id\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The compiled SQL for the model 'unit_01' contains a mathematical division by zero.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt execution result status\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  division by zero\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt execution reported a database error explicitly stating 'division by zero'.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"dbt run results showing error for model unit_01\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/status\\\",\\n      \\\"quoted_value\\\": \\\"error\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"dbt compiled code for model unit_01\\\",\\n      \\\"native_name\\\": \\\"manifest.json\\\",\\n      \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n      \\\"quoted_value\\\": \\\"select 1 / 0 as id\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPTM9+6FBbfUYpxi5FAlgUwv2mqa4+WpuST+Ub9cFdkSfSH8jmXH/zadBb/i7oIXrOPS3ku43eiVKetksA3r3VHo8KFi9mz/AU7nmvaVCUVptRiQ3Xcx9WtKstAGhWnDt+giUUQU33g8v2hw==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327647,\n    \"candidatesTokenCount\": 545,\n    \"totalTokenCount\": 328192,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327647\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"baeRaoO8I5jOjrEPmcib2QE\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:21:20 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=5037",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

@@ -1,0 +1,50 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Schema permission misconfiguration",
+      "Missing table source dependency"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure is caused by an invalid SQL query in the `unit_01` dbt model. The model attempts to select a column named 'value' from the table `operations_source.unit_input`, but that column does not exist in the source table as verified by the PostgreSQL execution error.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run_results indicating a database error for model unit_01",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input\n                          ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The execution of model `unit_01` failed with a database error stating that the column 'value' does not exist in `operations_source.unit_input`."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Compiled SQL code for model unit_01",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select id, value from operations_source.unit_input",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model `unit_01` explicitly references a 'value' column in its SELECT statement."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log entry showing dbt failing with exit code 1 due to the database error",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Failure in model unit_01 (models/unit_01.sql) ... column \"value\" does not exist",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:fae566f8a0e6abc335dbb454591bc2b0c8ac18c790a42bacf3c0c71163e66acb",
+  "provider_response_sha256": "sha256:2a249b7ca0fad282db89f2b3880cd56308542af1e9d1997c182a8f3e09ae7b53",
+  "semantic_transform": "JSON data-model normalization only"
+}

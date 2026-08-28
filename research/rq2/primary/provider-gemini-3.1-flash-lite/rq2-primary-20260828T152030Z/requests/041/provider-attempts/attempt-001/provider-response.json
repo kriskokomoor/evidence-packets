@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327823,
+  "latency_seconds": 4.43484881502809,
+  "output_tokens": 694,
+  "provider_response_id": "WKiRatz2Atu8jrEPsrOH6QE",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:97a029963bb7469435e0394af850be222167343fca644574827e9e5251eb7833",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity issue\\\",\\n    \\\"Dependency configuration error in schema.yml\\\",\\n    \\\"Invalid SQL syntax in model definition\\\"\\n  ],\\n  \\\"confidence\\\": 0.95,\\n  \\\"diagnosis_text\\\": \\\"The operational failure occurred due to a 'unique_unit_01_id' test failure in the 'transform' task. The test failed because it encountered 1 result (not 0), indicating that the unit_01 model produced non-unique records in the operations.unit_01 table. The dbt execution explicitly states 'Failure in test unique_unit_01_id' and 'Got 1 result, configured to fail if != 0'.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt logs indicating the test failure\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/materials/0/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"2026-08-21T21:33:44.284339Z [info     ] \\\\u0010[0m21:33:44  \\\\u0010[31mFailure in test unique_unit_01_id (models/schema.yml)\\\\u0010[0m [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"dbt log detailing the test expectation\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/materials/0/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"2026-08-21T21:33:44.285673Z [info     ] \\\\u0010[0m21:33:44    Got 1 result, configured to fail if != 0 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The Bash command executed as part of the transform task failed because the unique constraint test 'unique_unit_01_id' on the 'unit_01' model did not pass, returning 1 duplicate record.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Airflow log showing non-zero exit code due to test failure\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/materials/0/facts/0/value\\\",\\n      \\\"quoted_value\\\": \\\"airflow.sdk.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPoltj2iaCXa8qNvV9cpGQUe6dZSV3ToTaYvZZE2p7xZmBozuetCBD0RgS8yJLxjmqwph170a2RNdLYCwIi8Dks4Nek2iJLD0I6uAr7eNmLRuZEDaC9Vdd+cPEOPpqi14OhLfcKh3fF/RBoA==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327823,\n    \"candidatesTokenCount\": 694,\n    \"totalTokenCount\": 328517,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327823\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"WKiRatz2Atu8jrEPsrOH6QE\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:25:16 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4383",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

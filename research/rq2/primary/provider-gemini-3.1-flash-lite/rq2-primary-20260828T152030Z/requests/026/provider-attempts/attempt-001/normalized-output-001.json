@@ -1,0 +1,50 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Data source corruption in operations_source.unit_input",
+      "Logic error in the dbt model operations.unit_01 calculation",
+      "Environment-specific data inconsistency in the test database"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure was caused by a data quality issue in the 'value' column of the model 'operations.unit_01'. A 'not_null' test failed because the model execution produced one null value in that column, which violates the schema constraint defined in 'models/schema.yml'. The dbt run_results confirm the test 'not_null_unit_01_value' failed with exactly one record.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run results for the failed not_null test",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/message",
+            "quoted_value": "Got 1 result, configured to fail if != 0",
+            "source": "dbt"
+          }
+        ],
+        "text": "The 'not_null_unit_01_value' test failed due to a non-zero count of null values in the target column."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "SQL code for the failing test",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/test.rq1_operations.not_null_unit_01_value.c11e731a28/compiled_code",
+            "quoted_value": "\n    \n    \n\n\n\nselect value\nfrom \"rq1_qualification\".\"operations\".\"unit_01\"\nwhere value is null\n\n\n",
+            "source": "dbt"
+          }
+        ],
+        "text": "The test correctly identified at least one record where the 'value' column was null within the 'operations.unit_01' table."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The Bash command returned exit code 1 due to the test failure.",
+        "native_name": "dag-run.log",
+        "pointer": "/results/1/status",
+        "quoted_value": "fail",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:841a7c6c9c152401222a1bf1a6fe13a902806cc7e43fb57f3424048c09c303dc",
+  "provider_response_sha256": "sha256:47de6c6e20c2c264068843b158da52905d7e02f83d64a2827fcbc236475c12bd",
+  "semantic_transform": "JSON data-model normalization only"
+}

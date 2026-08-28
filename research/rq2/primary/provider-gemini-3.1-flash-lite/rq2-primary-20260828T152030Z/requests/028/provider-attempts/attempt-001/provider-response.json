@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327756,
+  "latency_seconds": 3.6407563730026595,
+  "output_tokens": 651,
+  "provider_response_id": "AaiRauC8M6PqjMcPkcWjgQ4",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:48bc213ecaed2d690de722363ec24bad2924b1edc558238e293c9a909cd4f5e2",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity issue\\\",\\n    \\\"DAG configuration error affecting schema definition\\\",\\n    \\\"Missing migration or stale database view\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt model 'unit_01' is failing because it references a database object that does not exist ('operations_source.unit_02' in the logs, and later 'column value does not exist' in the run results). The error is a database-level exception indicating a mismatch between the SQL definition and the actual state of the database schemas.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Log indicates a Database Error stating 'relation \\\\\\\"operations_source.unit_02\\\\\\\" does not exist' during the transform task.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql) relation \\\\\\\"operations_source.unit_02\\\\\\\" does not exist\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"Run results json confirms the status of the model build as 'error'.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/status\\\",\\n          \\\"quoted_value\\\": \\\"error\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt model 'unit_01' fails to build due to a missing database relation, which prevents the task from completing successfully.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Log entry showing the specific database error returned by the transformation step.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql) [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"Dbt run results detailing the error message for model unit_01.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/message\\\",\\n      \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  column \\\\\\\"value\\\\\\\" does not exist\\\\n  LINE 12:     select id, value from operations_source.unit_input\\\\n                          ^\\\\n  compiled code at target/run/rq1_operations/models/unit_01.sql\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPDaHaa8Oc2pJMVhTElGEIim1qaTIYCKaBlduukU9B7Qhw2gGlc3MzOuDiXeqy6RudQ80AxrU0GpiW16fMXhlmM8mfMOQNa6K018BawS9blP6eV9kRUrnkZIa/YQVnVJQbCeTmWx+PJzc+Vg==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327756,\n    \"candidatesTokenCount\": 651,\n    \"totalTokenCount\": 328407,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327756\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"AaiRauC8M6PqjMcPkcWjgQ4\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:23:48 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3556",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

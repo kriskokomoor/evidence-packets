@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327778,
+  "latency_seconds": 4.1256190440035425,
+  "output_tokens": 606,
+  "provider_response_id": "ZKiRaufeFK-3_uMP_amm2QM",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:b87e0abd4396c61786d832b2755aaf1bcd48686f6ae852a363e3e5cf26d1dd54",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connection failure\\\",\\n    \\\"Missing table 'operations_source.unit_input'\\\",\\n    \\\"Insufficient permissions on source relation\\\",\\n    \\\"Incorrect schema configuration for target database\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt build task 'transform' failed due to a database error while executing the SQL for model 'unit_01'. Specifically, the database reported that the column 'value' does not exist in the source relation 'operations_source.unit_input' (which was referenced in the model's SQL). The subsequent run_results.json confirms this 'column does not exist' error during the execute phase of the dbt run.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Log indicates a failure in model unit_01 where the relation operations_source.unit_02 does not exist, though subsequent dbt analysis suggests a column error.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"relation \\\\\\\"operations_source.unit_02\\\\\\\" does not exist\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"dbt run_results.json reports an explicit column missing error for 'value' in the target SQL.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"column \\\\\\\"value\\\\\\\" does not exist\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The operational failure is driven by a database-level error stating that the column 'value' requested in the SQL model 'unit_01' does not exist in the source table 'operations_source.unit_input'.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Execution log showing the SQL failure in the transform task.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/facts/0/value\\\",\\n      \\\"quoted_value\\\": \\\"Failure in model unit_01 (models/unit_01.sql)\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"dbt run results confirming the column-level error.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/message\\\",\\n      \\\"quoted_value\\\": \\\"column \\\\\\\"value\\\\\\\" does not exist\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPq6k4dtF5fitlTzC4kv+hKOtJ3pYDPNdKZh6YSFn47qVPjOBFe6GICO7qd0BYmAA+pjYJhwDtN+k+TBq3zUCaBFptpsHTTIARqSf5tpNVq35gx/f8jVGqOr3OeTAPKRd8TnIhHc+4vrAQbQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327778,\n    \"candidatesTokenCount\": 606,\n    \"totalTokenCount\": 328384,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327778\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"ZKiRaufeFK-3_uMP_amm2QM\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:25:27 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4072",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

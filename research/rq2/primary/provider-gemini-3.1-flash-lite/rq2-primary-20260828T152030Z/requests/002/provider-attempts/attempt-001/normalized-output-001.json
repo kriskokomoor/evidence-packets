@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection issue",
+      "Dependency configuration error in dbt project",
+      "Missing table schema"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The DAG run failed due to a SQL syntax error in the dbt model 'unit_01'. The provided compiled SQL code 'select definitely_invalid_syntax from' is fundamentally invalid for the target PostgreSQL database, as it ends abruptly with a 'from' keyword without specifying a table or source. The dbt execution engine reported a Database Error during the execution phase.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt model unit_01 contains incomplete SQL.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select definitely_invalid_syntax from",
+            "source": "dbt"
+          }
+        ],
+        "text": "The compiled SQL for the model 'unit_01' is 'select definitely_invalid_syntax from', which is syntactically incomplete."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The run_results output shows a database error indicating a syntax issue.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  syntax error at or near \")\"\n  LINE 13:   );\n             ^",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt execution reported a database syntax error at line 13."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The Bash command for the dbt task returned exit code 1.",
+        "native_name": "dag-run.log",
+        "pointer": "/2026-08-26T15:50:08.306210Z [info     ] Command exited with return code 1 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:103",
+        "quoted_value": "1",
+        "source": "airflow"
+      },
+      {
+        "description": "The task execution log specifies a syntax error.",
+        "native_name": "dag-run.log",
+        "pointer": "/2026-08-26T15:50:06.580350Z [info     ]   syntax error at or near \")\"  [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99",
+        "quoted_value": "syntax error at or near \")\"",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:f2e1dba843eb6f7dfc218cfa03a25131d01761632657ce1aa33eb37e1e9a7a6b",
+  "provider_response_sha256": "sha256:8543e69f9ab4a5508952d6070c7557204a372e1016b1a042d94fc15a2c6be66a",
+  "semantic_transform": "JSON data-model normalization only"
+}

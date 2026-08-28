@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 332021,
+  "latency_seconds": 4.202822690014727,
+  "output_tokens": 554,
+  "provider_response_id": "HaiRaqD-PIib_uMPwKOo8A4",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:bc3a77c67a20e121d6744d966c0fc0e04f3959a7de5f325bc1311212ba433cdd",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity issue\\\",\\n    \\\"Dependency configuration error\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt build task is failing due to a database error when executing 'pg_sleep'. The log indicates that the column 'pg_sleep' has a pseudo-type 'void', which is incompatible with the expected usage in the model. This occurs because the compiled SQL in 'models/unit_01.sql' contains 'pg_sleep', which is not a column but a function, likely leading to a syntax error or runtime exception when dbt attempts to execute it as a column in the table model.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The DAG task 'transform' failed with a database error during model execution.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/0/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"PostgreSQL reported a type error regarding the column 'pg_sleep'.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/0/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"column \\\\\\\"pg_sleep\\\\\\\" has pseudo-type void\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The operational failure was caused by a database error where 'pg_sleep' was incorrectly interpreted as a table column with a pseudo-type of 'void'.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Log entry detailing the exact database error.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/0/facts/0/value\\\",\\n      \\\"quoted_value\\\": \\\"column \\\\\\\"pg_sleep\\\\\\\" has pseudo-type void\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"The task exited with code 1 indicating failure.\\\",\\n      \\\"native_name\\\": \\\"dag-run-state.json\\\",\\n      \\\"pointer\\\": \\\"/0/facts/3/value\\\",\\n      \\\"quoted_value\\\": 1,\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPwsNipfVchAWFKaptsD1x7PhpJnSFlbtsEbVY9RVBijfR45m1Z7ylC8ev/zOuCwWlxElNMN2/gQRFna06LxFsWQU21JuTd1tJex+rpOCOJKHAt3zmEPNi/CUvLeTOgNlVShnNLS4N4oxjbQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 332021,\n    \"candidatesTokenCount\": 554,\n    \"totalTokenCount\": 332575,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 332021\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"HaiRaqD-PIib_uMPwKOo8A4\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:24:17 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4149",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

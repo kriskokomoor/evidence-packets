@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection failure",
+      "Missing source table",
+      "Dependency configuration error"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The execution was successful. The Airflow DAG 'rq1_qualification' ran two tasks, 'preflight' and 'transform'. The 'transform' task invoked a dbt build for model 'unit_01', which executed a SELECT statement against the database, processed 2 rows, and completed with a success status (return code 0). Post-execution, the model output was successfully committed and an evidence packet was collected.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates the DAG run manual__2026-08-26T16:01:41.478579+00:00 completed successfully.",
+            "native_name": "dag-run.log",
+            "pointer": "/facts/0/value",
+            "quoted_value": "DagRun Finished: dag_id=rq1_qualification, logical_date=2026-08-26 16:01:33+00:00, run_id=manual__2026-08-26T16:01:41.478579+00:00, run_start_date=2026-08-26 16:01:33+00:00, run_end_date=2026-08-26 16:01:52.721432+00:00, run_duration=19.721432, state=success, run_type=manual, data_interval_start=2026-08-26 16:01:33+00:00, data_interval_end=2026-08-26 16:01:33+00:00, state=success, run_type=manual, data_interval_start=2026-08-26 16:01:33+00:00, data_interval_end=2026-08-26 16:01:33+00:00, [airflow.models.dagrun.DagRun] loc=dagrun.py:1231",
+            "source": "airflow"
+          }
+        ],
+        "text": "The Airflow DAG execution concluded with a success state."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run results confirm the successful execution of the 'unit_01' model.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/status",
+            "quoted_value": "success",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build task completed successfully, processing 2 rows for the 'unit_01' model."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Overall DAG success verification",
+        "native_name": "dag-run-state.json",
+        "pointer": "/returncode",
+        "quoted_value": 0,
+        "source": "airflow"
+      },
+      {
+        "description": "dbt build outcome for unit_01",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "success",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:27c0b68965fb61dd4522315543c74c30777770e6933f8bef6a30de0823f5b626",
+  "provider_response_sha256": "sha256:1f183ce230bc33956be488516c260607f874d79036e828fc48ae0a1214fbd4f9",
+  "semantic_transform": "JSON data-model normalization only"
+}

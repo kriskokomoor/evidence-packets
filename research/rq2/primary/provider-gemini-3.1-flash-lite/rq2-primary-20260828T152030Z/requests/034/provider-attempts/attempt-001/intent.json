@@ -1,0 +1,16 @@
+{
+  "arm": "durable_t0",
+  "attempt_number": 1,
+  "attempt_uuid": "15de4915-d6a8-46df-a248-843e9aa097b9",
+  "context_id": "8f0de71448d5ac5aef60e8c0847c101e",
+  "event_id": "dbt-replacement-event-012",
+  "execution_ordinal": 34,
+  "presentation_sha256": "sha256:d3123da283e2f662f404a5dae156981189a106628733fcd72d3c207ca248671d",
+  "processing_state": "INTENT_PERSISTED_BEFORE_PROVIDER_CALL",
+  "provider_requests_authorized": 1,
+  "request_id": "dbt-replacement-event-012:durable_t0",
+  "request_payload_sha256": "sha256:85c28b4c424f5454d3478ff386364d12758499f3c46344f5ac1362dec03f0b2f",
+  "requested_model": "gemini-3.1-flash-lite",
+  "requested_provider": "google-gemini-generate-content-v1beta",
+  "stage_b_contract_sha256": "sha256:e34543e61d2506ffeb7c91b0e56cf9c359b0bc8d68ae9263e969a39d4fac29a4"
+}

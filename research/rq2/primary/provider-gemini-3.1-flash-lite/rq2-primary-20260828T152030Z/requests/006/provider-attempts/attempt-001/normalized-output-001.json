@@ -1,0 +1,59 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Schema mismatch in the source database",
+      "Missing table 'unit_input' in 'operations_source' schema",
+      "Dependency configuration error"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure is caused by a 'column \"value\" does not exist' error during the execution of a dbt SQL model ('unit_01'). The dbt logs explicitly state that the model failed to create because it attempted to select a column named 'value' from 'operations_source.unit_input', but this column is absent in that source relation. A separate attempt to run this task (which was logged as a 'division by zero' error in the dbt run_results.json, likely referring to a different attempt or a modified query version) confirms that the underlying issue is rooted in flawed SQL transformation logic or a mismatch between the expected schema and the actual database state for the source table 'unit_input'.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt log indicates the error occurred while building the 'unit_01' model.",
+            "native_name": "dag-run.log",
+            "pointer": "/facts/0/value",
+            "quoted_value": "Failure in model unit_01 (models/unit_01.sql)",
+            "source": "airflow"
+          },
+          {
+            "description": "The SQL query in the model failed because the 'value' column was not found.",
+            "native_name": "dag-run.log",
+            "pointer": "/facts/0/value",
+            "quoted_value": "column \"value\" does not exist",
+            "source": "airflow"
+          },
+          {
+            "description": "The specific SQL line causing the failure.",
+            "native_name": "dag-run.log",
+            "pointer": "/facts/0/value",
+            "quoted_value": "select id, value from operations_source.unit_input",
+            "source": "airflow"
+          }
+        ],
+        "text": "The SQL execution failed because the model 'unit_01' referenced a column 'value' that does not exist in 'operations_source.unit_input'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log entry showing the specific database error.",
+        "native_name": "dag-run.log",
+        "pointer": "/facts/0/value",
+        "quoted_value": "column \"value\" does not exist",
+        "source": "airflow"
+      },
+      {
+        "description": "Result status showing the failed task.",
+        "native_name": "dag-run-state.json",
+        "pointer": "/facts/3/value",
+        "quoted_value": 1,
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:68832f6d308948322b7dfbd9f957a02bc7819a3380c16880b27e403d1383e9f2",
+  "provider_response_sha256": "sha256:cceae37373138cf8342a56064bdadd4fbf2ccca2e8f4a8d24fbc965f8ba6b8a2",
+  "semantic_transform": "JSON data-model normalization only"
+}

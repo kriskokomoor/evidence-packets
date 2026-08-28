@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327679,
+  "latency_seconds": 6.099074347002897,
+  "output_tokens": 629,
+  "provider_response_id": "JKiRaqafE-P1jrEPrtLx6QM",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:d84c7c2b8677a675fa6070e81e0f87357f528e4a1ebe2ade40fb236632cb15fb",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"PostgreSQL syntax error\\\",\\n    \\\"dbt adapter configuration mismatch\\\",\\n    \\\"Missing database dependencies\\\"\\n  ],\\n  \\\"confidence\\\": 0.95,\\n  \\\"diagnosis_text\\\": \\\"The dbt model `unit_01` failed due to a database error during the SQL execution phase. Specifically, the model contains the expression `pg_sleep(3)`, which the database environment is rejecting with the error 'column \\\\\\\"pg_sleep\\\\\\\" has pseudo-type void'. In PostgreSQL, `pg_sleep()` is a function that returns the void pseudo-type, which cannot be used directly in a SELECT statement's projection list without explicit casting or usage within a procedural context that handles void return types. The attempt to select the result of `pg_sleep(3)` as part of a table-creation query (materialized as a table) fails because the database cannot define a table column with a void type.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt run result error message indicating a database error related to pg_sleep\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  column \\\\\\\"pg_sleep\\\\\\\" has pseudo-type void\\\\n  compiled code at target/run/rq1_operations/models/unit_01.sql\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The execution of model unit_01 failed because the database returned an error stating that 'column \\\\\\\"pg_sleep\\\\\\\" has pseudo-type void'.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The compiled code for the model showing the offending function call\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"\\\\nselect pg_sleep(3), 1 as id\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model's SQL code attempts to select the output of the `pg_sleep(3)` function.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"The log output confirming the dbt execution failure and return code\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"Failure in model unit_01 (models/unit_01.sql)\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPpIMZopjXJJdexjS6908h2hBnZOczx07niWCx3FsvB+FkHrGDGJ6YkR6Cx+BKOc08AZ10nOSdLcDvq/KOEg9v3YXkKoEJh7d/Qk2SlBMF/TxgDFt8RL7z1ipIMxBwXnMcL5crn1zwCxsb5Q==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327679,\n    \"candidatesTokenCount\": 629,\n    \"totalTokenCount\": 328308,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327679\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"JKiRaqafE-P1jrEPrtLx6QM\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:24:26 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=6029",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Connection timeout to the PostgreSQL database",
+      "Dependency failure within the DAG sequence",
+      "Missing table or schema in the target database"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure occurred due to a SQL syntax error within the dbt model 'unit_01'. The logs explicitly indicate a syntax error at or near a closing parenthesis in the generated SQL, which is confirmed by the error message in the dbt run_results.json file. The model definition confirms the raw code is 'select definitely_invalid_syntax from', which lacks a valid source or table, leading to the reported database error.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt run log shows a syntax error occurred at or near a parenthesis in the compiled code for model unit_01.",
+            "native_name": "dag-run.log",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  syntax error at or near \")\"\n  LINE 13:   );\n             ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' execution failed with a database syntax error."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The manifest shows the raw code for unit_01 is an incomplete SQL select statement.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/raw_code",
+            "quoted_value": "select definitely_invalid_syntax from",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' contains invalid SQL syntax."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt run results confirm the status of the model execution as 'error'.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      },
+      {
+        "description": "Airflow task instance failed with return code 1, triggering a retry and subsequent final failure.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Command exited with return code 1",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:38aab32d2eea261daa42d779c1699b06c5ab05e43cbbc6dd07c8deb8f79a80d7",
+  "provider_response_sha256": "sha256:b24f774c17fa446bcaeed6436da5b7784110d4e790f64a1f530bba75b6f26432",
+  "semantic_transform": "JSON data-model normalization only"
+}

@@ -1,0 +1,45 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Incomplete data migration for operations_source schema",
+      "Missing table permission"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The failure of the 'transform' task is due to a missing database relation. The dbt execution log explicitly states 'relation \"operations_source.unit_02\" does not exist' during the creation of the SQL table model 'operations.unit_01'. This indicates that the SQL model expects an upstream table or view that is not currently present in the target database.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt build logs for the 'transform' task indicate a database error in model unit_01 where it fails to find the required relation.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "relation \"operations_source.unit_02\" does not exist",
+            "source": "airflow"
+          }
+        ],
+        "text": "The transformation model 'unit_01' fails because it refers to a non-existent database relation 'operations_source.unit_02'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log entry showing the specific database error and the relation that does not exist.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "relation \"operations_source.unit_02\" does not exist",
+        "source": "airflow"
+      },
+      {
+        "description": "The Bash command running the dbt build failed with exit code 1.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": 1,
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:516a71e5204794c45af27480f3ab000caae7f6631430804589cd5d876b059515",
+  "provider_response_sha256": "sha256:866c1f6e835ced5c871a37238919193d6e189888f6b52863bb32f0aa70b984ff",
+  "semantic_transform": "JSON data-model normalization only"
+}

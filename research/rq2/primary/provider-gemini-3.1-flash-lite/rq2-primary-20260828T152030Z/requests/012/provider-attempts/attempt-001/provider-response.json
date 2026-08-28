@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 322663,
+  "latency_seconds": 6.7323375849518925,
+  "output_tokens": 887,
+  "provider_response_id": "l6eRatznKrad_uMPnZvHIQ",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:1f183ce230bc33956be488516c260607f874d79036e828fc48ae0a1214fbd4f9",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connection failure\\\",\\n    \\\"Missing source table\\\",\\n    \\\"Dependency configuration error\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The execution was successful. The Airflow DAG 'rq1_qualification' ran two tasks, 'preflight' and 'transform'. The 'transform' task invoked a dbt build for model 'unit_01', which executed a SELECT statement against the database, processed 2 rows, and completed with a success status (return code 0). Post-execution, the model output was successfully committed and an evidence packet was collected.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Log indicates the DAG run manual__2026-08-26T16:01:41.478579+00:00 completed successfully.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"DagRun Finished: dag_id=rq1_qualification, logical_date=2026-08-26 16:01:33+00:00, run_id=manual__2026-08-26T16:01:41.478579+00:00, run_start_date=2026-08-26 16:01:33+00:00, run_end_date=2026-08-26 16:01:52.721432+00:00, run_duration=19.721432, state=success, run_type=manual, data_interval_start=2026-08-26 16:01:33+00:00, data_interval_end=2026-08-26 16:01:33+00:00, state=success, run_type=manual, data_interval_start=2026-08-26 16:01:33+00:00, data_interval_end=2026-08-26 16:01:33+00:00, [airflow.models.dagrun.DagRun] loc=dagrun.py:1231\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The Airflow DAG execution concluded with a success state.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt run results confirm the successful execution of the 'unit_01' model.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/status\\\",\\n          \\\"quoted_value\\\": \\\"success\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt build task completed successfully, processing 2 rows for the 'unit_01' model.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Overall DAG success verification\\\",\\n      \\\"native_name\\\": \\\"dag-run-state.json\\\",\\n      \\\"pointer\\\": \\\"/returncode\\\",\\n      \\\"quoted_value\\\": 0,\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"dbt build outcome for unit_01\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/status\\\",\\n      \\\"quoted_value\\\": \\\"success\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPrU9QZU26cE8GRC5Q09tyfYKeMvvaSeVR6MXfJFyv6TFyL0Xa8tozbTIGBs9jFaTobbSakmti9yyrrgBfp2UGlrLeOK5G/m9q16DTGzoj439tcsq8tQuMuQuH0OFcGdzQUAeqoM+6f/YLxA==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 322663,\n    \"candidatesTokenCount\": 887,\n    \"totalTokenCount\": 323550,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 322663\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"l6eRatznKrad_uMPnZvHIQ\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:22:04 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=6606",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

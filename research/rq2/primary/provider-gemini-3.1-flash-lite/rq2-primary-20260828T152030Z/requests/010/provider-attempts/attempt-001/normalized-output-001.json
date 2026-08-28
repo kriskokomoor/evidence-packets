@@ -1,0 +1,50 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "PostgreSQL connectivity failure",
+      "Invalid SQL syntax in model unit_01",
+      "Database schema permission issues"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt build task for model 'unit_01' consistently fails with a database error: 'column \"pg_sleep\" has pseudo-type void'. This indicates an attempt to use 'pg_sleep' in an invalid context, likely within the SQL logic of the 'unit_01.sql' model or an underlying macro, which PostgreSQL does not support as a column return type because the function returns 'void'.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates a failure during the model run with a specific database error.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "column \"pg_sleep\" has pseudo-type void",
+            "source": "airflow"
+          }
+        ],
+        "text": "The dbt build for model 'unit_01' fails due to a database error stating that 'pg_sleep' has a pseudo-type of void."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Task exit status for the transform step is 1.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": 1,
+            "source": "airflow"
+          }
+        ],
+        "text": "The Bash command for the dbt task returned a non-zero exit code, confirming the execution failure."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log segment showing the database error during the SQL execution.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql) [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:8c060aec964fb5c152bc8b9cee9843af6d8a58921bd9c2dcbb42af88e6bf103a",
+  "provider_response_sha256": "sha256:0c2522670df95cd4b29c4a4030fe85ea26b5382f1041134e7d21a8e3f22459a4",
+  "semantic_transform": "JSON data-model normalization only"
+}

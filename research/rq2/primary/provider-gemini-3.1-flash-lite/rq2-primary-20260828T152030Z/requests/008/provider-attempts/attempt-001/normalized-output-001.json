@@ -1,0 +1,50 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Environment misconfiguration",
+      "Schema drift"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The execution failure is caused by a syntax error in the SQL code of the dbt model 'unit_01'. The logs indicate that the compiled SQL query contains an invalid ')' character, leading to a database error when executing against the PostgreSQL database. Specifically, the compiled SQL for models/unit_01.sql, as captured in the dbt run results and logs, shows the query terminates with an incorrect closing parenthesis.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt run_results log shows a syntax error for model unit_01",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  syntax error at or near \")\"\n  LINE 13:   );\n             ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt task 'transform' failed due to a SQL syntax error in the model 'unit_01'."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The raw code for the model unit_01 is invalid SQL.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/raw_code",
+            "quoted_value": "select definitely_invalid_syntax from",
+            "source": "dbt"
+          }
+        ],
+        "text": "The source SQL code defined for model 'unit_01' is invalid as it ends prematurely with the keyword 'from'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log entry showing bash command failure in Airflow for the transform task",
+        "native_name": "dag-run.log",
+        "pointer": "/results/0/message",
+        "quoted_value": "Bash command failed. The command returned a non-zero exit code 1.",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:de8ad4b83ef9de4b31c1caf2b7defd86ef4bbadda3e2edffad424f15ee372b78",
+  "provider_response_sha256": "sha256:5f9dc1d9a6cf1d42165c3797e18830853f01b0e635196c8249339138d18fb9e0",
+  "semantic_transform": "JSON data-model normalization only"
+}

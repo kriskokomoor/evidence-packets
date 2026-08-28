@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 332220,
+  "latency_seconds": 3.385016451997217,
+  "output_tokens": 714,
+  "provider_response_id": "0qeRatOFBrG4sOIPo87g6AM",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:10721ea5b2919c679b710a070e599971fbb7426821972e27988d99ecbce2cf49",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Source data connectivity issue\\\",\\n    \\\"Database schema permission error\\\",\\n    \\\"Configuration mismatch in dbt profile\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The operational failure is caused by a data quality issue rather than an infrastructure or configuration error. The Airflow task 'transform' executes a dbt build that includes a data test, 'not_null_unit_01_value'. The dbt run_results.json indicates that the model 'unit_01' was created successfully (status 'success'), but the subsequent 'not_null_unit_01_value' test failed (status 'fail') because it identified a null value in the 'value' column of the 'unit_01' model (1 result returned, configured to fail if != 0).\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt run results showing failure of the not_null test\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/status\\\",\\n          \\\"quoted_value\\\": \\\"fail\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"Error message indicating the not_null test failed because it found a result\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/message\\\",\\n          \\\"quoted_value\\\": \\\"Got 1 result, configured to fail if != 0\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The failure was caused by a null value in the 'value' column of the 'unit_01' model, triggering the not_null_unit_01_value test.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Model 'unit_01' build status\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/status\\\",\\n          \\\"quoted_value\\\": \\\"success\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model 'unit_01' was built successfully prior to the test failure.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Task failed with exception in dag-run.log\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/nodes/1/facts/0/value\\\",\\n      \\\"quoted_value\\\": 1,\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"dbt test result for not_null_unit_01_value\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/1/unique_id\\\",\\n      \\\"quoted_value\\\": \\\"test.rq1_operations.not_null_unit_01_value.c11e731a28\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPZZ2ILJyUHWt/Ng18GtlAXMLPzpVv6MYwY0mHtQvR9vd1Tn/+LC3rFbwKgypvKIO5YM2+AOryI5/z/kf7X20WZ5L8D+roD4LGTKqoUuhffnUk9iIU+H8N16/0hFDEqc20ZU7qRwEpJt38/A==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 332220,\n    \"candidatesTokenCount\": 714,\n    \"totalTokenCount\": 332934,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 332220\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"0qeRatOFBrG4sOIPo87g6AM\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:23:01 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3332",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

@@ -1,0 +1,45 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Schema mismatch between source and model definition",
+      "Database connection or permission issues",
+      "Missing upstream data or table existence issues"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt build task 'unit_01' consistently fails with a database error stating that the column 'value' does not exist in the source table 'operations_source.unit_input'. This is confirmed by the dbt run_results.json artifact.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt error output showing failure due to non-existent column",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input\n                          ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model unit_01 failed because it referenced a column 'value' that does not exist in the source table 'operations_source.unit_input'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt build failure status",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      },
+      {
+        "description": "Database error details",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/message",
+        "quoted_value": "column \"value\" does not exist",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:2e5313fdecc195ec3c2ab80f3de67e7ef130941d41e9d603068ba1730c8a39b7",
+  "provider_response_sha256": "sha256:e735022c4c7e196f24b29f037e289164f83b06a12f23d567f85844866e998037",
+  "semantic_transform": "JSON data-model normalization only"
+}

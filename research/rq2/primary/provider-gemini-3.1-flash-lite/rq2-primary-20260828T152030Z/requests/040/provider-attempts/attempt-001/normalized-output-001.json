@@ -1,0 +1,66 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Environment variable configuration error",
+      "Missing source table in PostgreSQL"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt build failure is caused by a data quality issue in the model 'unit_01'. The transformation logic produces duplicate rows for the 'id' field, which triggers a test failure for the 'unique_unit_01_id' test. The 'unit_01.sql' model contains 'select 1::integer as id union all select 1::integer as id', which explicitly creates duplicates, violating the unique constraint defined in 'schema.yml'.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The Bash command for the transform task failed with return code 1.",
+            "native_name": "dag-run.log",
+            "pointer": "/materials/0/facts/0/value",
+            "quoted_value": "Command exited with return code 1",
+            "source": "airflow"
+          },
+          {
+            "description": "The dbt model unit_01 failed due to a division by zero error during the first attempt.",
+            "native_name": "dag-run.log",
+            "pointer": "/materials/0/facts/0/value",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)",
+            "source": "airflow"
+          },
+          {
+            "description": "The dbt test 'unique_unit_01_id' failed because it returned 1 result, indicating it found duplicates.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/message",
+            "quoted_value": "Got 1 result, configured to fail if != 0",
+            "source": "dbt"
+          },
+          {
+            "description": "The SQL compiled for the model produces duplicate values in the 'id' column.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1::integer as id union all select 1::integer as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model unit_01 fails due to duplicate data in the 'id' column, which triggers a unique constraint failure."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The dbt test result indicates failure.",
+        "native_name": "run_results.json",
+        "pointer": "/results/1/status",
+        "quoted_value": "fail",
+        "source": "dbt"
+      },
+      {
+        "description": "The compiled code for the model generates duplicates.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select 1::integer as id union all select 1::integer as id",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:daa74446a1b088d144f055a5a8ccd43fb37f3a3baf431b596eff882df9496e8a",
+  "provider_response_sha256": "sha256:2601755d9f2bde37596ba1ab978ab22d5030c951e73751e817fa8265e21d43a1",
+  "semantic_transform": "JSON data-model normalization only"
+}

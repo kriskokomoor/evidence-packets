@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 332155,
+  "latency_seconds": 6.211015528009739,
+  "output_tokens": 748,
+  "provider_response_id": "RKeRaujcHeOa9MoP2P-4sQk",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:a809b5b2ce52a13732a594fbff0e05ddd7e0b9bcf5a2983837328b0e65ef5b06",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Syntax error in dbt model SQL code\\\",\\n    \\\"Database connection or authorization failure\\\",\\n    \\\"Schema drift or missing relations in the database\\\",\\n    \\\"Invalid dbt configuration\\\"\\n  ],\\n  \\\"confidence\\\": 0.95,\\n  \\\"diagnosis_text\\\": \\\"The dbt build task failed due to a syntax error within the 'unit_01' model's SQL code, which resulted in a database error ('syntax error at or near \\\\\\\")\\\\\\\"'). The model definition includes 'union all' with invalid syntax for a model meant to output a single table structure, or the closing parenthesis in the generated SQL (reported as 'LINE 13: );') is improperly placed. The dbt run_results verify that the model 'unit_01' initially failed, and the subsequent 'unique_unit_01_id' test failed due to a constraint violation (data duplication) in the resulting data, confirming the model output is not producing the expected structure.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The Bash command execution failure is explicitly logged as exit code 1 with a database error.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": 1,\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The Bash command executed by the transform task failed with a non-zero exit code (1).\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt logs indicate a database error in model unit_01 regarding a syntax error near a parenthesis.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"syntax error at or near \\\\\\\")\\\\\\\"\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The specific error reported by dbt during the transformation process is a syntax error.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The model SQL code contains a duplicate record structure.\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select 1::integer as id union all select 1::integer as id\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The compiled SQL code for the model produces duplicate rows, which triggers a test failure later in the pipeline.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Log entry showing dbt database error with syntax problem.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"syntax error at or near \\\\\\\")\\\\\\\"\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"dbt run result confirming model failure status.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/1/status\\\",\\n      \\\"quoted_value\\\": \\\"fail\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPPS2Gsd01k24JpaZ7zCo8+wDhC77gXY0fc7eht4GXl1hMB5X1kERbuj4POV9Xrt9bFyWCRSB33QTrfWt2DPrCuUUXJGhZSjRh4slN9bInMLCKb/eQF22HHE4X1t+hbeE9jEwHF4QOpbfbbQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 332155,\n    \"candidatesTokenCount\": 748,\n    \"totalTokenCount\": 332903,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 332155\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"RKeRaujcHeOa9MoP2P-4sQk\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:20:40 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=5957",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

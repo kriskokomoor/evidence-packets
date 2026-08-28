@@ -1,0 +1,52 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database schema mismatch due to external modification",
+      "SQL syntax error in models/unit_01.sql",
+      "Stale manifest/cache issue"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt model 'unit_01' is failing with a 'column \"value\" does not exist' database error. Analysis of the compiled code for 'model.rq1_operations.unit_01' shows it attempts to select the 'value' column from the table 'operations_source.unit_input'. This failure persists across retries and is consistently reported by the database, indicating that the column 'value' is genuinely missing from the expected source table 'operations_source.unit_input'.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt model failure logs for unit_01",
+            "native_name": "dag-run.log",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select id, value from operations_source.unit_input",
+            "source": "dbt"
+          },
+          {
+            "description": "dbt error output for model unit_01",
+            "native_name": "dag-run.log",
+            "pointer": "/results/0/message",
+            "quoted_value": "column \"value\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt model unit_01 contains a select statement that attempts to access a column named 'value', but the database reports this column does not exist in the source table."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt runtime execution log showing error in model unit_01",
+        "native_name": "dag-run.log",
+        "pointer": "/results/0/message",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist",
+        "source": "dbt"
+      },
+      {
+        "description": "Compiled SQL for model unit_01",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select id, value from operations_source.unit_input",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:1bbbe42b686c2503cfa5aaeec1a9331a0ad74680949b748ebf74c797d4e33f5d",
+  "provider_response_sha256": "sha256:5b729a9a7ac5180fe08846cf244d6062c6c7c14c6925d2ee5cdaaa145999ad76",
+  "semantic_transform": "JSON data-model normalization only"
+}

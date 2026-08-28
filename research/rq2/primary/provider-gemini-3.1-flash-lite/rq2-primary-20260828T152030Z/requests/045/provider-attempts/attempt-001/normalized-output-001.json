@@ -1,0 +1,59 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue to PostgreSQL",
+      "Data corruption in source table",
+      "Invalid SQL syntax in dbt models"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt build task 'transform' failed due to a constraint violation. Specifically, a 'unique' test (unique_unit_01_id) was executed on the model 'unit_01', which resulted in a failure because the data contained at least one duplicate record, violating the unique constraint requirement.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt log shows the execution of a test named 'unique_unit_01_id' failing.",
+            "native_name": "dag-run.log",
+            "pointer": "/facts/0/value",
+            "quoted_value": "2026-08-26T15:37:27.288795Z [info     ] \u0010[0m15:37:27  2 of 2 FAIL 1 unique_unit_01_id ................................................ [\u0010[31mFAIL 1\u0010[0m in 0.14s]",
+            "source": "airflow"
+          },
+          {
+            "description": "The log explicitly states the failure cause for the unique_unit_01_id test.",
+            "native_name": "dag-run.log",
+            "pointer": "/facts/0/value",
+            "quoted_value": "Failure in test unique_unit_01_id (models/schema.yml)",
+            "source": "airflow"
+          },
+          {
+            "description": "The test failed because it found a duplicate result, which is indicated by 'Got 1 result' while expecting 0.",
+            "native_name": "dag-run.log",
+            "pointer": "/facts/0/value",
+            "quoted_value": "Got 1 result, configured to fail if != 0",
+            "source": "airflow"
+          }
+        ],
+        "text": "The dbt 'transform' task failed because the 'unique_unit_01_id' test returned 1 failure, indicating duplicate entries exist in the 'unit_01' model."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Airflow log showing the transformation task failing with exit code 1.",
+        "native_name": "dag-run.log",
+        "pointer": "/facts/0/value",
+        "quoted_value": "Command exited with return code 1",
+        "source": "airflow"
+      },
+      {
+        "description": "The test failure output clearly defines the test that failed.",
+        "native_name": "dag-run.log",
+        "pointer": "/facts/0/value",
+        "quoted_value": "2026-08-26T15:37:52.521520Z [info     ] \u0010[0m15:37:52  2 of 2 FAIL 1 unique_unit_01_id ................................................ [\u0010[31mFAIL 1\u0010[0m in 0.14s]",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:1591215857988f7730f8f097f4883def41d5bb99a76b1b163cc3d3df7e8907c1",
+  "provider_response_sha256": "sha256:629bae849e3853ab2f568f1d1b87942fa92022d49677d392dd78db724bb06d67",
+  "semantic_transform": "JSON data-model normalization only"
+}

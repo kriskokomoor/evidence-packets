@@ -1,0 +1,58 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection timeout",
+      "Invalid SQL syntax",
+      "Dependency configuration issue",
+      "Resource exhaustion"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure is caused by a deliberate arithmetic error in the SQL model definition for 'unit_01'. Specifically, the compiled code contains 'select 1 / 0 as id', which triggers a 'division by zero' error within the database engine during the execution phase of the dbt build.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt manifest shows the model code for unit_01",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1 / 0 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model unit_01 is defined with code that performs a division by zero."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run results confirm the failure message",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  division by zero\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build failed during the execution of model unit_01 due to a division by zero database error."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log indicates model failure due to division by zero",
+        "native_name": "dag-run.log",
+        "pointer": "/facts/0/value",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql) [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99\n2026-08-21T21:54:06.721945Z [info     ]   division by zero",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt run_results file status for unit_01 is error",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:394ef293c702b480b430d140803e09984c1e89a75f7c44c0cf87d79f2eec018f",
+  "provider_response_sha256": "sha256:b4d601d23895f30be0075e781483b60fdb0f78deedb8e9c6122c2202ec2806e5",
+  "semantic_transform": "JSON data-model normalization only"
+}

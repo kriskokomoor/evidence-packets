@@ -1,0 +1,66 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Downstream data corruption due to bad ETL logic",
+      "Configuration mismatch between Airflow and dbt environment",
+      "Inconsistent execution environment for dbt tasks"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The operational failure is caused by a data quality issue within the 'unit_01' model, specifically a violation of the 'unique_unit_01_id' test. The dbt run_results confirm that the 'unit_01' model succeeded (SELECT 2), but the subsequent 'unique_unit_01_id' test failed because the model contains duplicate records (id=1 appears twice in the unioned result set).",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run log confirms the 'unit_01' model successfully created a table with 2 rows.",
+            "native_name": "dag-run.log",
+            "pointer": "/2026-08-26T15:37:52.371451Z",
+            "quoted_value": "1 of 2 OK created sql table model operations.unit_01 ........................... [SELECT 2 in 0.40s]",
+            "source": "airflow"
+          },
+          {
+            "description": "run_results.json identifies the 'unique_unit_01_id' test failure.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/status",
+            "quoted_value": "fail",
+            "source": "dbt"
+          },
+          {
+            "description": "The test failure is explicitly due to the model containing duplicate values.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/message",
+            "quoted_value": "Got 1 result, configured to fail if != 0",
+            "source": "dbt"
+          },
+          {
+            "description": "The compiled SQL for 'unit_01' shows a union of two identical selects.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1::integer as id union all select 1::integer as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The 'unit_01' model contains duplicate 'id' values, which violates the unique constraint defined in the schema."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Bash command exit code for the dbt task",
+        "native_name": "dag-run.log",
+        "pointer": "/2026-08-26T15:37:54.615341Z",
+        "quoted_value": 1,
+        "source": "airflow"
+      },
+      {
+        "description": "Failure status in dbt run results",
+        "native_name": "run_results.json",
+        "pointer": "/results/1/status",
+        "quoted_value": "fail",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:ab192bf5b1e9500c0e3d1e738fd015fad9004fb1751cada5c6b249df699d5838",
+  "provider_response_sha256": "sha256:195f0fd7cbd01f937946cba640a0a91948d7bc6b9df6856289c273de1ef717aa",
+  "semantic_transform": "JSON data-model normalization only"
+}

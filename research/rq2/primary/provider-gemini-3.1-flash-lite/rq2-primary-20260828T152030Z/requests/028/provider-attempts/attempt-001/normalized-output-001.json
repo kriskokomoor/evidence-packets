@@ -1,0 +1,52 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "DAG configuration error affecting schema definition",
+      "Missing migration or stale database view"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model 'unit_01' is failing because it references a database object that does not exist ('operations_source.unit_02' in the logs, and later 'column value does not exist' in the run results). The error is a database-level exception indicating a mismatch between the SQL definition and the actual state of the database schemas.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates a Database Error stating 'relation \"operations_source.unit_02\" does not exist' during the transform task.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql) relation \"operations_source.unit_02\" does not exist",
+            "source": "airflow"
+          },
+          {
+            "description": "Run results json confirms the status of the model build as 'error'.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/status",
+            "quoted_value": "error",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt model 'unit_01' fails to build due to a missing database relation, which prevents the task from completing successfully."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log entry showing the specific database error returned by the transformation step.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql) [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99",
+        "source": "airflow"
+      },
+      {
+        "description": "Dbt run results detailing the error message for model unit_01.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/message",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input\n                          ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:2ea868b150ddc554e739778e285b9ac7b8b9d7efc7543ee4df4a5482d09e72b1",
+  "provider_response_sha256": "sha256:48bc213ecaed2d690de722363ec24bad2924b1edc558238e293c9a909cd4f5e2",
+  "semantic_transform": "JSON data-model normalization only"
+}

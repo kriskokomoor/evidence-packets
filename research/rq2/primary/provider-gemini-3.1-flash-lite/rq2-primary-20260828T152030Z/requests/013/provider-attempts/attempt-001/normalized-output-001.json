@@ -1,0 +1,65 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Schema drift in source database table operations_source.unit_input",
+      "Incorrect model definition in models/unit_01.sql",
+      "Connectivity issues to PostgreSQL database",
+      "Missing permissions for the database user on operations_source.unit_input"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt model 'unit_01' failed execution because the database reported that the column 'value' does not exist in the source table 'operations_source.unit_input'. This indicates a schema mismatch between the model's SQL definition (which expects a 'value' column) and the actual physical schema of the table in the PostgreSQL database.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates the model execution failed with a column not found error.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "column \"value\" does not exist",
+            "source": "airflow"
+          },
+          {
+            "description": "Run results confirming the error status and the specific column missing error.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The database query executed by the dbt model failed because the column 'value' could not be found in the referenced table 'operations_source.unit_input'."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Manifest shows the dbt model definition including the column 'value'.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select id, value from operations_source.unit_input",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt model unit_01 is configured to select the 'value' column from the table 'operations_source.unit_input'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log file reporting the Database Error during task execution.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "column \"value\" does not exist",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt run result showing the status as 'error'.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:123a9b09b43197f98c6882979880a2a0ffc08e5e553c7bef7004ba8f768a9eeb",
+  "provider_response_sha256": "sha256:149dfcb51252068bdf1208dd74f737d15047edc3891c8ba99b2d0f92a3b5b622",
+  "semantic_transform": "JSON data-model normalization only"
+}

@@ -1,0 +1,53 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection failure",
+      "Missing table 'operations_source.unit_input'",
+      "Insufficient permissions on source relation",
+      "Incorrect schema configuration for target database"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt build task 'transform' failed due to a database error while executing the SQL for model 'unit_01'. Specifically, the database reported that the column 'value' does not exist in the source relation 'operations_source.unit_input' (which was referenced in the model's SQL). The subsequent run_results.json confirms this 'column does not exist' error during the execute phase of the dbt run.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates a failure in model unit_01 where the relation operations_source.unit_02 does not exist, though subsequent dbt analysis suggests a column error.",
+            "native_name": "dag-run.log",
+            "pointer": "/facts/0/value",
+            "quoted_value": "relation \"operations_source.unit_02\" does not exist",
+            "source": "airflow"
+          },
+          {
+            "description": "dbt run_results.json reports an explicit column missing error for 'value' in the target SQL.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "column \"value\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The operational failure is driven by a database-level error stating that the column 'value' requested in the SQL model 'unit_01' does not exist in the source table 'operations_source.unit_input'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Execution log showing the SQL failure in the transform task.",
+        "native_name": "dag-run.log",
+        "pointer": "/facts/0/value",
+        "quoted_value": "Failure in model unit_01 (models/unit_01.sql)",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt run results confirming the column-level error.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/message",
+        "quoted_value": "column \"value\" does not exist",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:681cf23bc31aacacf0b98d1a7331f49a929b1e79d091f3f882972aaa96d7d9ed",
+  "provider_response_sha256": "sha256:b87e0abd4396c61786d832b2755aaf1bcd48686f6ae852a363e3e5cf26d1dd54",
+  "semantic_transform": "JSON data-model normalization only"
+}

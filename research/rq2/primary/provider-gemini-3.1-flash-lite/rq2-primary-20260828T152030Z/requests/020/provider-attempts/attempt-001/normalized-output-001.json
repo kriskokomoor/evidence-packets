@@ -1,0 +1,64 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Source data connectivity issue",
+      "Database schema permission error",
+      "Configuration mismatch in dbt profile"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure is caused by a data quality issue rather than an infrastructure or configuration error. The Airflow task 'transform' executes a dbt build that includes a data test, 'not_null_unit_01_value'. The dbt run_results.json indicates that the model 'unit_01' was created successfully (status 'success'), but the subsequent 'not_null_unit_01_value' test failed (status 'fail') because it identified a null value in the 'value' column of the 'unit_01' model (1 result returned, configured to fail if != 0).",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run results showing failure of the not_null test",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/status",
+            "quoted_value": "fail",
+            "source": "dbt"
+          },
+          {
+            "description": "Error message indicating the not_null test failed because it found a result",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/message",
+            "quoted_value": "Got 1 result, configured to fail if != 0",
+            "source": "dbt"
+          }
+        ],
+        "text": "The failure was caused by a null value in the 'value' column of the 'unit_01' model, triggering the not_null_unit_01_value test."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Model 'unit_01' build status",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/status",
+            "quoted_value": "success",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' was built successfully prior to the test failure."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Task failed with exception in dag-run.log",
+        "native_name": "dag-run.log",
+        "pointer": "/nodes/1/facts/0/value",
+        "quoted_value": 1,
+        "source": "airflow"
+      },
+      {
+        "description": "dbt test result for not_null_unit_01_value",
+        "native_name": "run_results.json",
+        "pointer": "/results/1/unique_id",
+        "quoted_value": "test.rq1_operations.not_null_unit_01_value.c11e731a28",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:f2aa0b6d014ac0ef458eba5dc2998ae6dd4ca0bd209fea5486941dfb38f6efd7",
+  "provider_response_sha256": "sha256:10721ea5b2919c679b710a070e599971fbb7426821972e27988d99ecbce2cf49",
+  "semantic_transform": "JSON data-model normalization only"
+}

@@ -1,0 +1,14 @@
+{
+  "attempt_number": 1,
+  "attempt_uuid": "f3958be9-b0a4-47e2-a614-688051d1d639",
+  "event_id": "dbt-replacement-event-009",
+  "execution_classification": "DEFINITELY_EXECUTED_OR_RESPONSE_RECEIVED",
+  "immutable": true,
+  "recorded_at_utc": "2026-08-28T15:24:47.934857+00:00",
+  "request_payload_sha256": "sha256:a0fa34147440365af5c7e560c0d609a6065b01a7ce8567045372bd653db0993c",
+  "requested_model": "gemini-3.1-flash-lite",
+  "requested_provider": "google-gemini-generate-content-v1beta",
+  "response_body_sha256": "sha256:cd0360bec234daa32cbb96d3aa85f5d0bf89c5eb49efecbd2dcd3268e794f215",
+  "schema_version": "rq2-provider-attempt-state-v1",
+  "state": "RESPONSE_PERSISTED"
+}

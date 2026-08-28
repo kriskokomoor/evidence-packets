@@ -1,0 +1,50 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "PostgreSQL syntax error",
+      "dbt adapter configuration mismatch",
+      "Missing database dependencies"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt model `unit_01` failed due to a database error during the SQL execution phase. Specifically, the model contains the expression `pg_sleep(3)`, which the database environment is rejecting with the error 'column \"pg_sleep\" has pseudo-type void'. In PostgreSQL, `pg_sleep()` is a function that returns the void pseudo-type, which cannot be used directly in a SELECT statement's projection list without explicit casting or usage within a procedural context that handles void return types. The attempt to select the result of `pg_sleep(3)` as part of a table-creation query (materialized as a table) fails because the database cannot define a table column with a void type.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run result error message indicating a database error related to pg_sleep",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"pg_sleep\" has pseudo-type void\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The execution of model unit_01 failed because the database returned an error stating that 'column \"pg_sleep\" has pseudo-type void'."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The compiled code for the model showing the offending function call",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "\nselect pg_sleep(3), 1 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model's SQL code attempts to select the output of the `pg_sleep(3)` function."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The log output confirming the dbt execution failure and return code",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Failure in model unit_01 (models/unit_01.sql)",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:50adbcc21979b53d6de44e93438bd4bf56921281a8aeeb29678e174c1094ecf1",
+  "provider_response_sha256": "sha256:d84c7c2b8677a675fa6070e81e0f87357f528e4a1ebe2ade40fb236632cb15fb",
+  "semantic_transform": "JSON data-model normalization only"
+}

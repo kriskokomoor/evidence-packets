@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-08-28T15:20:31.989693+00:00",
+  "content_commit": "18fbe216fd48b1bd66a41d92e2e89ccbebd8d812",
+  "contract_sha256": "sha256:e34543e61d2506ffeb7c91b0e56cf9c359b0bc8d68ae9263e969a39d4fac29a4",
+  "credential_present": true,
+  "credential_value_exposed": false,
+  "external_requests_executed": 0,
+  "failures": [],
+  "free_disk_bytes": 171688554496,
+  "freeze_commit": "357d544d897cb0cdab617811662a7d3ce53f29a4",
+  "matched_events": 25,
+  "model": "gemini-3.1-flash-lite",
+  "order_sha256": "sha256:4f643f2181893e36b30d585413e774973b8f96180d9c8f0be7db3ed900a2f12b",
+  "provider": "google-gemini-generate-content-v1beta",
+  "requests": 50,
+  "schema_version": "rq2-primary-shell-preflight-v1",
+  "started_primary_runs": [],
+  "status": "PASS"
+}

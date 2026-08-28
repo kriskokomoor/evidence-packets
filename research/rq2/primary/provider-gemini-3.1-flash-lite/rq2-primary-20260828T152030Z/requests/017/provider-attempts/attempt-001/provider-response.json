@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327801,
+  "latency_seconds": 4.083224954956677,
+  "output_tokens": 577,
+  "provider_response_id": "vKeRapbuNJnF-sAPjKa-4A4",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:2a249b7ca0fad282db89f2b3880cd56308542af1e9d1997c182a8f3e09ae7b53",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity issue\\\",\\n    \\\"Schema permission misconfiguration\\\",\\n    \\\"Missing table source dependency\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The operational failure is caused by an invalid SQL query in the `unit_01` dbt model. The model attempts to select a column named 'value' from the table `operations_source.unit_input`, but that column does not exist in the source table as verified by the PostgreSQL execution error.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt run_results indicating a database error for model unit_01\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  column \\\\\\\"value\\\\\\\" does not exist\\\\n  LINE 12:     select id, value from operations_source.unit_input\\\\n                          ^\\\\n  compiled code at target/run/rq1_operations/models/unit_01.sql\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The execution of model `unit_01` failed with a database error stating that the column 'value' does not exist in `operations_source.unit_input`.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Compiled SQL code for model unit_01\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select id, value from operations_source.unit_input\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model `unit_01` explicitly references a 'value' column in its SELECT statement.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Log entry showing dbt failing with exit code 1 due to the database error\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"Failure in model unit_01 (models/unit_01.sql) ... column \\\\\\\"value\\\\\\\" does not exist\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPuCL0O6YNqKT9mopxiZpxjLsA4sTgr7QdtkncWr2DcgftCA6r5+mE+goZPbNL0++0EJHZGGxInK/+o59O4UOw2GDjZnpJnjS89yYVyuFirgjKp3WRcCIUzjOc4wRuT86mUWLPwR/9B0Yy3A==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327801,\n    \"candidatesTokenCount\": 577,\n    \"totalTokenCount\": 328378,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327801\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"vKeRapbuNJnF-sAPjKa-4A4\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:22:40 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4024",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

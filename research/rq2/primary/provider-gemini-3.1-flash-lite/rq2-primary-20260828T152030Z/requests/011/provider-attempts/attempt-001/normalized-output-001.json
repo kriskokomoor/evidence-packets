@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity error",
+      "Dependency configuration failure",
+      "Missing source data"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational condition is a successful execution of an Airflow DAG ('rq1_qualification') which triggered a dbt model build ('unit_01'). The provided logs show that the dbt build was successful (exit code 0), and the transformation task confirmed the successful creation of the sql table model 'operations.unit_01' (SELECT 1).",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The DAG run finished with a success status.",
+            "native_name": "dag-run.log",
+            "pointer": "/dag-run.log",
+            "quoted_value": "state=success",
+            "source": "airflow"
+          }
+        ],
+        "text": "The Airflow DAG 'rq1_qualification' completed successfully."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt build result indicates success for model 'unit_01'.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/status",
+            "quoted_value": "success",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build task completed successfully for 'unit_01'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The log file confirms the successful completion of the DAG run.",
+        "native_name": "dag-run.log",
+        "pointer": "/dag-run.log",
+        "quoted_value": "DagRun Finished: dag_id=rq1_qualification, ..., state=success",
+        "source": "airflow"
+      },
+      {
+        "description": "The run results file confirms successful status for the dbt task.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "success",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:53a9a500ff421bb00f846e78fc9bcb7a7b4a3f507c5eba94c89411205855d3b3",
+  "provider_response_sha256": "sha256:314b1dbbd629c3369fd88ef33080ec8718bc16f7ef99d80c32848284b4dad373",
+  "semantic_transform": "JSON data-model normalization only"
+}

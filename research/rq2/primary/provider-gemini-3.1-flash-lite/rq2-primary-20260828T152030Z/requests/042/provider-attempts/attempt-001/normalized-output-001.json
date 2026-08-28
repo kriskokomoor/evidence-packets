@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Data source availability issue",
+      "Database schema configuration mismatch",
+      "Incomplete dbt model configuration"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure was caused by a data quality violation. The dbt model 'unit_01' (which contains the SQL 'select 1::integer as id union all select 1::integer as id') generates two rows with an 'id' value of 1. A uniqueness test 'unique_unit_01_id' is defined for this model's 'id' column, which fails because the column is not unique, leading to a test failure and the overall execution failure.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The model contains a union of two identical id values.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1::integer as id union all select 1::integer as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model unit_01 creates non-unique data."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The unique test identified a failure.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/status",
+            "quoted_value": "fail",
+            "source": "dbt"
+          },
+          {
+            "description": "The failure reason indicates the unique test constraint violation.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/message",
+            "quoted_value": "Got 1 result, configured to fail if != 0",
+            "source": "dbt"
+          }
+        ],
+        "text": "A uniqueness test on the model column failed due to duplicate values."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Bash command failing with return code 1 in the dbt execution task.",
+        "native_name": "dag-run.log",
+        "pointer": "/2026-08-21T21:34:11.721828Z [info     ] Command exited with return code 1 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:103",
+        "quoted_value": 1,
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:ea1f2bfbbf117faaeaa5f208ba8350a16cad0a2efff53176b3d9a92767f66b5f",
+  "provider_response_sha256": "sha256:564cf9bf5189d6657ed8e2bbbece2aadcd820c3d5d38bb3949278059ab4ea374",
+  "semantic_transform": "JSON data-model normalization only"
+}

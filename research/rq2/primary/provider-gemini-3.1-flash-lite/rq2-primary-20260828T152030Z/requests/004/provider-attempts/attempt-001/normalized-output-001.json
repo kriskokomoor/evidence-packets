@@ -1,0 +1,51 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Dependency configuration error"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure is due to a syntax error within the SQL definition of the model 'unit_01'. The compiled SQL code, 'select definitely_invalid_syntax from', is syntactically incomplete in PostgreSQL because it lacks an expression or table identifier after the 'from' keyword. This results in a database error during the execution phase, confirmed by the 'run_results.json' log which explicitly cites a 'syntax error at or near \")\"'.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates a database error due to a column not existing in the SQL query",
+            "native_name": "dag-run.log",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select definitely_invalid_syntax from",
+            "source": "airflow"
+          },
+          {
+            "description": "Run results shows a syntax error occurred during the SQL execution for model unit_01",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  syntax error at or near \")\"\n  LINE 13:   );\n             ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model unit_01 contains incomplete SQL syntax that triggers a database-level error."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The dbt build result for model unit_01 shows an error status with a syntax error message.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      },
+      {
+        "description": "The compiled code for the model unit_01 is missing required syntax components.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select definitely_invalid_syntax from",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:996b94c36da6e4fd20711bfeec618030c64f316a0f11d8176cd8a557d5a8097a",
+  "provider_response_sha256": "sha256:457815ff4b5f0ad3f910b37c318d15d95d2749360138c327381dfe7a3fd3c7c2",
+  "semantic_transform": "JSON data-model normalization only"
+}

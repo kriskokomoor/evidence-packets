@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327907,
+  "latency_seconds": 2.9368940480053425,
+  "output_tokens": 460,
+  "provider_response_id": "hKiRapHMEZz1jMcP4avakAo",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:866c1f6e835ced5c871a37238919193d6e189888f6b52863bb32f0aa70b984ff",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity issue\\\",\\n    \\\"Incomplete data migration for operations_source schema\\\",\\n    \\\"Missing table permission\\\"\\n  ],\\n  \\\"confidence\\\": 0.95,\\n  \\\"diagnosis_text\\\": \\\"The failure of the 'transform' task is due to a missing database relation. The dbt execution log explicitly states 'relation \\\\\\\"operations_source.unit_02\\\\\\\" does not exist' during the creation of the SQL table model 'operations.unit_01'. This indicates that the SQL model expects an upstream table or view that is not currently present in the target database.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt build logs for the 'transform' task indicate a database error in model unit_01 where it fails to find the required relation.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"relation \\\\\\\"operations_source.unit_02\\\\\\\" does not exist\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The transformation model 'unit_01' fails because it refers to a non-existent database relation 'operations_source.unit_02'.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Log entry showing the specific database error and the relation that does not exist.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"relation \\\\\\\"operations_source.unit_02\\\\\\\" does not exist\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"The Bash command running the dbt build failed with exit code 1.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": 1,\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPMxUk5pX9bK2qqrRfXnUU667UIbvf4BG9yN52FzM364YM7ITTEeIs5xhqCajvnKSonnrGKJrmXgB+Rf4ESjiquR7rhi1Fp8wwCQWeYAps8Nq3DR8RGIQaxjdHUlVvaDdCiwnNn6OsD5hgVQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327907,\n    \"candidatesTokenCount\": 460,\n    \"totalTokenCount\": 328367,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327907\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"hKiRapHMEZz1jMcP4avakAo\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:25:58 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=2882",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

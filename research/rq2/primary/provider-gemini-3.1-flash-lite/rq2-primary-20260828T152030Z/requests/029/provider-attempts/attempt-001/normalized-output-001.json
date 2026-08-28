@@ -1,0 +1,52 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Airflow configuration error",
+      "Missing table in target database"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt build task 'transform' failed due to a SQL 'column \"value\" does not exist' error during execution. The error message 'LINE 12: select id, value from operations_source.unit_input' directly indicates that the SQL query referenced in 'models/unit_01.sql' expects a column named 'value' in the table 'operations_source.unit_input' which is absent in the current database schema.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates dbt model failure in unit_01",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "Failure in model unit_01 (models/unit_01.sql)",
+            "source": "airflow"
+          },
+          {
+            "description": "PostgreSQL error message identifying missing column",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "column \"value\" does not exist",
+            "source": "airflow"
+          }
+        ],
+        "text": "The dbt transformation for model 'unit_01' fails because the SQL definition references a non-existent column 'value' in the source table 'operations_source.unit_input'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log showing the specific error code from the failed bash command",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Command exited with return code 1",
+        "source": "airflow"
+      },
+      {
+        "description": "The exact SQL compilation error reported",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\ncolumn \"value\" does not exist",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:6e2bd660d6e87c046126d359d47d60b1e6c342922e6ba9a76e2aff4d2e00eb56",
+  "provider_response_sha256": "sha256:6ab35a560b1214ee3fd3e93425dedc96bd1d26a8d7b76238139001c4841e1c6d",
+  "semantic_transform": "JSON data-model normalization only"
+}

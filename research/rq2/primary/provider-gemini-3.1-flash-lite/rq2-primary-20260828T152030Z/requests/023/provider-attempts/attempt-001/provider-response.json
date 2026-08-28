@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327460,
+  "latency_seconds": 3.5986204220098443,
+  "output_tokens": 595,
+  "provider_response_id": "46eRasj2DPH_jrEP9-efKQ",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:59c6124e843350efebe15e86276fb823c05186e94f9e85715f84e27fdd2c8f4c",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Connection failure to database\\\",\\n    \\\"Missing table dependencies\\\",\\n    \\\"Insufficient database permissions\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt model 'unit_01' is failing because of an invalid SQL statement. Specifically, the compiled code 'select definitely_invalid_syntax from' is missing a source table or view identifier after the 'from' keyword. This results in a database syntax error.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt model compilation result confirms the invalid SQL syntax.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select definitely_invalid_syntax from\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The compiled SQL for model 'unit_01' ends prematurely at the 'from' clause without specifying a table.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt run result shows the specific database error for the invalid syntax.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  syntax error at or near \\\\\\\")\\\\\\\"\\\\n  LINE 13:   );\\\\n             ^\\\\n  compiled code at target/run/rq1_operations/models/unit_01.sql\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"Execution of the dbt model results in a database syntax error.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Full log showing the SQL failure in the task runner.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"Manifest shows the raw code defined in the model.\\\",\\n      \\\"native_name\\\": \\\"manifest.json\\\",\\n      \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/raw_code\\\",\\n      \\\"quoted_value\\\": \\\"select definitely_invalid_syntax from\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPGwJqtUsKwo3KZ63BbzAZoOkoLsZlpRcPcSM73oW8fODxIOOLjc/uSVgK8Pxbj1YJHfqUslWzYuhoC3XDOsPwFb3Dfa5SZnLtVI6H4Tphe3eGX+o7muDM7RDMjKYkq2bgf+gUEJDdWMhMSQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327460,\n    \"candidatesTokenCount\": 595,\n    \"totalTokenCount\": 328055,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327460\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"46eRasj2DPH_jrEP9-efKQ\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:23:18 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3469",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

@@ -1,0 +1,45 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity failure",
+      "Missing database schema",
+      "Incorrect environment configuration"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt build execution failed because the SQL model 'unit_01' references a column 'value' that does not exist in the source table 'operations_source.unit_input'. This is a SQL-level error explicitly reported by the database, as shown in the dbt run_results and the task logs.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run_results indicating the specific database error and location.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input\n                          ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' failed due to a missing column 'value' in the underlying source table 'operations_source.unit_input'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Task failure error message in Airflow logs.",
+        "native_name": "dag-run.log",
+        "pointer": "/facts/0/value",
+        "quoted_value": "column \"value\" does not exist",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt status field showing the model run result.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:b08fbe92b713c83c34e92ecc1ed72fbf77cab643bf71da0f0ff463cf15f42e30",
+  "provider_response_sha256": "sha256:5041e92729522a08afc024c00c15faa194cefc7be0169abd20a988dbbcda7d93",
+  "semantic_transform": "JSON data-model normalization only"
+}

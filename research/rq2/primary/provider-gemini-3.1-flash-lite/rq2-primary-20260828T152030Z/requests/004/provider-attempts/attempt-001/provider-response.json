@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327801,
+  "latency_seconds": 4.027271469007246,
+  "output_tokens": 606,
+  "provider_response_id": "WKeRarX_F_jn_uMP5u_2gQE",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:457815ff4b5f0ad3f910b37c318d15d95d2749360138c327381dfe7a3fd3c7c2",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity issue\\\",\\n    \\\"Dependency configuration error\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The operational failure is due to a syntax error within the SQL definition of the model 'unit_01'. The compiled SQL code, 'select definitely_invalid_syntax from', is syntactically incomplete in PostgreSQL because it lacks an expression or table identifier after the 'from' keyword. This results in a database error during the execution phase, confirmed by the 'run_results.json' log which explicitly cites a 'syntax error at or near \\\\\\\")\\\\\\\"'.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Log indicates a database error due to a column not existing in the SQL query\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select definitely_invalid_syntax from\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"Run results shows a syntax error occurred during the SQL execution for model unit_01\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  syntax error at or near \\\\\\\")\\\\\\\"\\\\n  LINE 13:   );\\\\n             ^\\\\n  compiled code at target/run/rq1_operations/models/unit_01.sql\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model unit_01 contains incomplete SQL syntax that triggers a database-level error.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"The dbt build result for model unit_01 shows an error status with a syntax error message.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/status\\\",\\n      \\\"quoted_value\\\": \\\"error\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"The compiled code for the model unit_01 is missing required syntax components.\\\",\\n      \\\"native_name\\\": \\\"manifest.json\\\",\\n      \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n      \\\"quoted_value\\\": \\\"select definitely_invalid_syntax from\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPOcU+EVYWTRkjC6pdBLt49NLurECoy8aR/9a+qGcudgybz4mDwyqDI9h+mKtRP/YXe5gODzSRV7NrL7Q6pFDSUIE8zoTBhoew3BllTF/VHBQJeA0WcIWtdJ4DQ9m/JBafN1BV0luz5Ulf9Q==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327801,\n    \"candidatesTokenCount\": 606,\n    \"totalTokenCount\": 328407,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327801\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"WKeRarX_F_jn_uMP5u_2gQE\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:21:00 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3952",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

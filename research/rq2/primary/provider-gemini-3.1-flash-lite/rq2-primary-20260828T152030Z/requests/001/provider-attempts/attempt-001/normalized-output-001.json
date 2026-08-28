@@ -1,0 +1,70 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Syntax error in dbt model SQL code",
+      "Database connection or authorization failure",
+      "Schema drift or missing relations in the database",
+      "Invalid dbt configuration"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt build task failed due to a syntax error within the 'unit_01' model's SQL code, which resulted in a database error ('syntax error at or near \")\"'). The model definition includes 'union all' with invalid syntax for a model meant to output a single table structure, or the closing parenthesis in the generated SQL (reported as 'LINE 13: );') is improperly placed. The dbt run_results verify that the model 'unit_01' initially failed, and the subsequent 'unique_unit_01_id' test failed due to a constraint violation (data duplication) in the resulting data, confirming the model output is not producing the expected structure.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The Bash command execution failure is explicitly logged as exit code 1 with a database error.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": 1,
+            "source": "airflow"
+          }
+        ],
+        "text": "The Bash command executed by the transform task failed with a non-zero exit code (1)."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "dbt logs indicate a database error in model unit_01 regarding a syntax error near a parenthesis.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "syntax error at or near \")\"",
+            "source": "airflow"
+          }
+        ],
+        "text": "The specific error reported by dbt during the transformation process is a syntax error."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The model SQL code contains a duplicate record structure.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1::integer as id union all select 1::integer as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The compiled SQL code for the model produces duplicate rows, which triggers a test failure later in the pipeline."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log entry showing dbt database error with syntax problem.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "syntax error at or near \")\"",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt run result confirming model failure status.",
+        "native_name": "run_results.json",
+        "pointer": "/results/1/status",
+        "quoted_value": "fail",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:920b4407b099470d1bb5f900af83dd432f1b06da027fdf29665b10b0d27f04d4",
+  "provider_response_sha256": "sha256:a809b5b2ce52a13732a594fbff0e05ddd7e0b9bcf5a2983837328b0e65ef5b06",
+  "semantic_transform": "JSON data-model normalization only"
+}

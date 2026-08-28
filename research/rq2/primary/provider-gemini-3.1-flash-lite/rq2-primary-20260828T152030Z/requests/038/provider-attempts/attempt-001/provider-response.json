@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327673,
+  "latency_seconds": 5.498746078985278,
+  "output_tokens": 644,
+  "provider_response_id": "QqiRar6OIqXVjMcPyKqYwAs",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:eac726200074554939c999c381395cfdbf670c205fa78c7b0f3cd6a6dd0cb855",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Downstream data dependency failure\\\",\\n    \\\"Database connectivity issue during test\\\",\\n    \\\"Environment configuration drift\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The DAG run failed due to a data quality issue in the 'transform' task. The dbt model 'operations.unit_01' passed initial creation, but the subsequent test 'not_null_unit_01_value' failed because it identified at least one null value in the 'value' column of the 'unit_01' table. The test is configured to fail if any null values are detected (Got 1 result, configured to fail if != 0).\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Task transform failed with a non-zero exit code due to test failure\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"Command exited with return code 1\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The Bash command executed by the 'transform' task returned a non-zero exit code 1, indicating a task failure.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt test result for not_null_unit_01_value\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"Failure in test not_null_unit_01_value (models/schema.yml)\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"Failure details\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"Got 1 result, configured to fail if != 0\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt test 'not_null_unit_01_value' failed because it returned 1 result, violating the constraint.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"The DAG run final state in logs\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"state=failed\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"Task runner logs confirming dbt failure\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"Bash command failed. The command returned a non-zero exit code 1.\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPd/w4s5YUv439OYZMJg7G7SwuY6PK2U7qhWoovFbbGnDN15lgl5wNKE8f6+o1l+cpvmwsfCFCiLop/NLal0hjo482agdlGRric1afAA0s6dwCJSOKzf16uDIfTk2owpkYb3PrKHvPXAIj0Q==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327673,\n    \"candidatesTokenCount\": 644,\n    \"totalTokenCount\": 328317,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327673\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"QqiRar6OIqXVjMcPyKqYwAs\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:24:55 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=5422",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

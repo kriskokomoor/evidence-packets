@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 331778,
+  "latency_seconds": 6.424310375005007,
+  "output_tokens": 760,
+  "provider_response_id": "T6iRarijI8jZjMcP7M7j2As",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:2601755d9f2bde37596ba1ab978ab22d5030c951e73751e817fa8265e21d43a1",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity issue\\\",\\n    \\\"Environment variable configuration error\\\",\\n    \\\"Missing source table in PostgreSQL\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt build failure is caused by a data quality issue in the model 'unit_01'. The transformation logic produces duplicate rows for the 'id' field, which triggers a test failure for the 'unique_unit_01_id' test. The 'unit_01.sql' model contains 'select 1::integer as id union all select 1::integer as id', which explicitly creates duplicates, violating the unique constraint defined in 'schema.yml'.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The Bash command for the transform task failed with return code 1.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/materials/0/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"Command exited with return code 1\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The dbt model unit_01 failed due to a division by zero error during the first attempt.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/materials/0/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The dbt test 'unique_unit_01_id' failed because it returned 1 result, indicating it found duplicates.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/message\\\",\\n          \\\"quoted_value\\\": \\\"Got 1 result, configured to fail if != 0\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The SQL compiled for the model produces duplicate values in the 'id' column.\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select 1::integer as id union all select 1::integer as id\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model unit_01 fails due to duplicate data in the 'id' column, which triggers a unique constraint failure.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"The dbt test result indicates failure.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/1/status\\\",\\n      \\\"quoted_value\\\": \\\"fail\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"The compiled code for the model generates duplicates.\\\",\\n      \\\"native_name\\\": \\\"manifest.json\\\",\\n      \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n      \\\"quoted_value\\\": \\\"select 1::integer as id union all select 1::integer as id\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPsWAX9HzmmVB4hSNGh+TSex6M23/mVJujtVQdJbOI/TVkCLjwTE2U0uNmrQwPjV8bdrFiZkwHKDkNpwT7C1i3oxx1m6gdj0DdJWV0MdHpd3ieSq1V4m7TdwUktiuY8r4Pp4DBUvDVtPwsag==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 331778,\n    \"candidatesTokenCount\": 760,\n    \"totalTokenCount\": 332538,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 331778\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"T6iRarijI8jZjMcP7M7j2As\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:25:09 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=6350",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

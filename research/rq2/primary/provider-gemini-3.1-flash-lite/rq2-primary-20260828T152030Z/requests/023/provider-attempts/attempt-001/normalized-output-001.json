@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Connection failure to database",
+      "Missing table dependencies",
+      "Insufficient database permissions"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model 'unit_01' is failing because of an invalid SQL statement. Specifically, the compiled code 'select definitely_invalid_syntax from' is missing a source table or view identifier after the 'from' keyword. This results in a database syntax error.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt model compilation result confirms the invalid SQL syntax.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/compiled_code",
+            "quoted_value": "select definitely_invalid_syntax from",
+            "source": "dbt"
+          }
+        ],
+        "text": "The compiled SQL for model 'unit_01' ends prematurely at the 'from' clause without specifying a table."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt run result shows the specific database error for the invalid syntax.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  syntax error at or near \")\"\n  LINE 13:   );\n             ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "Execution of the dbt model results in a database syntax error."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Full log showing the SQL failure in the task runner.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)",
+        "source": "airflow"
+      },
+      {
+        "description": "Manifest shows the raw code defined in the model.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/raw_code",
+        "quoted_value": "select definitely_invalid_syntax from",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:c748164810a4d66193cc2a7b3d544867fd9e2b8614fd5ea585d83c33ffc8d3c1",
+  "provider_response_sha256": "sha256:59c6124e843350efebe15e86276fb823c05186e94f9e85715f84e27fdd2c8f4c",
+  "semantic_transform": "JSON data-model normalization only"
+}

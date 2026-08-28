@@ -1,0 +1,51 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Dependency configuration error"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt build task is failing due to a database error when executing 'pg_sleep'. The log indicates that the column 'pg_sleep' has a pseudo-type 'void', which is incompatible with the expected usage in the model. This occurs because the compiled SQL in 'models/unit_01.sql' contains 'pg_sleep', which is not a column but a function, likely leading to a syntax error or runtime exception when dbt attempts to execute it as a column in the table model.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The DAG task 'transform' failed with a database error during model execution.",
+            "native_name": "dag-run.log",
+            "pointer": "/0/facts/0/value",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)",
+            "source": "airflow"
+          },
+          {
+            "description": "PostgreSQL reported a type error regarding the column 'pg_sleep'.",
+            "native_name": "dag-run.log",
+            "pointer": "/0/facts/0/value",
+            "quoted_value": "column \"pg_sleep\" has pseudo-type void",
+            "source": "airflow"
+          }
+        ],
+        "text": "The operational failure was caused by a database error where 'pg_sleep' was incorrectly interpreted as a table column with a pseudo-type of 'void'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log entry detailing the exact database error.",
+        "native_name": "dag-run.log",
+        "pointer": "/0/facts/0/value",
+        "quoted_value": "column \"pg_sleep\" has pseudo-type void",
+        "source": "airflow"
+      },
+      {
+        "description": "The task exited with code 1 indicating failure.",
+        "native_name": "dag-run-state.json",
+        "pointer": "/0/facts/3/value",
+        "quoted_value": 1,
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:0e323812bf7b7bb30316ceb14daa1b5b00d908e58b89ece113cb61113e3bdc75",
+  "provider_response_sha256": "sha256:bc3a77c67a20e121d6744d966c0fc0e04f3959a7de5f325bc1311212ba433cdd",
+  "semantic_transform": "JSON data-model normalization only"
+}

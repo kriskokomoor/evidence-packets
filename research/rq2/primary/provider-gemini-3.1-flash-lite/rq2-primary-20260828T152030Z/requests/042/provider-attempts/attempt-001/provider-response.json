@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 332094,
+  "latency_seconds": 3.5551762449904345,
+  "output_tokens": 631,
+  "provider_response_id": "XqiRaqGhHoCT-8YPiuiZyAc",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:564cf9bf5189d6657ed8e2bbbece2aadcd820c3d5d38bb3949278059ab4ea374",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Data source availability issue\\\",\\n    \\\"Database schema configuration mismatch\\\",\\n    \\\"Incomplete dbt model configuration\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The operational failure was caused by a data quality violation. The dbt model 'unit_01' (which contains the SQL 'select 1::integer as id union all select 1::integer as id') generates two rows with an 'id' value of 1. A uniqueness test 'unique_unit_01_id' is defined for this model's 'id' column, which fails because the column is not unique, leading to a test failure and the overall execution failure.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The model contains a union of two identical id values.\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select 1::integer as id union all select 1::integer as id\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model unit_01 creates non-unique data.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The unique test identified a failure.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/status\\\",\\n          \\\"quoted_value\\\": \\\"fail\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The failure reason indicates the unique test constraint violation.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/message\\\",\\n          \\\"quoted_value\\\": \\\"Got 1 result, configured to fail if != 0\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"A uniqueness test on the model column failed due to duplicate values.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Bash command failing with return code 1 in the dbt execution task.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/2026-08-21T21:34:11.721828Z [info     ] Command exited with return code 1 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:103\\\",\\n      \\\"quoted_value\\\": 1,\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPecmKVKPIn8K1/8/wjXaGzqy165MFTORFGcwSDN/wDYIpfqyDH01SB3Ag0SxVYGfl56RIjZG5lVgd3IowCsbkSJg3cyDOWCFNorAJd0N33880vD7B9eifmMCPnUxV/thLDxKLrh9oF+4Xcg==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 332094,\n    \"candidatesTokenCount\": 631,\n    \"totalTokenCount\": 332725,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 332094\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"XqiRaqGhHoCT-8YPiuiZyAc\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:25:21 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3507",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

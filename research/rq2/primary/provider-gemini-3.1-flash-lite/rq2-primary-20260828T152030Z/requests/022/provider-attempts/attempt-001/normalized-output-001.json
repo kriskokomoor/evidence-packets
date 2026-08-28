@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Schema drift in the upstream database table",
+      "Stale manifest forcing an incorrect model definition",
+      "Deployment mismatch between the Airflow DAG and the database structure"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure occurred because the dbt model 'unit_01' is attempting to select a column named 'value' from the upstream table 'operations_source.unit_input', but that column does not exist in the database. The database error 'column \"value\" does not exist' is explicitly logged during the dbt build process.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The log explicitly states a Database Error occurred for model unit_01 where the column 'value' does not exist.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "column \"value\" does not exist",
+            "source": "airflow"
+          }
+        ],
+        "text": "The transformation model 'unit_01' failed due to a missing column in the source table."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt run_results.json confirms the status of the build was 'error'.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/status",
+            "quoted_value": "error",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build command execution resulted in an error status."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The compiled SQL for the model 'unit_01' includes the 'value' column that causes the failure.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select id, value from operations_source.unit_input",
+        "source": "dbt"
+      },
+      {
+        "description": "The run_results artifact confirms the error message pointing to the line where 'value' is selected.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/message",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input\n                          ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:cc41f4ffac4ff42d625de6a016d1adcf9f5c2d73867241f1569229f1bc50f03f",
+  "provider_response_sha256": "sha256:ec2e3052a34ced517857e284fb100a2945e9b002831dee7bd69d4a6a2ee0f4be",
+  "semantic_transform": "JSON data-model normalization only"
+}

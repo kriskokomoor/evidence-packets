@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Dependency configuration error in dbt project",
+      "Missing source table in PostgreSQL database"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure is caused by a 'division by zero' error within the SQL code of the dbt model 'unit_01'. The compiled SQL, 'select 1 / 0 as id', triggers a runtime execution failure in the PostgreSQL database.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt model definition for unit_01",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1 / 0 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' contains SQL code that attempts to perform division by zero."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "dbt execution result indicating division by zero error",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  division by zero",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build execution failed for model 'unit_01' with a 'division by zero' database error."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Database error in dbt run results",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      },
+      {
+        "description": "Error message in dbt run results",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/message",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  division by zero\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:3b2ed136b09e5097d619e6f79eac49115fd8dab868ed9bac9ca406880b1c3eee",
+  "provider_response_sha256": "sha256:f8d6de892d2279915205089199078f6cca651f39d0d716606a6a26d47c868d0c",
+  "semantic_transform": "JSON data-model normalization only"
+}

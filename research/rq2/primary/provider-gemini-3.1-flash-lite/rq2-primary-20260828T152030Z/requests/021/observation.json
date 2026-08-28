@@ -1,0 +1,49 @@
+{
+  "arm": "reconstruction",
+  "completion_status": "COMPLETED",
+  "context_id": "bab45b6e5f71ed75271cc0b9c8bf8150",
+  "diagnostic_adapter_identity": "gemini-generate-content-gemini-3.1-flash-lite-rq2-primary-v1",
+  "event_id": "dbt-replacement-event-017",
+  "execution_ordinal": 21,
+  "grader_executed": true,
+  "grader_identity": "evidence_packets.rq1.grading.GroundTruthGrader",
+  "grader_result": {
+    "adjudicated_class": null,
+    "alternative_discrimination": 1.0,
+    "brier_score": 1.0,
+    "correct": false,
+    "elapsed_seconds": 3.213638229004573,
+    "evidence_support": 0.0,
+    "input_bytes": 996405,
+    "input_tokens": 327742,
+    "justified_abstention": false,
+    "output_tokens": 440,
+    "unsupported_assertions": 1
+  },
+  "input_tokens": 327742,
+  "instrument_contract_sha256": "sha256:e34543e61d2506ffeb7c91b0e56cf9c359b0bc8d68ae9263e969a39d4fac29a4",
+  "latency_seconds": 3.213638229004573,
+  "output_tokens": 440,
+  "provider": "google-gemini-generate-content-v1beta",
+  "provider_api_surface": "generativelanguage.googleapis.com/v1beta:generateContent",
+  "provider_response_id": "16eRarX6JeP1jrEPw6i3mQ8",
+  "renderer_identity": "evidence_packets.rq1.presentations.build_packet:rq1-view-v0.4.0",
+  "request_id": "dbt-replacement-event-017:reconstruction_tn",
+  "requested_model_identifier": "gemini-3.1-flash-lite",
+  "resolver_executed": true,
+  "resolver_result": {
+    "counts": {
+      "AMBIGUOUS": 0,
+      "RESOLVED": 0,
+      "UNRESOLVED": 3,
+      "UNSUPPORTED": 0
+    },
+    "executed": true
+  },
+  "retry_count": 0,
+  "returned_model_version": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-cycle-2-primary-observation-v1",
+  "stateless_request": true,
+  "structured_output_valid": true,
+  "tools": []
+}

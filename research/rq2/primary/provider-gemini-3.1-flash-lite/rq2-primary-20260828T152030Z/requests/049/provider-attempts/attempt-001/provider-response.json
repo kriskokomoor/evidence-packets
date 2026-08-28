@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 332131,
+  "latency_seconds": 4.340822200989351,
+  "output_tokens": 675,
+  "provider_response_id": "iaiRapLJGJ31jMcPv7Pw-Qc",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:a167e7c443dee26362b8fd40ae38670ad99cdda8fc7bc9ef35eda450f1b5253c",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity error\\\",\\n    \\\"Dependency configuration error in dbt\\\",\\n    \\\"Airflow operator failure\\\"\\n  ],\\n  \\\"confidence\\\": 0.95,\\n  \\\"diagnosis_text\\\": \\\"The operational failure is due to a data integrity issue detected by a dbt unique test. The dbt model 'unit_01' produced duplicate records (id=1), which triggered a failure in the 'unique_unit_01_id' test that validates column 'id'. This failure subsequently caused the bash operator in the Airflow DAG to exit with return code 1.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt run results show that the model 'unit_01' ran successfully, but the associated unique test failed.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/status\\\",\\n          \\\"quoted_value\\\": \\\"fail\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The failure message indicates one result found, but the test configuration requires zero results.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/message\\\",\\n          \\\"quoted_value\\\": \\\"Got 1 result, configured to fail if != 0\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The Bash command failed with exit code 1 because of the dbt test failure.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/Traceback\\\",\\n          \\\"quoted_value\\\": \\\"airflow.sdk.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The transformation task in the DAG failed because the dbt unique constraint test detected duplicate records in the model output.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"The manifest shows that the model 'unit_01' defines 'id' as a primary key, and a unique test is applied to this column.\\\",\\n      \\\"native_name\\\": \\\"manifest.json\\\",\\n      \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/primary_key/0\\\",\\n      \\\"quoted_value\\\": \\\"id\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"The model definition for 'unit_01' produces duplicate values (1, 1).\\\",\\n      \\\"native_name\\\": \\\"manifest.json\\\",\\n      \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n      \\\"quoted_value\\\": \\\"select 1::integer as id union all select 1::integer as id\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPGa/t2tWjJ5IBMi4YBO6wGO7/nIJ0vkQil9OeaWDXfHT/bTk78D4NkLz5u64v5lY025web3oGJm1Wwj/NsL6kcR8WYmo6A4KP5y4tDX4s83WX2Pp7PuL+ui56OFyzqYRuIAwVeGGRx1rcNg==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 332131,\n    \"candidatesTokenCount\": 675,\n    \"totalTokenCount\": 332806,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 332131\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"iaiRapLJGJ31jMcPv7Pw-Qc\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:26:05 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4285",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

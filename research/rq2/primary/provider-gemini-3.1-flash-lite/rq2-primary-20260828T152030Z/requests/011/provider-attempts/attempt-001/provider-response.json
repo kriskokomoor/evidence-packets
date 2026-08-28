@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 322664,
+  "latency_seconds": 14.923520277021453,
+  "output_tokens": 526,
+  "provider_response_id": "kKeRaubCJKGa9MoPmp_SuAo",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:314b1dbbd629c3369fd88ef33080ec8718bc16f7ef99d80c32848284b4dad373",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity error\\\",\\n    \\\"Dependency configuration failure\\\",\\n    \\\"Missing source data\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The operational condition is a successful execution of an Airflow DAG ('rq1_qualification') which triggered a dbt model build ('unit_01'). The provided logs show that the dbt build was successful (exit code 0), and the transformation task confirmed the successful creation of the sql table model 'operations.unit_01' (SELECT 1).\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The DAG run finished with a success status.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/dag-run.log\\\",\\n          \\\"quoted_value\\\": \\\"state=success\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The Airflow DAG 'rq1_qualification' completed successfully.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt build result indicates success for model 'unit_01'.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/status\\\",\\n          \\\"quoted_value\\\": \\\"success\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt build task completed successfully for 'unit_01'.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"The log file confirms the successful completion of the DAG run.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/dag-run.log\\\",\\n      \\\"quoted_value\\\": \\\"DagRun Finished: dag_id=rq1_qualification, ..., state=success\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"The run results file confirms successful status for the dbt task.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/status\\\",\\n      \\\"quoted_value\\\": \\\"success\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPPlSB+UNm8DgJUWW2YromZ4tqNu0m/9IwPk47UROwJWyO+aaUM+ekAEskaMiWte5ZsPykGVYTy/BXcITnMJS8ft6DC24aKD6jDvA3BzEh5+hIMoPqCtSPCQyegKFlfmkkgo1j4dV45hzaRQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 322664,\n    \"candidatesTokenCount\": 526,\n    \"totalTokenCount\": 323190,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 322664\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"kKeRaubCJKGa9MoPmp_SuAo\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:21:55 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=14850",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

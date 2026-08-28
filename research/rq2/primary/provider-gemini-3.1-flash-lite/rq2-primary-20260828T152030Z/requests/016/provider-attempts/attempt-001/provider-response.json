@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 322680,
+  "latency_seconds": 4.199599693005439,
+  "output_tokens": 621,
+  "provider_response_id": "tqeRatikGe2hjrEPqZuv4AM",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:425012b188a5650dddd9d83a79d4f726fe4311b71b3483762b16a78d13734cf2",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Configuration drift due to deprecated Airflow settings\\\",\\n    \\\"Database connection failure due to misconfigured profiles\\\",\\n    \\\"Incomplete model parsing due to missing manifest\\\"\\n  ],\\n  \\\"confidence\\\": 1,\\n  \\\"diagnosis_text\\\": \\\"The DAG executed successfully, including the task `preflight` and the `transform` task which triggered a dbt build. The dbt logs confirm that the build process performed a full parse, successfully created the SQL table `operations.unit_01` with 2 rows, and marked the overall DAG run as successful.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The DAG run state from the Airflow artifacts\\\",\\n          \\\"native_name\\\": \\\"dag-run-state.json\\\",\\n          \\\"pointer\\\": \\\"/returncode\\\",\\n          \\\"quoted_value\\\": 0,\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The DAG execution completed with a return code of 0, indicating success.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt build result for model unit_01\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/status\\\",\\n          \\\"quoted_value\\\": \\\"success\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt build command succeeded.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The rows affected by the SQL table creation\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/adapter_response/rows_affected\\\",\\n          \\\"quoted_value\\\": 2,\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The SQL table model was successfully created with 2 rows.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Airflow DAG run log showing successful completion\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"DagRun Finished: dag_id=rq1_qualification, ..., state=success\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"dbt run results confirming the successful completion of the unit_01 model\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/status\\\",\\n      \\\"quoted_value\\\": \\\"success\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPlkTXP7EM3c2zx62GiDaquozLymPmNO7g6YewBr+PIs95ckmxDaNPS42vIRsd5DFRUcPfMshOhmZU+FcHbIHS0F27hZlOa8cmRz3CqMPzlO/ram2uDdF9o9Os0AYgeqvHlJ99MOgHKSEPdg==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 322680,\n    \"candidatesTokenCount\": 621,\n    \"totalTokenCount\": 323301,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 322680\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"tqeRatikGe2hjrEPqZuv4AM\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:22:34 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4150",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

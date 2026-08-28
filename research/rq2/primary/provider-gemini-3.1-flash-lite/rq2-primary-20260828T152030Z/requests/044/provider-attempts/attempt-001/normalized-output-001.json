@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Database schema permission issue",
+      "Missing source table definition in dbt project"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model 'unit_01' failed due to a Database Error: 'relation \"operations_source.unit_02\" does not exist'. This indicates that the SQL model is attempting to select from a source or relation that has not been defined, created, or is not accessible within the current search path of the PostgreSQL database.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run error for unit_01",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  relation \"operations_source.unit_02\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model unit_01 failed execution because it references a database relation 'operations_source.unit_02' which does not exist."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "dbt project source definition",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/sources",
+            "quoted_value": "[]",
+            "source": "dbt"
+          }
+        ],
+        "text": "The unit_01 model does not have any declared dbt sources in the manifest."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Bash command exit code for the transformation task",
+        "native_name": "dag-run.log",
+        "pointer": "/2026-08-21T22:07:46.706137Z",
+        "quoted_value": "Command exited with return code 1",
+        "source": "airflow"
+      },
+      {
+        "description": "Database relation check in the target database",
+        "native_name": "runtime-observation.json",
+        "pointer": "/relation_exists",
+        "quoted_value": true,
+        "source": "postgresql"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:0d29ba298d9283e1114fd3f38c54cb2573fbf5f1bac195bb2d91f323f835a2e3",
+  "provider_response_sha256": "sha256:a0e05b9ab4c88869cdf3d6d0a5d5a2843d3f24fe0e27f00f046c44588fc9c013",
+  "semantic_transform": "JSON data-model normalization only"
+}

@@ -1,0 +1,10 @@
+{
+  "finalizer_automatic": false,
+  "instrument_contract_sha256": "sha256:e34543e61d2506ffeb7c91b0e56cf9c359b0bc8d68ae9263e969a39d4fac29a4",
+  "order_sha256": "sha256:4f643f2181893e36b30d585413e774973b8f96180d9c8f0be7db3ed900a2f12b",
+  "requests_planned": 50,
+  "run_id": "rq2-primary-20260828T152030Z",
+  "schema_version": "rq2-cycle-2-primary-execution-v1",
+  "started_at_utc": "2026-08-28T15:20:31.990014+00:00",
+  "status": "RUNNING"
+}

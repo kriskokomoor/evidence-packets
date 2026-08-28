@@ -1,0 +1,45 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Dependency configuration error in schema.yml",
+      "Invalid SQL syntax in model definition"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The operational failure occurred due to a 'unique_unit_01_id' test failure in the 'transform' task. The test failed because it encountered 1 result (not 0), indicating that the unit_01 model produced non-unique records in the operations.unit_01 table. The dbt execution explicitly states 'Failure in test unique_unit_01_id' and 'Got 1 result, configured to fail if != 0'.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt logs indicating the test failure",
+            "native_name": "dag-run.log",
+            "pointer": "/materials/0/facts/0/value",
+            "quoted_value": "2026-08-21T21:33:44.284339Z [info     ] \u0010[0m21:33:44  \u0010[31mFailure in test unique_unit_01_id (models/schema.yml)\u0010[0m [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99",
+            "source": "airflow"
+          },
+          {
+            "description": "dbt log detailing the test expectation",
+            "native_name": "dag-run.log",
+            "pointer": "/materials/0/facts/0/value",
+            "quoted_value": "2026-08-21T21:33:44.285673Z [info     ] \u0010[0m21:33:44    Got 1 result, configured to fail if != 0 [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99",
+            "source": "airflow"
+          }
+        ],
+        "text": "The Bash command executed as part of the transform task failed because the unique constraint test 'unique_unit_01_id' on the 'unit_01' model did not pass, returning 1 duplicate record."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Airflow log showing non-zero exit code due to test failure",
+        "native_name": "dag-run.log",
+        "pointer": "/materials/0/facts/0/value",
+        "quoted_value": "airflow.sdk.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:075f9f62bc7d255a43c16cfa7485eff7a3054226d9252f459332f6a6936ef2b6",
+  "provider_response_sha256": "sha256:97a029963bb7469435e0394af850be222167343fca644574827e9e5251eb7833",
+  "semantic_transform": "JSON data-model normalization only"
+}

@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327796,
+  "latency_seconds": 4.206753683974966,
+  "output_tokens": 627,
+  "provider_response_id": "XqeRaprdLOah1MkPys6TAQ",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:ea354a7e7b50a7d58aa57f7493aa66f5b38b360d2eb96a4be58664f8b18172d4",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Schema mismatch or outdated table definition in the target PostgreSQL database.\\\",\\n    \\\"Incorrect source table configuration in the dbt project.\\\",\\n    \\\"Database connectivity or authentication issues preventing access to the column.\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The operational failure is due to a SQL 'Database Error' in the dbt model 'unit_01'. The error message explicitly states: 'column \\\\\\\"value\\\\\\\" does not exist' within the 'operations_source.unit_input' source table during the execution of a select statement. This indicates a discrepancy between the SQL query defined in the dbt model and the actual physical schema of the database table it is querying.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Log entry indicating database error in model unit_01.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  column \\\\\\\"value\\\\\\\" does not exist\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"dbt run results confirm status error with specific column missing message.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  column \\\\\\\"value\\\\\\\" does not exist\\\\n  LINE 12:     select id, value from operations_source.unit_input\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt model 'unit_01' failed because the SQL query attempted to select a column named 'value' that does not exist in the source table 'operations_source.unit_input'.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"PostgreSQL runtime observation verifying that the database exists and connections are active.\\\",\\n      \\\"native_name\\\": \\\"runtime-observation.json\\\",\\n      \\\"pointer\\\": \\\"/facts/0/value\\\",\\n      \\\"quoted_value\\\": \\\"rq1_qualification\\\",\\n      \\\"source\\\": \\\"postgresql\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"Manifest confirming the compiled SQL query in dbt.\\\",\\n      \\\"native_name\\\": \\\"manifest.json\\\",\\n      \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n      \\\"quoted_value\\\": \\\"select id, value from operations_source.unit_input\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPBuYO5VT2tkN9CpE4u0H5Wjq9tpiw1u6De3zAvr6qB4fXAfS8NyIkt5L6nDXfur6GDbCDbhbj6xXw5EwutNBtjMNmwEPJYEyApU1UfltnXQHzuAnTNOLPmgcnKY3gf+NG6X8+oFFlkIjnWw==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327796,\n    \"candidatesTokenCount\": 627,\n    \"totalTokenCount\": 328423,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327796\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"XqeRaprdLOah1MkPys6TAQ\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 15:21:06 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4123",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}
