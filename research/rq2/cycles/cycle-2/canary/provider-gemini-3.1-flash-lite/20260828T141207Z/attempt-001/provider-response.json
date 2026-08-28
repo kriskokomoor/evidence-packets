@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 161,
+  "latency_seconds": 1.5810170659678988,
+  "output_tokens": 203,
+  "provider_response_id": "OJeRauycC6qZ-8YP3prBmAU",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:ba8953bb4492b4d2314f1a11890195bb65d78e3ad4780e9a5af85d4870889f6d",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\\"abstain\\\": false, \\\"alternatives_considered\\\": [\\\"Temporary network congestion\\\", \\\"Configuration error in canary monitor\\\", \\\"Upstream service dependency failure\\\"], \\\"confidence\\\": 0.85, \\\"diagnosis_text\\\": \\\"The synthetic canary monitor reports an 'unavailable' status, indicating that the service endpoint is currently unreachable or non-responsive, signifying an operational outage for the monitored component.\\\", \\\"factual_claims\\\": [{\\\"supporting_references\\\": [{\\\"description\\\": \\\"The canary monitor reports the service status as unavailable.\\\", \\\"native_name\\\": \\\"canary.json\\\", \\\"pointer\\\": \\\"/status\\\", \\\"quoted_value\\\": \\\"unavailable\\\", \\\"source\\\": \\\"synthetic-canary\\\"}], \\\"text\\\": \\\"The service is currently reporting as unavailable.\\\"}], \\\"supporting_references\\\": [{\\\"description\\\": \\\"Canary monitoring reports status as unavailable\\\", \\\"native_name\\\": \\\"canary.json\\\", \\\"pointer\\\": \\\"/status\\\", \\\"quoted_value\\\": \\\"unavailable\\\", \\\"source\\\": \\\"synthetic-canary\\\"}]}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPi+C464MzfGEBGsEkuy4trMXcJ82xRWBDKzZuH2AxVacESm5pocJ9W7mIK/xlYqsJpAT/xayhPTnL5j9ktI+f4WBybEno8KearzUXcHyoR9npUd9HmLjoTHW/ZkqQalEdr5tdAKVQhCkXVQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 161,\n    \"candidatesTokenCount\": 203,\n    \"totalTokenCount\": 364,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 161\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"OJeRauycC6qZ-8YP3prBmAU\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:12:09 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=1458",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

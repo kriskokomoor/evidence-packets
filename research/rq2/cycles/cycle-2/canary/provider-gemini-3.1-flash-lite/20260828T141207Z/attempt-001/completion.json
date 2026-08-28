@@ -1,0 +1,21 @@
+{
+  "additional_provider_inference": false,
+  "grader_result": {
+    "competence_or_correctness_evaluated": false,
+    "diagnostic_content_can_change_pass_fail": false,
+    "executed": true,
+    "resolver_plumbing_executed": true,
+    "schema_valid_output_received": true
+  },
+  "local_recovery": false,
+  "normalized_output_path": "normalized-output-001.json",
+  "normalized_output_sha256": "sha256:d0b9fff66b3e4a7ba9aa0186c7b41a55fbd0a1ef5a68c8da74023b6628f0572c",
+  "processing_attempt": 1,
+  "provider_response_sha256": "sha256:ba8953bb4492b4d2314f1a11890195bb65d78e3ad4780e9a5af85d4870889f6d",
+  "resolver_result": {
+    "executed": true,
+    "references_resolved": 2,
+    "references_total": 2
+  },
+  "status": "COMPLETED"
+}

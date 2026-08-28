@@ -1,0 +1,35 @@
+{
+  "canary_contract_sha256": "sha256:eb7175e26fa1bb9630bdbec48f0b10be41c470c110f7b135df1992411fd0e0f9",
+  "competence_or_correctness_evaluated": false,
+  "completion": {
+    "additional_provider_inference": false,
+    "grader_result": {
+      "competence_or_correctness_evaluated": false,
+      "diagnostic_content_can_change_pass_fail": false,
+      "executed": true,
+      "resolver_plumbing_executed": true,
+      "schema_valid_output_received": true
+    },
+    "local_recovery": false,
+    "normalized_output_path": "normalized-output-001.json",
+    "normalized_output_sha256": "sha256:d0b9fff66b3e4a7ba9aa0186c7b41a55fbd0a1ef5a68c8da74023b6628f0572c",
+    "processing_attempt": 1,
+    "provider_response_sha256": "sha256:ba8953bb4492b4d2314f1a11890195bb65d78e3ad4780e9a5af85d4870889f6d",
+    "resolver_result": {
+      "executed": true,
+      "references_resolved": 2,
+      "references_total": 2
+    },
+    "status": "COMPLETED"
+  },
+  "experimental_evidence_used": false,
+  "external_inference_authorized": "single frozen synthetic provider canary only",
+  "provider": "google-gemini-generate-content-v1beta",
+  "provider_attempts": 1,
+  "request_payload_sha256": "sha256:e0952001de7d1c73ac3c53ebc40ab8e76f2266a7334f0d6b65f9c8ee93359193",
+  "requested_model": "gemini-3.1-flash-lite",
+  "run_id": "20260828T141207Z",
+  "run_root": "research/rq2/cycles/cycle-2/canary/provider-gemini-3.1-flash-lite/20260828T141207Z",
+  "schema_version": "rq2-cycle-2-provider-canary-result-v1",
+  "status": "PASS"
+}

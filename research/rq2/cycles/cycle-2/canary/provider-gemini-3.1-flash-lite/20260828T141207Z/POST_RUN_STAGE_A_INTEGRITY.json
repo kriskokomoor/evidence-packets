@@ -1,0 +1,46 @@
+{
+  "audit_trail": {
+    "file_count_excluding_this_validation": 12,
+    "tree_sha256": "sha256:50d0d7366d0e99dac53644e54e9e4776f4b78eba7b33a742f0946f47304ac717"
+  },
+  "canary": {
+    "attempts": 1,
+    "contract_sha256": "sha256:eb7175e26fa1bb9630bdbec48f0b10be41c470c110f7b135df1992411fd0e0f9",
+    "experimental_evidence_used": false,
+    "normalized_output_sha256": "sha256:d0b9fff66b3e4a7ba9aa0186c7b41a55fbd0a1ef5a68c8da74023b6628f0572c",
+    "provider_response_sha256": "sha256:ba8953bb4492b4d2314f1a11890195bb65d78e3ad4780e9a5af85d4870889f6d",
+    "retry_executed": false,
+    "state_sequence": [
+      "PREPARED",
+      "SUBMISSION_ATTEMPTED",
+      "RESPONSE_RECEIVED",
+      "RESPONSE_PERSISTED",
+      "LOCAL_PROCESSING",
+      "COMPLETE"
+    ],
+    "status": "PASS"
+  },
+  "checks": {
+    "all_41_frozen_component_hashes_match": true,
+    "content_commit_matches": true,
+    "external_inference_limited_to_frozen_synthetic_canary": true,
+    "freeze_attestation_commit_matches": true,
+    "normalized_output_schema_valid": true,
+    "provider_response_hash_verified": true,
+    "rc1_integrity_passed": true,
+    "response_identifiers_and_metadata_persisted": true,
+    "retry_not_executed": true,
+    "stage_a_scientific_semantic_diff": 0
+  },
+  "content_commit": "94c582209b40f2d8917261b74d32ea81a43186bf",
+  "freeze_attestation_commit": "800d2c55f2e5e0fd759b9322abf4b004700f5e50",
+  "rc1": {
+    "attested_components_matching": 25,
+    "attested_components_required": 25,
+    "semantic_drift": false,
+    "status": "PASS"
+  },
+  "schema_version": "rq2-cycle-2-post-canary-stage-a-integrity-v1",
+  "status": "PASS",
+  "validated_at_utc": "2026-08-28T14:12:40Z"
+}

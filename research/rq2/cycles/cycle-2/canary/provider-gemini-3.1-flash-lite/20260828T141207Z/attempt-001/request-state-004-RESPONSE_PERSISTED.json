@@ -1,0 +1,14 @@
+{
+  "attempt_number": 1,
+  "attempt_uuid": "0551744f-ba82-448e-83bf-aadd0fd5b754",
+  "event_id": "rq2-cycle-2-frozen-synthetic-provider-canary",
+  "execution_classification": "DEFINITELY_EXECUTED_OR_RESPONSE_RECEIVED",
+  "immutable": true,
+  "recorded_at_utc": "2026-08-28T14:12:09.543287+00:00",
+  "request_payload_sha256": "sha256:e0952001de7d1c73ac3c53ebc40ab8e76f2266a7334f0d6b65f9c8ee93359193",
+  "requested_model": "gemini-3.1-flash-lite",
+  "requested_provider": "google-gemini-generate-content-v1beta",
+  "response_body_sha256": "sha256:ba8953bb4492b4d2314f1a11890195bb65d78e3ad4780e9a5af85d4870889f6d",
+  "schema_version": "rq2-provider-attempt-state-v1",
+  "state": "RESPONSE_PERSISTED"
+}
