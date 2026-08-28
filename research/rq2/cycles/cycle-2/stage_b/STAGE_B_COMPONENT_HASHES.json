@@ -1,0 +1,529 @@
+{
+  "component_count": 104,
+  "components": [
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq2/README.md",
+      "sha256": "9cb9e5867a7a30a42a867e1448f43e2bcb86f81871f3e222086df050a8d71def"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq2/DESIGN.md",
+      "sha256": "eeb557b25e08e9aaabc0a40c53fa980903413b1a77147d486998c81dd89d5ba8"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq2/EVIDENCE_DURABILITY_MATRIX.md",
+      "sha256": "a91d53dbacada6b29993d20cf8c2fe6fb128a3fe50025a1ff5f936cfb066fd69"
+    },
+    {
+      "classification": "inherited Stage-A review/provenance",
+      "path": "research/rq2/ADVERSARIAL_REVIEW.md",
+      "sha256": "aff114720f582fb367ae55a396b640400ef0a164157026a07dd507b469a1b465"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq2/FREEZE_CANDIDATE_DRAFT.md",
+      "sha256": "85c8ce8ec208b7d004e1c6af388e323ade1ec6e3796ddea8c6dbae8e8e745b62"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq2/RESULT_FINALIZER_SPEC.md",
+      "sha256": "7f40c1afbc67d2af6ede67457f4e89e0357be485806ac49eef8048d49f70718a"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq2/freeze_candidate/DBT_EVENT_MANIFEST.json",
+      "sha256": "3460543527ecb2e47afe2cf8ad3e9f62e932ca499467e17243fc193498fdc0fc"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq2/fixture_validation/SUMMARY.md",
+      "sha256": "03fb8971ee545d834c4b8197256a44f6f3b422a40d9b2497688708c56dc38886"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq2/fixture_validation/VALIDATION_SET.json",
+      "sha256": "b1a269745257548aa15ddaa93f8ae646d75a6b481da2aaa9f279e9ca5fc0f515"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq2/fixture_validation/dbt-replacement-01.json",
+      "sha256": "34e2392d70c66969a04149ca436d47ce09f7909c51c2742f7dd8a1aef162d908"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq2/fixture_validation/dbt-replacement-02.json",
+      "sha256": "119c025ac8ede1c8335d9e0560def851ed0e9919a0d499ba916026928a42bb0c"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq2/fixture_validation/unit-01-sql-drift-01.json",
+      "sha256": "c7d75caad1ec0569fef1f397fc492c0ab2643b97824c03103b6bb98038a77b94"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq2/fixture_validation/unit-01-sql-drift-02.json",
+      "sha256": "3bffcc57036b4c8b081d1faa130f1db4ef04aad37167dc5e72b721e1b3ec8535"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "src/evidence_packets/rq2/event_manifest.py",
+      "sha256": "5e4fe078f4c52926fd668e443385d4f0fb6806da727a6fbf72ad1d0da28423cf"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "src/evidence_packets/rq2/fixture_validation.py",
+      "sha256": "127d946672e61ee2695795f90d225421359816c8229655e3aab7bb0168b85c70"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "src/evidence_packets/rq2/finalize_primary.py",
+      "sha256": "e8bbfc010c88e199724565c599525be771679df53461af857e5636e7c9d4c8b8"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "tests/unit/test_rq2_event_manifest.py",
+      "sha256": "1c529144ff327957c996eaac1db9b7413832e6b9d04f7bef7eafd0e86c7f7305"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "tests/unit/test_rq2_fixture_validation.py",
+      "sha256": "75eae114ee47d75b1485eee6a8fb4172690ca6c573e6e5668b4efc7463151ff8"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "tests/unit/test_rq2_primary_finalizer.py",
+      "sha256": "f16dc78fe4931f9901abfd5099c2e04b2deca8a60d1023136de353fe3fdc1277"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "src/evidence_packets/rq1/presentations.py",
+      "sha256": "86a35d3fe4a2ca3eb000aeb5d0b111504dee3aa337b09faadaadb346cf76dd44"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "src/evidence_packets/rq1/diagnosis.py",
+      "sha256": "583ba7ccc78a016e00bb7b2f29f01301f28c08735a0f3b88dc7d2ef571351e8d"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "src/evidence_packets/rq1/grading.py",
+      "sha256": "0be2a41fdc5a407ee0e28b661c06ea5296324e34aa964bde1c4cde97e3ec5e5c"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq1/study/STUDY_PLAN.json",
+      "sha256": "c0fb71e358841c52e84601498869465f49b7bd730ae79aaa7a226d4fc88d14ce"
+    },
+    {
+      "classification": "inherited Stage-A inherited scientific semantics",
+      "path": "research/rq1/freeze_candidate/FREEZE_CANDIDATE.json",
+      "sha256": "458e45d6b69e2ed6285d5bbf59b7e2898c59ab9355c05bc4ad9f51f40cfbde6c"
+    },
+    {
+      "classification": "inherited Stage-A review/provenance",
+      "path": "research/rq2/INDEPENDENT_REVIEW.md",
+      "sha256": "106d4bd308484c2cff5aeaf4dff74f815527fa18f09cad433c948ea5dec46fbf"
+    },
+    {
+      "classification": "inherited Stage-A review/provenance",
+      "path": "research/rq2/INDEPENDENT_CLOSURE_REVIEW.md",
+      "sha256": "41da8e03dd2262d889e3f43107a246ed4aee31f1285dee1ee9ec2c6c76e7b347"
+    },
+    {
+      "classification": "inherited Stage-A review/provenance",
+      "path": "research/rq2/freeze/STAGE_A_FREEZE_RECORD.json",
+      "sha256": "25a8583d09ecd0f06a7650f332a533fc2542d31f225414a1d2077ee24d71df3e"
+    },
+    {
+      "classification": "inherited Stage-A review/provenance",
+      "path": "research/rq2/freeze/STAGE_A_COMPONENT_HASHES.json",
+      "sha256": "9cd4a1d42d59238f194e41162a8d1b6446c572f89b3342e5371f6168ffe9faca"
+    },
+    {
+      "classification": "inherited Stage-A review/provenance",
+      "path": "research/rq2/cycles/cycle-1/CYCLE_CLOSURE_RECORD.json",
+      "sha256": "4cee0060af3fd8684bad4b132e22567240e346e18b63dd771a6dd099e9b61500"
+    },
+    {
+      "classification": "inherited Stage-A cycle-2 apparatus semantics",
+      "path": "research/rq2/cycles/cycle-2/CANDIDATE_VALIDATION.json",
+      "sha256": "44dd9c768849e0244a4a38b576720e84c46bb3dddf24bbfcc0a65f19e99691db"
+    },
+    {
+      "classification": "inherited Stage-A cycle-2 apparatus semantics",
+      "path": "research/rq2/cycles/cycle-2/CHANGE_CLASSIFICATION.json",
+      "sha256": "b2c1359c099c510d4a272be4ee3384648c8669d508e2e9d0b0d8ece5bfb3db5b"
+    },
+    {
+      "classification": "inherited Stage-A cycle-2 apparatus semantics",
+      "path": "research/rq2/cycles/cycle-2/COMPONENT_HASHES.json",
+      "sha256": "eb3912c47bb7927345520154c7d58977bcc8f3166c2c92d03b749e562e534eb5"
+    },
+    {
+      "classification": "inherited Stage-A review/provenance",
+      "path": "research/rq2/cycles/cycle-2/INDEPENDENT_APPARATUS_REVIEW.md",
+      "sha256": "4036a80818054df8aae1653c149701df249034b287b3817728852d653d72d162"
+    },
+    {
+      "classification": "inherited Stage-A review/provenance",
+      "path": "research/rq2/cycles/cycle-2/INDEPENDENT_FINDING_A_CLOSURE.md",
+      "sha256": "0e87c5fb9a41df3dd21827f12ab0f1807541e9e80605e1ff214a2402fd717716"
+    },
+    {
+      "classification": "inherited Stage-A cycle-2 apparatus semantics",
+      "path": "research/rq2/cycles/cycle-2/PROVIDER_CANARY_CONTRACT.json",
+      "sha256": "eb7175e26fa1bb9630bdbec48f0b10be41c470c110f7b135df1992411fd0e0f9"
+    },
+    {
+      "classification": "inherited Stage-A cycle-2 apparatus semantics",
+      "path": "research/rq2/cycles/cycle-2/PROVIDER_RESPONSE_RECOVERY_RULE.md",
+      "sha256": "7610ee663ff145af651abb28d0b479bf2c57511b2526d42eb54bafdc9664953a"
+    },
+    {
+      "classification": "inherited Stage-A cycle-2 apparatus semantics",
+      "path": "research/rq2/cycles/cycle-2/STAGE_A_REPLACEMENT_CANDIDATE.md",
+      "sha256": "5f349fed026addea60adf69f14e1230250c1d76cd1c886262ecc0c3db9b44399"
+    },
+    {
+      "classification": "inherited Stage-A cycle-2 apparatus semantics",
+      "path": "src/evidence_packets/rq2/qualification_apparatus.py",
+      "sha256": "8e47920687626cefcee861569d132b97933f865ea8d238059f48701aea8262cd"
+    },
+    {
+      "classification": "inherited Stage-A cycle-2 apparatus semantics",
+      "path": "tests/unit/test_rq2_qualification_apparatus.py",
+      "sha256": "5a0cfeb5e7508bb00bb47189904bf3732b4afde8804534e4d200a22bc4d1fb19"
+    },
+    {
+      "classification": "inherited Stage-A freeze/attestation artifacts",
+      "path": "research/rq2/cycles/cycle-2/freeze/STAGE_A_BOUNDARY.md",
+      "sha256": "9073dd18f8f04fa2c4ea666cd1378ae06a59bf338b2cebaa5944e7b11a5f7232"
+    },
+    {
+      "classification": "inherited Stage-A freeze/attestation artifacts",
+      "path": "research/rq2/cycles/cycle-2/freeze/git-state.json",
+      "sha256": "b0b0e9fcd23c424df9f4a9ca2504775bffd6cd5aebc24bc3e478249c7c69a821"
+    },
+    {
+      "classification": "gate evidence/provenance",
+      "path": "research/rq2/cycles/cycle-2/canary/provider-gemini-3.1-flash-lite/20260828T141207Z/CANARY_RESULT.json",
+      "sha256": "8af505320d592e874be940f2df368db65eda8f4f57b4162af0697db3ff97f560"
+    },
+    {
+      "classification": "gate evidence/provenance",
+      "path": "research/rq2/cycles/cycle-2/canary/provider-gemini-3.1-flash-lite/20260828T141207Z/POST_RUN_STAGE_A_INTEGRITY.json",
+      "sha256": "8eb0a5a1603ce55b94022e7c98fd99fe1d58363d1bf08d2af55e9509a9bb3879"
+    },
+    {
+      "classification": "gate evidence/provenance",
+      "path": "research/rq2/cycles/cycle-2/qualification/provider-gemini-3.1-flash-lite/20260828T141650Z/PRE_RUN_STAGE_A_INTEGRITY.json",
+      "sha256": "0f48ccaf87ddbbca4f7a024c7d6da633aba1b19aeecb991be2c3868b1e4df1f8"
+    },
+    {
+      "classification": "gate evidence/provenance",
+      "path": "research/rq2/cycles/cycle-2/qualification/provider-gemini-3.1-flash-lite/20260828T141650Z/EXECUTION_PROVENANCE.json",
+      "sha256": "f77c3c319412683e2b3001bfa6a4f6aa15e55283fbde3ede9b998a18123414f0"
+    },
+    {
+      "classification": "gate evidence/provenance",
+      "path": "research/rq2/cycles/cycle-2/qualification/provider-gemini-3.1-flash-lite/20260828T141650Z/QUALIFICATION_RECORD.json",
+      "sha256": "fc0e787d6b1aee3adc759b0f7148876ebd0eb62505e14ba143baccc2969952df"
+    },
+    {
+      "classification": "gate evidence/provenance",
+      "path": "research/rq2/cycles/cycle-2/qualification/provider-gemini-3.1-flash-lite/20260828T141650Z/QUALIFICATION_RESULT.json",
+      "sha256": "d98fcdc82c1662ef0a8fd7ee2f20a7aab776642260563112e4b36c149b2b57ea"
+    },
+    {
+      "classification": "gate evidence/provenance",
+      "path": "research/rq2/cycles/cycle-2/qualification/provider-gemini-3.1-flash-lite/20260828T141650Z/POST_RUN_STAGE_A_INTEGRITY.json",
+      "sha256": "0770d5aca397eb5aad0ea4a9e152eb05bdf1512a17df3717070f6866db0f78b8"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/STAGE_B_INSTRUMENT_CONTRACT.json",
+      "sha256": "e079195ec9a0ce836fd80a02d53ff54d822a3c4b9d12d057c33598930c2581a0"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/PRIMARY_EXECUTION_MANIFEST.json",
+      "sha256": "8cba1d120d74f140fe273184ea598c162d2e16a5c8886b56c238e1749153c88a"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/PRIMARY_RANDOMIZED_ORDER.json",
+      "sha256": "f3ec163065f461885913fdf2ddf61f4b08ea2342ded2353658ab0abb99897827"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/STAGE_B_CONTENT_VALIDATION.json",
+      "sha256": "188edf650f0bd4a72ed25139438ce7c8eac175269702839161212d5b42d7d745"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/001-durable-t0.json",
+      "sha256": "1a835322bedc90474925e78ae56f10ea386f5a34beaf5537424ea6ccd3f6b70f"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/001-reconstruction-tn.json",
+      "sha256": "31dab995b89d457c279a44fa9ba81a4397398f3bbee9ef9e8e841c8fecd0fd66"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/002-durable-t0.json",
+      "sha256": "3090f2817c53a0cb1bd67d7dbb62d91574d93353e1081d806980d407360360b6"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/002-reconstruction-tn.json",
+      "sha256": "fcca9dbe2bcea31b2c52ff7f0fda74485071e35af7250ed1cc083ef43cc44550"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/003-durable-t0.json",
+      "sha256": "eb91913a6967480ac0438239d6638fe01eff5677926a197ddc241457874197f0"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/003-reconstruction-tn.json",
+      "sha256": "19d25571c98edebddb70f08358e0f6a13aaa212085c04baa4aa2cdbc29532461"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/004-durable-t0.json",
+      "sha256": "5a028cfeabbb30ec9f5e337c5de26e0622a2ce640585d53aed8ccff3c667111f"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/004-reconstruction-tn.json",
+      "sha256": "e546ad6c05d1ed91b6dbe52b6ac7348d868f2e9dde00da607de80f1dbd957df5"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/005-durable-t0.json",
+      "sha256": "a0bb0cb87a1a0ceb05d52b1e9ec3eea278aec00112b4f4d20cd089a71688f832"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/005-reconstruction-tn.json",
+      "sha256": "8228b02da3ce8e99b4bd0bf59da1d7ad4d6a5ec03ed284790fd950bca3d25555"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/006-durable-t0.json",
+      "sha256": "d4a930a5395724a4a83797c1dc280d67821cb0daa7e97b1aae663ee367136f29"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/006-reconstruction-tn.json",
+      "sha256": "6e7689c9ead9f667d12146d16014a7cfd993eabff79c15ade3a23630835b54c9"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/007-durable-t0.json",
+      "sha256": "7840cc5abb80fb816915cc538190eb55afcfaf163f61e33270acbc7e2fa7fdd0"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/007-reconstruction-tn.json",
+      "sha256": "ca3f3ab0e176f22cbfa8df99c13c0862c0f8c0dc507e3bdb404c0d9ec5e5c5d0"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/008-durable-t0.json",
+      "sha256": "d4d24a67b89cdf7ad80d4c2d58d77a410442be47c3bd59961b19408c1b8a501f"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/008-reconstruction-tn.json",
+      "sha256": "718f7bffac6688d824445b728b4882596e077be3a4668b146750913575adaf48"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/009-durable-t0.json",
+      "sha256": "b748806a3089149b2212eab0799854906520e44428c37aca9471abb7b623aa08"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/009-reconstruction-tn.json",
+      "sha256": "684222d8b05eb781173b9bdbaaebb7bc983303afaaf1256beb60d7097e095757"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/010-durable-t0.json",
+      "sha256": "8bd0b83c51db8d73ab069769bfe1a2e54773c8b3da94ee28eaae4491b9d18ab4"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/010-reconstruction-tn.json",
+      "sha256": "5b4d72b482addb4a257035e553085a04d5d10ea39be33189a28862bc8f5303f4"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/011-durable-t0.json",
+      "sha256": "3a8a716ae403353cf386ebaa1e5becb0ada956a8910f7c27f6c2d40b57066c6b"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/011-reconstruction-tn.json",
+      "sha256": "301e1d27c052c5f0ffe4dfa67ba5d3c7382c8b0993767a8f54b09758fc03387b"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/012-durable-t0.json",
+      "sha256": "89df1882fb195ab56c7eecdda1ab340ad07d756d6db57d526eadafb29991dee6"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/012-reconstruction-tn.json",
+      "sha256": "2b1305a59095bed5f57da3bf957ca99ef591c2e051e477e3833e66602cfa3a97"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/013-durable-t0.json",
+      "sha256": "ab0b90e37c3a87ae75ce5312e1c5f7e136c40c96ab4defee46bd0c2ed3aedd23"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/013-reconstruction-tn.json",
+      "sha256": "6ef8f2eaaeefd0b1919eaae0aad2deb6c4be533c9d28f039595f4311ed83a2d8"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/014-durable-t0.json",
+      "sha256": "4c6ea4d8fa2d189796bb31d6f0ca02576a4d7e2b0db1697fa8613de5b30ba4cd"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/014-reconstruction-tn.json",
+      "sha256": "fbc50c25d70754156c111fd9000b703764cfc54938fdc7f4654f7f9de9735057"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/015-durable-t0.json",
+      "sha256": "2473caff7a15827f2a5827f859c89995add5cb6499896ed131eb772751a228e0"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/015-reconstruction-tn.json",
+      "sha256": "e16decfd0e96c4d4d30f21d4adc8b59cdf3b75d244b72c2aac5135efb561d490"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/016-durable-t0.json",
+      "sha256": "1b59b02923b6051795022267670723bed8dec5264f3c32754008d15cc6d2143f"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/016-reconstruction-tn.json",
+      "sha256": "a9d1470a1db31abb8b3c6d70472160875f45f0cf188b39e03de1183fad6597ef"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/017-durable-t0.json",
+      "sha256": "8ec33a3afcdd6115ba85591d45ea1886ab1efd3ff6c36d2a6f16bdd0a05bc39b"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/017-reconstruction-tn.json",
+      "sha256": "3bb692e9092632ac42dde8b5dfa626892d6936e5088f45f594a086e6a1732841"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/018-durable-t0.json",
+      "sha256": "0b047379d312c8be7219f33148703eda18172cac23ce176dd1a086a2559efae1"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/018-reconstruction-tn.json",
+      "sha256": "d98316a42de009463333a53a28a331c936da9cbd186757e357e2019a00ea0630"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/019-durable-t0.json",
+      "sha256": "5914a85a8e4aecdf2e81379c0f1ed28286ca6d03b2bd0907b67382bca8bf20aa"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/019-reconstruction-tn.json",
+      "sha256": "1893779bb85a46811d33415b2972767a04e4ce1e93ba1ea484d06719276ee6fb"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/020-durable-t0.json",
+      "sha256": "ba4085439312cbb54f4a8dce6024ec19f5bd376570d5fe6f7d28e84fe3a26890"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/020-reconstruction-tn.json",
+      "sha256": "1408184221f0603494739f1f70ebf7db250f5ef11020e35fed2c49c5b61f4570"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/021-durable-t0.json",
+      "sha256": "f994db3e6c612efda59f57f71fc66c9d67e44c2d8e29b10c6af21277019f28f3"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/021-reconstruction-tn.json",
+      "sha256": "ad9817ff56ca3a579a2964d0c294c87fc0a6d3304c03b5af9070727e0ce6392f"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/022-durable-t0.json",
+      "sha256": "cff4793bb2f76557064c82259d4b9c81a5c2f46b6eef485ae0f3b294c4cfcf2d"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/022-reconstruction-tn.json",
+      "sha256": "ef374b487ff5a37e2a49973d738cf48087b60d0dc8655ca0da19083b3b3885fc"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/023-durable-t0.json",
+      "sha256": "f4348e1bd16b04d3b6a5008949bb5a708eed58a8af047c9c0baabd547f1c1126"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/023-reconstruction-tn.json",
+      "sha256": "2e1502baf234b2bd2058949c228abad6a295c3e3316d4728bbaaa5fc29a82b2e"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/024-durable-t0.json",
+      "sha256": "e8af0e70460e9dd7a9bd010a07f233eabe34addf7092af7b7155993878728413"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/024-reconstruction-tn.json",
+      "sha256": "190cd04abc019afcc76c2001df8b753544b30934b0460bfad3ce36102ba6d1a1"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/025-durable-t0.json",
+      "sha256": "3ad51de541588a00bc5a43388d0470de60490a9295f09d67d4d61d8b2ec10d84"
+    },
+    {
+      "classification": "Stage-B instrument content",
+      "path": "research/rq2/cycles/cycle-2/stage_b/presentations/025-reconstruction-tn.json",
+      "sha256": "3ccfc784fbe9a1d820636f0779c1bb6ab43d2fde56143b181e83e75c2ca0516c"
+    },
+    {
+      "classification": "freeze/attestation artifact",
+      "path": "research/rq2/cycles/cycle-2/stage_b/STAGE_B_BOUNDARY.md",
+      "sha256": "ef8a0d7250a8075d6fbc4bb4577ab6df4e062fe0c645ae60ae19c882d2046b2c"
+    },
+    {
+      "classification": "freeze/attestation artifact",
+      "path": "research/rq2/cycles/cycle-2/stage_b/git-state.json",
+      "sha256": "98a695ec7b2421d8f64e795c5fc16eddfe8d18fc613a07ecbb7d44e549e0ba37"
+    }
+  ],
+  "hash_algorithm": "sha256-file-bytes-v1",
+  "schema_version": "rq2-cycle-2-stage-b-component-hashes-v1",
+  "scientific_semantic_diff": 0,
+  "stage_b_content_commit": "18fbe216fd48b1bd66a41d92e2e89ccbebd8d812"
+}

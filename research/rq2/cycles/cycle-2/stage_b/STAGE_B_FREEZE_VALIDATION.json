@@ -1,0 +1,52 @@
+{
+  "checks": {
+    "all_104_component_hashes_match": true,
+    "all_25_durable_presentations_equal_frozen_t0": true,
+    "all_25_reconstructions_are_deterministic": true,
+    "all_25_treatments_change_only_coherent_dbt_bundle": true,
+    "all_50_presentations_hash_match": true,
+    "canary_pass_and_synthetic_only": true,
+    "content_commit_exists": true,
+    "event_manifest_regeneration_byte_identical": true,
+    "external_inference_not_executed": true,
+    "finalizer_identity_matches": true,
+    "freeze_attestation_expected_parent_is_content_commit": true,
+    "instrument_contract_self_hash_matches": true,
+    "primary_order_has_50_unique_requests": true,
+    "qualification_audit_tree_matches": true,
+    "qualification_gate_only_no_adaptation": true,
+    "qualification_pass_25_requests_zero_retries": true,
+    "rc1_integrity_passed": true,
+    "scientific_semantic_diff_is_zero": true,
+    "stage_a_components_match_41_of_41": true,
+    "tests_passed": true
+  },
+  "component_inventory": {
+    "components_matching": 104,
+    "components_required": 104,
+    "path": "research/rq2/cycles/cycle-2/stage_b/STAGE_B_COMPONENT_HASHES.json",
+    "sha256": "576a08208b9b930cefb020017b184c9d2d1988301fcc9733bdf4360d098fc137"
+  },
+  "content_commit": "18fbe216fd48b1bd66a41d92e2e89ccbebd8d812",
+  "expected_attestation_parent": "18fbe216fd48b1bd66a41d92e2e89ccbebd8d812",
+  "instrument_contract_sha256": "sha256:e34543e61d2506ffeb7c91b0e56cf9c359b0bc8d68ae9263e969a39d4fac29a4",
+  "order_sha256": "sha256:4f643f2181893e36b30d585413e774973b8f96180d9c8f0be7db3ed900a2f12b",
+  "qualification_audit_tree_sha256": "sha256:4be07c439da4c687dd85283e67b98222457f54e9a74146cac24b20206b77b9e9",
+  "rc1": {
+    "attested_components_matching": 25,
+    "attested_components_required": 25,
+    "semantic_drift": false,
+    "status": "PASS"
+  },
+  "schema_version": "rq2-cycle-2-stage-b-freeze-validation-v1",
+  "scientific_semantic_diff": 0,
+  "status": "PASS",
+  "tests": {
+    "apparatus": "17 passed",
+    "full_unit_suite": "206 passed",
+    "rq2_scoped_ruff": "PASS",
+    "rq2_targeted": "59 passed",
+    "stage_b_content_validation": "PASS"
+  },
+  "validated_at_utc": "2026-08-28T14:33:19Z"
+}

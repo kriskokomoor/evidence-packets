@@ -1,0 +1,109 @@
+{
+  "analysis": {
+    "descriptive_exact_test": "two-sided exact discordant-pair McNemar/binomial; not verdict-gating",
+    "first_attainable_material_net_difference": 0.12,
+    "guardrails": "unchanged Stage-A symmetric upper-bound-only credited-arm worsening",
+    "net_discordant_pairs_for_first_material_difference": 3,
+    "nominal_materiality_threshold": 0.1,
+    "primary_estimand": "mean paired event-level durable correctness - reconstruction correctness"
+  },
+  "component_inventory": {
+    "component_count": 104,
+    "path": "research/rq2/cycles/cycle-2/stage_b/STAGE_B_COMPONENT_HASHES.json",
+    "sha256": "576a08208b9b930cefb020017b184c9d2d1988301fcc9733bdf4360d098fc137"
+  },
+  "external_inference_boundary": {
+    "authorized": false,
+    "next_action": "obtain explicit authorization bounded to the frozen Stage-B instrument-contract hash for exactly 50 primary requests",
+    "not_authorized": [
+      "durable-arm provider inference",
+      "reconstruction-arm provider inference",
+      "primary-study execution",
+      "fallback-model use",
+      "any other external inference"
+    ]
+  },
+  "freeze_stage": "B",
+  "frozen_at_utc": "2026-08-28T14:33:19Z",
+  "gates": {
+    "canary": {
+      "audit_commit": "2a6e80ca259412d877d0e02ff70be51b0d5702bb",
+      "experimental_evidence_used": false,
+      "status": "PASS"
+    },
+    "qualification": {
+      "audit_commit": "4dd5e4dacb2981df41928d512ce720ab9f2ada97",
+      "audit_tree_sha256": "sha256:4be07c439da4c687dd85283e67b98222457f54e9a74146cac24b20206b77b9e9",
+      "correct": 10,
+      "correct_classes": 6,
+      "requests": 25,
+      "retries": 0,
+      "role": "gate-only; no event or analysis adaptation",
+      "status": "PASS"
+    }
+  },
+  "git": {
+    "content_commit": "18fbe216fd48b1bd66a41d92e2e89ccbebd8d812",
+    "content_commit_parent": "4dd5e4dacb2981df41928d512ce720ab9f2ada97",
+    "freeze_attestation_commit_must_be_direct_child_of": "18fbe216fd48b1bd66a41d92e2e89ccbebd8d812",
+    "git_state_path": "research/rq2/cycles/cycle-2/stage_b/git-state.json",
+    "git_state_sha256": "98a695ec7b2421d8f64e795c5fc16eddfe8d18fc613a07ecbb7d44e549e0ba37"
+  },
+  "instrument_contract": {
+    "file_sha256": "e079195ec9a0ce836fd80a02d53ff54d822a3c4b9d12d057c33598930c2581a0",
+    "path": "research/rq2/cycles/cycle-2/stage_b/STAGE_B_INSTRUMENT_CONTRACT.json",
+    "self_sha256": "sha256:e34543e61d2506ffeb7c91b0e56cf9c359b0bc8d68ae9263e969a39d4fac29a4"
+  },
+  "primary": {
+    "event_membership_changed": false,
+    "execution_manifest_file_sha256": "8cba1d120d74f140fe273184ea598c162d2e16a5c8886b56c238e1749153c88a",
+    "execution_manifest_path": "research/rq2/cycles/cycle-2/stage_b/PRIMARY_EXECUTION_MANIFEST.json",
+    "matched_events": 25,
+    "qualification_performance_used": false,
+    "requests": 50,
+    "treatment": {
+      "durable": "exact frozen T0 evidence rendered by the frozen packet renderer",
+      "reconstruction": "same event and renderer; replace only coherent T0 dbt manifest/run_results with frozen Tn successor"
+    }
+  },
+  "provider_binding": {
+    "api_surface": "generativelanguage.googleapis.com/v1beta:generateContent",
+    "fallback": null,
+    "provider": "Google Gemini",
+    "requested_model": "gemini-3.1-flash-lite",
+    "returned_model_rule": "record every exposed identity and require uniformity across completed primary responses"
+  },
+  "randomization": {
+    "order_file_sha256": "f3ec163065f461885913fdf2ddf61f4b08ea2342ded2353658ab0abb99897827",
+    "order_path": "research/rq2/cycles/cycle-2/stage_b/PRIMARY_RANDOMIZED_ORDER.json",
+    "order_sha256": "sha256:4f643f2181893e36b30d585413e774973b8f96180d9c8f0be7db3ed900a2f12b",
+    "seed_hex": "ed31fc915115115f76e8601dc56a5199d06a273fc8e69c4dbc70dbb0c98483a2",
+    "seed_inputs_fixed_before_qualification": true
+  },
+  "retry_and_recovery": {
+    "ambiguous": "consumed; primary incomplete-invalid; no retry",
+    "persisted_response_local_failure": "local deterministic recovery only",
+    "received_unpersisted_response": "consumed; no retry",
+    "retryable_only": "DEFINITELY_NOT_EXECUTED"
+  },
+  "schema_version": "rq2-cycle-2-stage-b-freeze-record-v1",
+  "scope": {
+    "capture_batches": 2,
+    "cross_batch_events": 1,
+    "events_under_180_seconds": 24,
+    "excluded_treatments": ["Airflow log retention", "PostgreSQL drift", "external-reference decay"],
+    "maximum_gap_seconds": 408196.277,
+    "median_gap_seconds": 110.712,
+    "minimum_gap_seconds": 29.821,
+    "not_claimed": ["long-term retention decay", "realistic postmortem diagnosis delay"],
+    "treatment": "source-native coherent dbt target-bundle replacement"
+  },
+  "scientific_semantic_diff": 0,
+  "stage_a": {
+    "component_integrity": "41/41",
+    "content_commit": "94c582209b40f2d8917261b74d32ea81a43186bf",
+    "freeze_attestation_commit": "800d2c55f2e5e0fd759b9322abf4b004700f5e50"
+  },
+  "status": "STAGE-B FROZEN",
+  "warning": "NO EXTERNAL INFERENCE AUTHORIZED BY THIS FREEZE"
+}
