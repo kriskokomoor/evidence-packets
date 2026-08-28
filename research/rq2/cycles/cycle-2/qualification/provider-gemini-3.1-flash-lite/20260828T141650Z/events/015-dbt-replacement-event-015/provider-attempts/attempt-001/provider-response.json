@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 326861,
+  "latency_seconds": 3.8761398100177757,
+  "output_tokens": 711,
+  "provider_response_id": "spiRasXNK7i3_uMPiNWMyQM",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:b38e83d8a2c62bd8cafdefe976413818bb0d8c882a0d56df5e807536544d7e8e",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Permanent configuration error in dbt project\\\",\\n    \\\"Resource exhaustion in PostgreSQL during initial execution\\\",\\n    \\\"Dependency conflict in Python environment\\\"\\n  ],\\n  \\\"confidence\\\": 0.95,\\n  \\\"diagnosis_text\\\": \\\"The transformation task 'transform' initially failed with a database error triggered by a PL/pgSQL function call 'operations_source.unit_retry()'. This function explicitly raised an error, indicating a transient execution failure condition designed to be retried. The subsequent retry of the task succeeded, resulting in the successful creation of the model 'unit_01'.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Log indicates the database error was explicitly raised by the PostgreSQL function.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/materials/0/facts/0\\\",\\n          \\\"quoted_value\\\": \\\"CONTEXT:  PL/pgSQL function operations_source.unit_retry() line 1 at RAISE\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The failure in the first attempt was caused by a deliberate RAISE statement inside the PL/pgSQL function 'unit_retry'.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Task status changed to up_for_retry.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/materials/0/facts/0\\\",\\n          \\\"quoted_value\\\": \\\"new_state=up_for_retry rows_affected=1 ti_id=01a03eb9-f087-7089-a170-48b9d878974b\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The task was correctly marked for retry by Airflow.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Second attempt successful for unit_01.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/status\\\",\\n          \\\"quoted_value\\\": \\\"success\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The second execution of the task succeeded.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Airflow log showing the initial failure and retry mechanism.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/materials/0/facts/0\\\",\\n      \\\"quoted_value\\\": \\\"Failure in model unit_01 (models/unit_01.sql)\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"dbt run result showing final success on retry.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/status\\\",\\n      \\\"quoted_value\\\": \\\"success\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPECz5efxVGCRFvkO5nw8f3phNn6Q6ROMT3Rn/jkqj2Ms53NMVkJFh/7Zj1oF75tR+NMAImzbxAs0vaWtyjVJp+ew4ZI/+rwpBpWPlK79bqnkA3p6wPCCkh3GbYGWsVXkUSlMsIeAiW2HsvQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 326861,\n    \"candidatesTokenCount\": 711,\n    \"totalTokenCount\": 327572,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 326861\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"spiRasXNK7i3_uMPiNWMyQM\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:18:30 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3815",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

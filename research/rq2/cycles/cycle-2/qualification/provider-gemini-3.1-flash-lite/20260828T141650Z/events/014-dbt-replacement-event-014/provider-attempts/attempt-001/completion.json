@@ -1,0 +1,45 @@
+{
+  "additional_provider_inference": false,
+  "grader_result": {
+    "cached_content": null,
+    "context_id": "10448ddc516482782a9cf624f661d7bd",
+    "conversation": null,
+    "correct": false,
+    "executed": true,
+    "grade": {
+      "adjudicated_class": null,
+      "alternative_discrimination": 1.0,
+      "brier_score": 1.0,
+      "correct": false,
+      "elapsed_seconds": 4.039724333037157,
+      "evidence_support": 0.5,
+      "input_bytes": 1006683,
+      "input_tokens": 332086,
+      "justified_abstention": false,
+      "output_tokens": 707,
+      "unsupported_assertions": 1
+    },
+    "input_tokens": 332086,
+    "latency_seconds": 4.039724333037157,
+    "output_tokens": 707,
+    "previous_response_id": null,
+    "provider_response_id": "rJiRasiwEIib_uMPwKOo8A4",
+    "returned_model": "gemini-3.1-flash-lite",
+    "tools": []
+  },
+  "local_recovery": false,
+  "normalized_output_path": "normalized-output-001.json",
+  "normalized_output_sha256": "sha256:25032c4fbebd4e111a90797ccf6d5d2e2262eb85762a51b8ff9eab603f93fc65",
+  "processing_attempt": 1,
+  "provider_response_sha256": "sha256:d22740a9b53ce518090fd347010feaa7547d6461fe53f5de97da4ae3aaded7a8",
+  "resolver_result": {
+    "counts": {
+      "AMBIGUOUS": 0,
+      "RESOLVED": 3,
+      "UNRESOLVED": 2,
+      "UNSUPPORTED": 0
+    },
+    "executed": true
+  },
+  "status": "COMPLETED"
+}

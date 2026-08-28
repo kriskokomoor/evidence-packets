@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327746,
+  "latency_seconds": 6.544132208044175,
+  "output_tokens": 639,
+  "provider_response_id": "xJiRaobNENPd_uMP7rCRwAE",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:8c69fa222a6482f0b114ccda69ecb0b98b31ffe838f720954848c302fb623b15",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity issue\\\",\\n    \\\"Dependency configuration error\\\",\\n    \\\"Missing source table\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt model 'unit_01' is failing due to a syntax error in the generated SQL. The execution logs explicitly indicate 'syntax error at or near \\\\\\\")\\\\\\\"' at line 13. Examination of the dbt manifest shows the model's raw_code is 'select definitely_invalid_syntax from', which confirms that the SQL query is incomplete and syntactically incorrect for the PostgreSQL backend.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt run results show failure for model unit_01\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/status\\\",\\n          \\\"quoted_value\\\": \\\"error\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"Execution log confirms syntax error\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/materials/0/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"syntax error at or near \\\\\\\")\\\\\\\"\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model 'unit_01' failed to build because it contains invalid SQL syntax.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Manifest shows invalid SQL in raw_code\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/raw_code\\\",\\n          \\\"quoted_value\\\": \\\"select definitely_invalid_syntax from\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model's SQL query is missing necessary clauses after the 'from' keyword, causing the database syntax error.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Execution log showing syntax error in unit_01\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/materials/0/facts/0/value\\\",\\n      \\\"quoted_value\\\": \\\"syntax error at or near \\\\\\\")\\\\\\\"\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"Manifest defining the raw SQL for the model\\\",\\n      \\\"native_name\\\": \\\"manifest.json\\\",\\n      \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/raw_code\\\",\\n      \\\"quoted_value\\\": \\\"select definitely_invalid_syntax from\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPFvgC9aXjr6BIUDAtAVL4eswu3i4IBosk6igRaDRvgmskhJsE4NiwlxslUOIn+u4qZbho2hnhb/VcshI8wv0tHg/Z2LomLCuvTHx9T1YjfJmLeE+BXGNSxohhIdt1Ltmj4pBMs61h6+Tulg==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327746,\n    \"candidatesTokenCount\": 639,\n    \"totalTokenCount\": 328385,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327746\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"xJiRaobNENPd_uMP7rCRwAE\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:18:50 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=6490",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

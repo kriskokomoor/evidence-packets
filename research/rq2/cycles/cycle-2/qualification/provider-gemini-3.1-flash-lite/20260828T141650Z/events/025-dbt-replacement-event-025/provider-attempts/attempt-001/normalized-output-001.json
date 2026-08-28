@@ -1,0 +1,50 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Incorrect database permissions for the Airflow user",
+      "Missing schema or table in the PostgreSQL database"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt build task 'transform' failed with a 'Database Error' indicating that the relation 'operations_source.unit_02' does not exist in the database. The logs confirm that the SQL model 'models/unit_01.sql' contains a 'select * from operations_source.unit_02' statement, which failed because this specific table (or view) has not been created or is not visible in the 'operations_source' schema within the 'rq1_qualification' database.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates the specific database error and missing relation.",
+            "native_name": "dag-run.log",
+            "pointer": "/materials/0/facts/0/value",
+            "quoted_value": "relation \"operations_source.unit_02\" does not exist",
+            "source": "airflow"
+          }
+        ],
+        "text": "The dbt model execution failed because a required relation was not found in the database."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt manifest reveals the SQL code of the failing model.",
+            "native_name": "manifest.json",
+            "pointer": "/materials/2/facts/59/value",
+            "quoted_value": "select * from operations_source.unit_02",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'model.rq1_operations.unit_01' depends on 'operations_source.unit_02'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The dbt build failed with a non-zero exit code (1) and reported a database error.",
+        "native_name": "run_results.json",
+        "pointer": "/materials/3/facts/12/value",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  relation \"operations_source.unit_02\" does not exist",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:6c920f655ee1af48a1bb55e6804f44a692821e346c9daecd253411d5a092acdf",
+  "provider_response_sha256": "sha256:d59a090862255e15b04e7b62d7ab00f1682193e13e95e79d6bc53e0691641fbf",
+  "semantic_transform": "JSON data-model normalization only"
+}

@@ -1,0 +1,69 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "database connection failure",
+      "dbt configuration drift",
+      "upstream data corruption"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure is due to a data quality violation specifically caught by a dbt unique test. The 'transform' task failed because the 'unique_unit_01_id' test reported a failure (1 result found, threshold expected 0) while validating the 'model.rq1_operations.unit_01' model. The data in 'unit_01' is non-unique because the underlying SQL logic 'select 1::integer as id union all select 1::integer as id' intentionally duplicates the ID value.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The Bash command running the dbt build failed with return code 1.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "Command exited with return code 1",
+            "source": "airflow"
+          }
+        ],
+        "text": "The transform task failed during execution."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The unique test 'unique_unit_01_id' failed because it returned 1 result when 0 were expected.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/message",
+            "quoted_value": "Got 1 result, configured to fail if != 0",
+            "source": "dbt"
+          }
+        ],
+        "text": "A uniqueness constraint violation occurred on the 'unit_01' model."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The model definition for 'unit_01' explicitly unions two identical rows.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1::integer as id union all select 1::integer as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The source of the data redundancy is a hardcoded SQL statement in the dbt model."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log indicates the test failed with 1 failure.",
+        "native_name": "run_results.json",
+        "pointer": "/results/1/failures",
+        "quoted_value": 1,
+        "source": "dbt"
+      },
+      {
+        "description": "The task that generated the data error was identified as the 'transform' task.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "task_id=transform",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:25032c4fbebd4e111a90797ccf6d5d2e2262eb85762a51b8ff9eab603f93fc65",
+  "provider_response_sha256": "sha256:d22740a9b53ce518090fd347010feaa7547d6461fe53f5de97da4ae3aaded7a8",
+  "semantic_transform": "JSON data-model normalization only"
+}

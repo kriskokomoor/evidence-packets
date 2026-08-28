@@ -1,0 +1,69 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Partial parsing failure due to missing manifest",
+      "Configuration deprecation warning impact on execution",
+      "Database connection issues"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational outcome is a successful execution of the 'rq1_qualification' DAG. The Airflow log indicates that the 'preflight' and 'transform' tasks executed successfully, with the 'transform' task correctly performing a full dbt parse and completing the model build for 'operations.unit_01'. The deprecation warnings noted in the Airflow log are benign and did not interfere with the successful execution of the dbt build.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "DAG run status shows success.",
+            "native_name": "dag-run-state.json",
+            "pointer": "/returncode",
+            "quoted_value": 0,
+            "source": "airflow"
+          }
+        ],
+        "text": "The DAG run successfully completed."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates dbt model build completed successfully.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "Completed successfully",
+            "source": "airflow"
+          }
+        ],
+        "text": "The dbt build task completed successfully."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Deprecation warnings appear but did not halt execution.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "The secret_key option in [webserver] has been moved",
+            "source": "airflow"
+          }
+        ],
+        "text": "The execution experienced non-critical configuration deprecation warnings."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log entry confirming model completion.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Completed successfully",
+        "source": "airflow"
+      },
+      {
+        "description": "JSON artifact confirming return code 0.",
+        "native_name": "dag-run-state.json",
+        "pointer": "/returncode",
+        "quoted_value": 0,
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:e5c958c1a468f9abbf22e14484038aee965761156320b8f7c379b94c2122a36b",
+  "provider_response_sha256": "sha256:4a21b0739cad2a02ec1491898cfa5277dabb6a37c136f3e2c3c0ddca373122be",
+  "semantic_transform": "JSON data-model normalization only"
+}

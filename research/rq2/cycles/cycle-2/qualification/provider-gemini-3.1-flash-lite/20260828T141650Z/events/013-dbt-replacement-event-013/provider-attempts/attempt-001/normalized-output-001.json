@@ -1,0 +1,52 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database schema changes on the source table",
+      "Incorrect model definition in unit_01.sql",
+      "Permissions error accessing operations_source.unit_input"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The execution of the 'transform' task fails during the dbt 'build' process because of a database error stating that the column 'value' does not exist in the source table 'operations_source.unit_input'. The dbt model 'unit_01.sql' contains a query: 'select id, value from operations_source.unit_input', which directly references the missing column. This issue is consistently replicated across attempts as shown in the run results.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log entry showing error in dbt model unit_01",
+            "native_name": "dag-run.log",
+            "pointer": "/facts/0/value",
+            "quoted_value": "Failure in model unit_01 (models/unit_01.sql)\n    Database Error in model unit_01 (models/unit_01.sql) \n  column \"value\" does not exist",
+            "source": "airflow"
+          },
+          {
+            "description": "Error message details in dbt run_results",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' fails because the column 'value' is referenced in the SQL but does not exist in the source table 'operations_source.unit_input'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log indicates task failure with return code 1",
+        "native_name": "dag-run.log",
+        "pointer": "/facts/0/value",
+        "quoted_value": "Command exited with return code 1",
+        "source": "airflow"
+      },
+      {
+        "description": "Model compiled code confirming the reference to 'value' column",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select id, value from operations_source.unit_input",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:dd8fd728cda42d344d166125bddbf909668dfb29d3163262f63d670edff8fd2c",
+  "provider_response_sha256": "sha256:2051a4de0a56ecffed3499fae28f2184ff9897804108b72a14efb7b1a22a6183",
+  "semantic_transform": "JSON data-model normalization only"
+}

@@ -1,0 +1,56 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "PostgreSQL version compatibility issue",
+      "Database privilege/permission denial"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt model 'unit_01' execution fails due to a database error returned by PostgreSQL: 'column \"pg_sleep\" has pseudo-type void'. This is caused by using the 'pg_sleep()' function in a context where a value of a specific type is expected (e.g., in a SELECT list for a model materialization). In PostgreSQL, 'pg_sleep()' returns a 'void' type, which is not a valid output column type for a standard table model. The task failure is corroborated by the dbt run results and Airflow task logs.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run result error message showing database error related to pg_sleep type.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"pg_sleep\" has pseudo-type void",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' failed execution because the expression 'pg_sleep(3)' returns a 'void' type, which is not allowed in a SQL model output column."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The raw code of the model 'unit_01' confirms the presence of the problematic function.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/raw_code",
+            "quoted_value": "{{ config(pre_hook=\"set statement_timeout = '1000ms'\") }}\nselect pg_sleep(3), 1 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model code explicitly attempts to select 'pg_sleep(3)' alongside another column, which triggers the type error in PostgreSQL."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "The dbt task status for model 'unit_01' is 'error'.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      },
+      {
+        "description": "Airflow task execution failed with return code 1.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Command exited with return code 1",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:4da915d773ab07320124a479beab513fd0fd30261662f36516972714f39a81db",
+  "provider_response_sha256": "sha256:6c80af8e29d9fd6be23faa0ba51ec11ab88372253a960838614a3d216104a05e",
+  "semantic_transform": "JSON data-model normalization only"
+}

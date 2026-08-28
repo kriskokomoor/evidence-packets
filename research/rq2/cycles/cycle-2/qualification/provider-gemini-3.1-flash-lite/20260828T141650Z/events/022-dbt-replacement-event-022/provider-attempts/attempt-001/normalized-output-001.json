@@ -1,0 +1,69 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection issue",
+      "Dependency configuration error",
+      "Missing source data tables"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure occurred because the dbt model 'unit_01' contains a 'division by zero' error in its SQL logic (select 1 / 0 as id). This triggers a database-level error that causes the dbt build command to return a non-zero exit code, which in turn leads to the failure of the Airflow task.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt model 'unit_01' definition",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/raw_code",
+            "quoted_value": "select 1 / 0 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' explicitly defines a division by zero operation."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run results showing database error",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  division by zero",
+            "source": "dbt"
+          }
+        ],
+        "text": "Execution of the dbt model resulted in a database error due to division by zero."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Airflow task execution failure log",
+            "native_name": "dag-run.log",
+            "pointer": "",
+            "quoted_value": "airflow.sdk.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.",
+            "source": "airflow"
+          }
+        ],
+        "text": "The Airflow task 'transform' failed due to the underlying bash command (dbt build) returning a non-zero exit code."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log entry indicating error in model unit_01",
+        "native_name": "dag-run.log",
+        "pointer": "",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)",
+        "source": "airflow"
+      },
+      {
+        "description": "Run results status is error",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:93920dd860ea55eb2cf5905699d2b690004e308f42f3b19a280403712e66db27",
+  "provider_response_sha256": "sha256:309d778276bd5e1f24e38640b9264ea47db8a996355907f30f6931a14ad6fd67",
+  "semantic_transform": "JSON data-model normalization only"
+}

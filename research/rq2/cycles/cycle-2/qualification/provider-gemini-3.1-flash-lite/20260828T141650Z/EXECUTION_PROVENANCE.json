@@ -1,0 +1,17 @@
+{
+  "api_surface": "generativelanguage.googleapis.com/v1beta:generateContent",
+  "authorization": "exactly 25 frozen undegraded T0 diagnostic presentations",
+  "canary_audit_commit": "2a6e80ca259412d877d0e02ff70be51b0d5702bb",
+  "content_commit": "94c582209b40f2d8917261b74d32ea81a43186bf",
+  "fallback_model": null,
+  "freeze_attestation_commit": "800d2c55f2e5e0fd759b9322abf4b004700f5e50",
+  "ground_truth_model_facing": false,
+  "model": "gemini-3.1-flash-lite",
+  "one_time_qualification": true,
+  "provider": "google-gemini-generate-content-v1beta",
+  "reconstruction_constructed": false,
+  "run_id": "20260828T141650Z",
+  "schema_version": "rq2-cycle-2-t0-qualification-provenance-v1",
+  "state_machine_sha256": "8e47920687626cefcee861569d132b97933f865ea8d238059f48701aea8262cd",
+  "undegraded_t0_only": true
+}

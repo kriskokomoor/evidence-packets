@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 332086,
+  "latency_seconds": 4.039724333037157,
+  "output_tokens": 707,
+  "provider_response_id": "rJiRasiwEIib_uMPwKOo8A4",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:d22740a9b53ce518090fd347010feaa7547d6461fe53f5de97da4ae3aaded7a8",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"database connection failure\\\",\\n    \\\"dbt configuration drift\\\",\\n    \\\"upstream data corruption\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The operational failure is due to a data quality violation specifically caught by a dbt unique test. The 'transform' task failed because the 'unique_unit_01_id' test reported a failure (1 result found, threshold expected 0) while validating the 'model.rq1_operations.unit_01' model. The data in 'unit_01' is non-unique because the underlying SQL logic 'select 1::integer as id union all select 1::integer as id' intentionally duplicates the ID value.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The Bash command running the dbt build failed with return code 1.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"Command exited with return code 1\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The transform task failed during execution.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The unique test 'unique_unit_01_id' failed because it returned 1 result when 0 were expected.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/message\\\",\\n          \\\"quoted_value\\\": \\\"Got 1 result, configured to fail if != 0\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"A uniqueness constraint violation occurred on the 'unit_01' model.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The model definition for 'unit_01' explicitly unions two identical rows.\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select 1::integer as id union all select 1::integer as id\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The source of the data redundancy is a hardcoded SQL statement in the dbt model.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Log indicates the test failed with 1 failure.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/1/failures\\\",\\n      \\\"quoted_value\\\": 1,\\n      \\\"source\\\": \\\"dbt\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"The task that generated the data error was identified as the 'transform' task.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"task_id=transform\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPZ/GOpL1RCuWBUBwUG+sB0qMedNE6cfsqrNuV8Tmf4qjpPDv5yMca2g96A9WQlj+fwNZC+/5laQoaNm3xSeq16ftitlQuh4H9+2A5oj+qTWnk/jkLhY+NpSrq9LxSsSwSr2iFMRmYjcVIpQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 332086,\n    \"candidatesTokenCount\": 707,\n    \"totalTokenCount\": 332793,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 332086\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"rJiRasiwEIib_uMPwKOo8A4\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:18:23 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3981",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

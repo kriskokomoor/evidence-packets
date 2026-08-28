@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327457,
+  "latency_seconds": 3.484595738002099,
+  "output_tokens": 424,
+  "provider_response_id": "g5iRaqiqAqeV_uMPiNCikQ4",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:25041e9b77cb82c0f2783fefeecda5e020f4e1bf0e384856b0da15fbc9f4e2db",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connection issue\\\",\\n    \\\"Dependency configuration error\\\",\\n    \\\"Missing source table\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt model 'unit_01' failed due to an explicit 'division by zero' error during SQL execution. The provided compiled code for this model is 'select 1 / 0 as id', which programmatically triggers this database error.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Log entry showing division by zero error in unit_01 model.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"division by zero\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"Manifest shows the compiled code performing a division by zero.\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select 1 / 0 as id\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The operational failure was caused by a 'division by zero' error within the SQL transformation logic of model 'unit_01'.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Error message from dbt execution results.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/message\\\",\\n      \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  division by zero\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPRiWI+8kXAZJ4n4iuhQbchXKwlyhd6EbeJFWwlVU+k4Do2OHnIPzO4z4GZ3m9wzlKGKIg+Uc2X2o/dzBtqQ7YYfIHo4GAAJJdbs3piQ2qZjsTaswh0mk7LlIpuUYyGA5GQ5gGU2lNZf2ohg==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327457,\n    \"candidatesTokenCount\": 424,\n    \"totalTokenCount\": 327881,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327457\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"g5iRaqiqAqeV_uMPiNCikQ4\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:17:42 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3421",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

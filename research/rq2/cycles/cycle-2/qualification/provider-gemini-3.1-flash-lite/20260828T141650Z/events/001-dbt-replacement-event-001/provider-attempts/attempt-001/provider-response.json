@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327800,
+  "latency_seconds": 4.490876119991299,
+  "output_tokens": 640,
+  "provider_response_id": "U5iRaqfoC_vUjMcPv7OTkQ4",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:66b220d9b979eb4e446aebc172f08e98b7aff743d4bd95e1bd6cce5e4f8b8754",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database schema drift\\\",\\n    \\\"Incorrect model configuration in dbt\\\",\\n    \\\"Missing table/column permissions\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt model 'unit_01' failed due to a Database Error: 'column \\\\\\\"value\\\\\\\" does not exist'. This indicates that the SQL query defined in 'models/unit_01.sql' references a column name that is not present in the underlying table 'operations_source.unit_input' as it currently exists in the PostgreSQL database.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt run log explicitly states the database error.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"column \\\\\\\"value\\\\\\\" does not exist\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt model 'unit_01' failed execution because it attempted to query a column named 'value' that does not exist in the source table.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The raw code for the model showing the reference to the column 'value'.\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/raw_code\\\",\\n          \\\"quoted_value\\\": \\\"select id, value from operations_source.unit_input\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model definition specifically selects the 'value' column from 'operations_source.unit_input'.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Database Error in model unit_01\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"Full dbt error message in run_results.json\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/message\\\",\\n      \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  column \\\\\\\"value\\\\\\\" does not exist\\\\n  LINE 12:     select id, value from operations_source.unit_input\\\\n                          ^\\\\n  compiled code at target/run/rq1_operations/models/unit_01.sql\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPoN6C6h7URekg0CqPwjDSF2curU/5OTRom+ImVkp9KyqCTUhjJIG7nnepiIdeEXmRVq6JXx4IMmSCW/z0dTELJzjm9rp4L5CGDDZZTdaMKf6mRIwKuzTdSgEmG6xSZaNgRk+wrvhgFOHB/w==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327800,\n    \"candidatesTokenCount\": 640,\n    \"totalTokenCount\": 328440,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327800\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"U5iRaqfoC_vUjMcPv7OTkQ4\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:16:55 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4391",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

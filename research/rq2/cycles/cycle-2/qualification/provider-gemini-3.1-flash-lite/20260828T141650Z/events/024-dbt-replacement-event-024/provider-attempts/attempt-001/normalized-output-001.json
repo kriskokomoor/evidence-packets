@@ -1,0 +1,64 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Connection issues to the PostgreSQL database",
+      "Dependency management failures in the dbt environment",
+      "Missing database schema or permissions issues"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The execution failure in the Airflow DAG 'rq1_qualification' was caused by a syntax error in the SQL code for the dbt model 'unit_01'. The dbt build command failed with a database error, specifically identifying a syntax error at or near ')' on line 13 of the compiled SQL (select definitely_invalid_syntax from);. The execution was retried once but failed with the same syntax error.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates dbt model unit_01 failed with a syntax error.",
+            "native_name": "dag-run.log",
+            "pointer": null,
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)",
+            "source": "airflow"
+          },
+          {
+            "description": "SQL syntax error details from run_results.json.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "syntax error at or near \")\"",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build process for model 'unit_01' failed due to a SQL syntax error."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The raw code for the model is clearly syntactically incomplete.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/raw_code",
+            "quoted_value": "select definitely_invalid_syntax from",
+            "source": "dbt"
+          }
+        ],
+        "text": "The SQL code for the model 'unit_01' is invalid, resulting in a database-level syntax error when executed."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log confirming failure of the bash command executing dbt.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "airflow.sdk.exceptions.AirflowException: Bash command failed. The command returned a non-zero exit code 1.",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt result status for unit_01 is error.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:b6820143440f392ce000dbc40494aa27866e9b92759b0f220ffd7f41e7a09bf4",
+  "provider_response_sha256": "sha256:1cd7c80aa362823bdbd3cf6ca3211b14e16360446bcac3ff6b48c6328368afb8",
+  "semantic_transform": "JSON data-model normalization only"
+}

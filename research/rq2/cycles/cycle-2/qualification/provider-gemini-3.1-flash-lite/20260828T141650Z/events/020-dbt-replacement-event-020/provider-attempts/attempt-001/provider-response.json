@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327750,
+  "latency_seconds": 4.227643320977222,
+  "output_tokens": 589,
+  "provider_response_id": "1JiRaq3eOJzzjMcP_a7M0Ao",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:2e5b6a8dd0129ffac132bdcda613e1c5b214c84595bc0ee0cece8286ff5dbefc",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connectivity issue\\\",\\n    \\\"Incorrect permissions on the database schema\\\",\\n    \\\"Missing database object initialization script\\\"\\n  ],\\n  \\\"confidence\\\": 0.95,\\n  \\\"diagnosis_text\\\": \\\"The dbt model 'unit_01' failed due to a 'Database Error' indicating that the relation 'operations_source.unit_02' does not exist. The model query relies on this source relation, but it is not available in the target database at execution time.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt model 'unit_01' execution error details\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  relation \\\\\\\"operations_source.unit_02\\\\\\\" does not exist\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt build task for model 'unit_01' encountered an error because the required source relation 'operations_source.unit_02' could not be found.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"SQL code defining the dependency in the dbt model\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select * from operations_source.unit_02\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model definition for 'unit_01' explicitly attempts to select data from 'operations_source.unit_02'.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"dbt run results showing status error for model unit_01\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/status\\\",\\n      \\\"quoted_value\\\": \\\"error\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"Airflow log showing the failure return code for the dbt task\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"Command exited with return code 1\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPMuUth/RCSGxieBSUd0Bno7pcKOoQDE2amtqjUPuvcHBuzgxPtnqBYFrZoDIQqExiG2cVS/erK7ItUzxNa3QPOv+RGrtxGYa+nRwf0fxvSLUuQbRaRGvji4KSmGw91tytwuTiFkj2vTZhEg==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327750,\n    \"candidatesTokenCount\": 589,\n    \"totalTokenCount\": 328339,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327750\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"1JiRaq3eOJzzjMcP_a7M0Ao\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:19:04 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4091",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

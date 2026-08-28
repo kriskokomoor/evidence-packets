@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 332184,
+  "latency_seconds": 4.174876989040058,
+  "output_tokens": 709,
+  "provider_response_id": "iZiRasKzBIvm_uMPiOr1mAE",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:66b3f0310e2338cae62813f0fa5462a9e591c36f19a19f9d10daa2f4f6129bd7",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Unexpected dbt manifest state\\\",\\n    \\\"Database connection failure during test execution\\\",\\n    \\\"Invalid SQL syntax in dbt model\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt build task 'transform' failed because the test 'not_null_unit_01_value' encountered a null value in the 'value' column of the 'unit_01' table. The test is configured to fail if the result set is not equal to 0, and the query returned 1 record where 'value' is null.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Log indicates dbt test not_null_unit_01_value failed.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"Failure in test not_null_unit_01_value (models/schema.yml)\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"Run results json indicates test not_null_unit_01_value failed.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/status\\\",\\n          \\\"quoted_value\\\": \\\"fail\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt test 'not_null_unit_01_value' failed.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Log indicates the test found 1 result.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"Got 1 result, configured to fail if != 0\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"Run results json details the failure reason.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/message\\\",\\n          \\\"quoted_value\\\": \\\"Got 1 result, configured to fail if != 0\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The test failed because it returned 1 null value, exceeding the allowed threshold of 0.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Bash command exit code for the failing task.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": 1,\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"dbt test definition selecting records where value is null.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/1/compiled_code\\\",\\n      \\\"quoted_value\\\": \\\"select value from \\\\\\\"rq1_qualification\\\\\\\".\\\\\\\"operations\\\\\\\".\\\\\\\"unit_01\\\\\\\" where value is null\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPRPqUvJeywZa32LzIu4Bt1eN58wlgQhGpnC7Bxlv6xwXpSckE4RIiqf2B30jOKCc6KSItaYOAo3uRaLP5BUyONU7nLISi641Kq5pAVOK/29ntnFbcbFouredrJeBUaUW1ZoOPrnnCtnZxXQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 332184,\n    \"candidatesTokenCount\": 709,\n    \"totalTokenCount\": 332893,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 332184\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"iZiRasKzBIvm_uMPiOr1mAE\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:17:48 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4118",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

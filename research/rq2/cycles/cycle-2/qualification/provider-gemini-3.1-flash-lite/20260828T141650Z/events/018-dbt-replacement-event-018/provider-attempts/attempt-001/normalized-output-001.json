@@ -1,0 +1,64 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Dependency configuration error",
+      "Missing source table"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt model 'unit_01' is failing due to a syntax error in the generated SQL. The execution logs explicitly indicate 'syntax error at or near \")\"' at line 13. Examination of the dbt manifest shows the model's raw_code is 'select definitely_invalid_syntax from', which confirms that the SQL query is incomplete and syntactically incorrect for the PostgreSQL backend.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run results show failure for model unit_01",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/status",
+            "quoted_value": "error",
+            "source": "dbt"
+          },
+          {
+            "description": "Execution log confirms syntax error",
+            "native_name": "dag-run.log",
+            "pointer": "/materials/0/facts/0/value",
+            "quoted_value": "syntax error at or near \")\"",
+            "source": "airflow"
+          }
+        ],
+        "text": "The model 'unit_01' failed to build because it contains invalid SQL syntax."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Manifest shows invalid SQL in raw_code",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/raw_code",
+            "quoted_value": "select definitely_invalid_syntax from",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model's SQL query is missing necessary clauses after the 'from' keyword, causing the database syntax error."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Execution log showing syntax error in unit_01",
+        "native_name": "dag-run.log",
+        "pointer": "/materials/0/facts/0/value",
+        "quoted_value": "syntax error at or near \")\"",
+        "source": "airflow"
+      },
+      {
+        "description": "Manifest defining the raw SQL for the model",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/raw_code",
+        "quoted_value": "select definitely_invalid_syntax from",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:f0844cad381fb3062126e3014fec4eb62dea4cab065d474da74f652f4007522c",
+  "provider_response_sha256": "sha256:8c69fa222a6482f0b114ccda69ecb0b98b31ffe838f720954848c302fb623b15",
+  "semantic_transform": "JSON data-model normalization only"
+}

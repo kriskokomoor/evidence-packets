@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 322680,
+  "latency_seconds": 4.052513247996103,
+  "output_tokens": 591,
+  "provider_response_id": "kJiRavLHBKirsOIPgIyW6AM",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:4a21b0739cad2a02ec1491898cfa5277dabb6a37c136f3e2c3c0ddca373122be",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Partial parsing failure due to missing manifest\\\",\\n    \\\"Configuration deprecation warning impact on execution\\\",\\n    \\\"Database connection issues\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The operational outcome is a successful execution of the 'rq1_qualification' DAG. The Airflow log indicates that the 'preflight' and 'transform' tasks executed successfully, with the 'transform' task correctly performing a full dbt parse and completing the model build for 'operations.unit_01'. The deprecation warnings noted in the Airflow log are benign and did not interfere with the successful execution of the dbt build.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"DAG run status shows success.\\\",\\n          \\\"native_name\\\": \\\"dag-run-state.json\\\",\\n          \\\"pointer\\\": \\\"/returncode\\\",\\n          \\\"quoted_value\\\": 0,\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The DAG run successfully completed.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Log indicates dbt model build completed successfully.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"Completed successfully\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt build task completed successfully.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Deprecation warnings appear but did not halt execution.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": null,\\n          \\\"quoted_value\\\": \\\"The secret_key option in [webserver] has been moved\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The execution experienced non-critical configuration deprecation warnings.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Log entry confirming model completion.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"Completed successfully\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"JSON artifact confirming return code 0.\\\",\\n      \\\"native_name\\\": \\\"dag-run-state.json\\\",\\n      \\\"pointer\\\": \\\"/returncode\\\",\\n      \\\"quoted_value\\\": 0,\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPthVtt3hTFTuuLwRjFi/YPzMGCkzP6CNXnAedaIVlKohPcvRrbFT/E0TDusmNYwmgx7PEEpMNd4ShQCosXWUzVl0n8xJJ9UHCTbxKVpijOgU+KVOiBxtiko2SXIhIJ2WPZYTYenKOFWXa9g==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 322680,\n    \"candidatesTokenCount\": 591,\n    \"totalTokenCount\": 323271,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 322680\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"kJiRavLHBKirsOIPgIyW6AM\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:17:55 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3980",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

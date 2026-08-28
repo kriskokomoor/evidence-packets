@@ -1,0 +1,50 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection failure",
+      "Invalid SQL syntax in model",
+      "Missing dependency"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The dbt build task 'transform' failed because the 'unique_unit_01_id' data test failed. The test checks if the column 'id' in the 'unit_01' model contains duplicate values. The failure occurred because the model code 'select 1::integer as id union all select 1::integer as id' generates two identical rows, violating the uniqueness constraint.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run_results indicating the 'unique_unit_01_id' test failed with 1 failure.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/status",
+            "quoted_value": "fail",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt test 'unique_unit_01_id' failed."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Compiled code for the model 'unit_01' shows it generates two identical rows with id=1.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select 1::integer as id union all select 1::integer as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' contains duplicate data."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt run log confirming the test failed with 1 error.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "2026-08-21T21:33:44.284339Z [info     ] \u001b[0m21:33:44  \u001b[31mFailure in test unique_unit_01_id (models/schema.yml)\u001b[0m [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:a85c2d78fb66540f00a42fc51921afaae1b89af2c6904b243abbdce2fa5cadf8",
+  "provider_response_sha256": "sha256:623b24ff2c54ee5b85c3ccbcd3a5a1cc5b159433ce1ceb29f1d90b7491f69be5",
+  "semantic_transform": "JSON data-model normalization only"
+}

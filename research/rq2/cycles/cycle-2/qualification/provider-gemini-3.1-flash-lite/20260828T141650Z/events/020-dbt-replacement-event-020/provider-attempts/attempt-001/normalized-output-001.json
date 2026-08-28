@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Incorrect permissions on the database schema",
+      "Missing database object initialization script"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt model 'unit_01' failed due to a 'Database Error' indicating that the relation 'operations_source.unit_02' does not exist. The model query relies on this source relation, but it is not available in the target database at execution time.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt model 'unit_01' execution error details",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  relation \"operations_source.unit_02\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt build task for model 'unit_01' encountered an error because the required source relation 'operations_source.unit_02' could not be found."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "SQL code defining the dependency in the dbt model",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select * from operations_source.unit_02",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model definition for 'unit_01' explicitly attempts to select data from 'operations_source.unit_02'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt run results showing status error for model unit_01",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      },
+      {
+        "description": "Airflow log showing the failure return code for the dbt task",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "Command exited with return code 1",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:562afa59a85ece0d85e664bd686cfca109c3ab0a049d6c7737414e750f7725ac",
+  "provider_response_sha256": "sha256:2e5b6a8dd0129ffac132bdcda613e1c5b214c84595bc0ee0cece8286ff5dbefc",
+  "semantic_transform": "JSON data-model normalization only"
+}

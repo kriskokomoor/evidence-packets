@@ -1,0 +1,45 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Schema mismatch in the target database table",
+      "Incorrect model configuration in dbt project files",
+      "Missing table permission for the Airflow service account"
+    ],
+    "confidence": 1,
+    "diagnosis_text": "The dbt build task 'transform' failed due to a database-level error: 'column \"value\" does not exist'. The compiled SQL query for the model 'unit_01' attempts to select the 'value' column from the table 'operations_source.unit_input', but this column is not present in that table.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Database error in run_results.json indicating the missing column 'value'.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input\n                          ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' failed execution because the column 'value' does not exist in the source table 'operations_source.unit_input'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Error message from the dbt run_results.json file.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/message",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist",
+        "source": "dbt"
+      },
+      {
+        "description": "The compiled SQL attempting to access the non-existent column.",
+        "native_name": "manifest.json",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "select id, value from operations_source.unit_input",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:2a9b9558db70b3128b865accfb2f6c25efe9609b82905328c837c2f33879f2e9",
+  "provider_response_sha256": "sha256:afdd0fb4211fb2832d492d27cdc3fb24b6298986f8392f84fc6c9900a53a6c84",
+  "semantic_transform": "JSON data-model normalization only"
+}

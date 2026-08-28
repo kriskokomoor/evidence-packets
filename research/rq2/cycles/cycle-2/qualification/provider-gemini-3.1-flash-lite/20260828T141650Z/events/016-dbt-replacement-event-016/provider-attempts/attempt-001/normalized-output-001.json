@@ -1,0 +1,50 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connection configuration error",
+      "Missing database schema or permissions issues",
+      "Environment variable misconfiguration"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The execution failure is caused by a syntax error in the dbt model 'unit_01'. The provided SQL code 'select definitely_invalid_syntax from' is invalid because it ends with a keyword 'from' without specifying a table source, leading to a SQL syntax error.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt model unit_01 has invalid SQL syntax.",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select definitely_invalid_syntax from",
+            "source": "dbt"
+          }
+        ],
+        "text": "The SQL compiled code for model unit_01 is 'select definitely_invalid_syntax from', which is syntactically incorrect."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Database error details from the run results.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  syntax error at or near \")\"\n  LINE 13:   );\n             ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The database reported a syntax error at or near ')' during the execution of model unit_01."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Bash command failed with non-zero exit code 1.",
+        "native_name": "dag-run.log",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:d6b7fdd8ce46ce138f816977e7486f3f6301a96011f9d47117cf9b9b5000a2a9",
+  "provider_response_sha256": "sha256:cacb6653c2e2f39d1f75090ca2d6b96946cc30c7d5222e033e237c0ef9749993",
+  "semantic_transform": "JSON data-model normalization only"
+}

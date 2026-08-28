@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327789,
+  "latency_seconds": 3.1413561400258914,
+  "output_tokens": 680,
+  "provider_response_id": "lpiRauP7HLmr-8YPiuWXkQE",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:e147f24f03c4b9ec0f1a66d0847f334bdba3d5f1a8e250cdf447e8d3af878e40",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Missing database permissions for the user executing the task\\\",\\n    \\\"Typo in the model SQL (models/unit_01.sql)\\\",\\n    \\\"Upstream dependency failure that prevented the creation of the relation 'operations_source.unit_02'\\\",\\n    \\\"Incorrect database search path configuration in the dbt profile\\\"\\n  ],\\n  \\\"confidence\\\": 0.95,\\n  \\\"diagnosis_text\\\": \\\"The dbt model 'unit_01' failed due to a Database Error: 'relation \\\\\\\"operations_source.unit_02\\\\\\\" does not exist'. The SQL query in 'models/unit_01.sql' explicitly references 'operations_source.unit_02', which cannot be found by the database engine at runtime.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt run log explicitly reports an error during the execution of model unit_01 indicating the missing relation.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"relation \\\\\\\"operations_source.unit_02\\\\\\\" does not exist\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The compiled SQL for the model unit_01 confirms the reference to the non-existent relation.\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select * from operations_source.unit_02\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model 'unit_01' fails because it queries 'operations_source.unit_02', which does not exist in the database.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"The dbt run results show a status of 'error' for the node 'model.rq1_operations.unit_01'.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/status\\\",\\n      \\\"quoted_value\\\": \\\"error\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"The specific database error message from the dbt run results.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/message\\\",\\n      \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  relation \\\\\\\"operations_source.unit_02\\\\\\\" does not exist\\\\n  LINE 12:     select * from operations_source.unit_02\\\\n                             ^\\\\n  compiled code at target/run/rq1_operations/models/unit_01.sql\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPKGs7Z4HbCz2BYQNOHU9kc1cWRK4Jx+/mpktw3QZJF9whZEZU4jymoqLaulnNlVo4RETsPG6b7m4kTb1Ln69ZTEkz18p4TLioTQ0JwK01G6s1Vx4Cmz5K/rmL9EWqOrWhOsfodxuzGFsReQ==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327789,\n    \"candidatesTokenCount\": 680,\n    \"totalTokenCount\": 328469,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327789\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"lpiRauP7HLmr-8YPiuWXkQE\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:18:01 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3080",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

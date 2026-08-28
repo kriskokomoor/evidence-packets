@@ -1,0 +1,64 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Data source (operations_source.unit_input) contains null values",
+      "Database schema migration drift",
+      "Incorrect dbt model configuration"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt build task 'transform' failed because the test 'not_null_unit_01_value' on the model 'unit_01' failed. The test specifically queried the model to find null values in the 'value' column, resulting in 1 record found. Since the test is configured to fail if the result count is not 0, the test failed, causing the dbt build command to return a non-zero exit code (1). Airflow subsequently marked the task and the overall DagRun as failed.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates the test not_null_unit_01_value failed after finding 1 null value.",
+            "native_name": "dag-run.log",
+            "pointer": "/values/0",
+            "quoted_value": "Failure in test not_null_unit_01_value (models/schema.yml)",
+            "source": "airflow"
+          },
+          {
+            "description": "dbt run results confirm the test status is 'fail'.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/status",
+            "quoted_value": "fail",
+            "source": "dbt"
+          }
+        ],
+        "text": "The test 'not_null_unit_01_value' failed because the model 'unit_01' contains a null value in the 'value' column."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates Bash command returned 1.",
+            "native_name": "dag-run.log",
+            "pointer": "/values/0",
+            "quoted_value": "Command exited with return code 1",
+            "source": "airflow"
+          }
+        ],
+        "text": "The dbt task failed with a non-zero exit code, triggering the failure of the DAG run."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "DAG run log indicating the specific failure.",
+        "native_name": "dag-run.log",
+        "pointer": "/values/0",
+        "quoted_value": "Failure in test not_null_unit_01_value (models/schema.yml)",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt run_results.json entry showing test failure.",
+        "native_name": "run_results.json",
+        "pointer": "/results/1/failures",
+        "quoted_value": 1,
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:4b72d81e29baf6d18f0638764fc7c22d1dd0e95c49ed3013a13b0cd637c93749",
+  "provider_response_sha256": "sha256:b9630fa5d32aca96ceef851548d298155ed387d6069090827a22354c56d3eff6",
+  "semantic_transform": "JSON data-model normalization only"
+}

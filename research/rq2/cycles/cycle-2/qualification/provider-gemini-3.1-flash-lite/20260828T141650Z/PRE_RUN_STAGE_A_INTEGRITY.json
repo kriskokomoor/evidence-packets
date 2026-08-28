@@ -1,0 +1,16 @@
+{
+  "checked_at_utc": "2026-08-28T14:16:50.349343+00:00",
+  "content_commit": "94c582209b40f2d8917261b74d32ea81a43186bf",
+  "events": 25,
+  "freeze_attestation_commit": "800d2c55f2e5e0fd759b9322abf4b004700f5e50",
+  "frozen_components_matching": 41,
+  "frozen_components_required": 41,
+  "manifest_canonical_sha256": "sha256:64e225733987227bcb379150c37edca6c05c43be5ae2e94e842fb0adb67a8f9d",
+  "manifest_file_sha256": "3460543527ecb2e47afe2cf8ad3e9f62e932ca499467e17243fc193498fdc0fc",
+  "reconstruction_constructed": false,
+  "requested_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-cycle-2-t0-qualification-pre-run-integrity-v1",
+  "status": "PASS",
+  "successful_canary_audit_commit": "2a6e80ca259412d877d0e02ff70be51b0d5702bb",
+  "working_tree_clean": true
+}

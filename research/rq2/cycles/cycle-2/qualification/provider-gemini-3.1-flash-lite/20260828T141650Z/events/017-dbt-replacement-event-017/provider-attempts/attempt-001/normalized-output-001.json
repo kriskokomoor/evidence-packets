@@ -1,0 +1,50 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Schema mismatch in the operations_source.unit_input table",
+      "Missing table or schema in the database",
+      "Incorrect dbt model configuration"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt model 'unit_01' failed due to a database error stating that the column 'value' does not exist in the source table 'operations_source.unit_input'. The SQL query 'select id, value from operations_source.unit_input' was executed against the database, and the error indicated that the 'value' column is absent from the target table, implying a drift or error in the underlying table schema compared to the model definition.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt log entry showing the database error in model unit_01",
+            "native_name": "dag-run.log",
+            "pointer": "/facts/0/value",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql) column \"value\" does not exist",
+            "source": "airflow"
+          }
+        ],
+        "text": "The model 'unit_01' failed during execution because the column 'value' does not exist in 'operations_source.unit_input'."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt run_results log confirms the status as error and contains the specific column-does-not-exist message.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input\n                          ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The error was caught by the dbt run runner, returning a non-zero exit code (1)."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log entry from the dag-run shows the specific SQL command that failed.",
+        "native_name": "dag-run.log",
+        "pointer": "/facts/0/value",
+        "quoted_value": "Running command: ['/usr/bin/bash', '-c', 'cd /opt/airflow/evidence-packets/research/rq1/reference; rm -rf target; python -m evidence_packets.wrapper build --select unit_01 --vars \\'{\"operational_run_id\": \"manual__2026-08-26T15:47:02.132027+00:00\"}\\' --project-dir /opt/airflow/evidence-packets/research/rq1/reference --profiles-dir /opt/airflow/evidence-packets/research/rq1/reference']",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:2b52e05fdf82c32f1e9f659daf6947baca039f8bf87f700fe1bbb69cc3041f94",
+  "provider_response_sha256": "sha256:e7dfbfe02092ce0d6472ac62d7c00bfe5647d3fac192ab3ca499d7fa2e976c4b",
+  "semantic_transform": "JSON data-model normalization only"
+}

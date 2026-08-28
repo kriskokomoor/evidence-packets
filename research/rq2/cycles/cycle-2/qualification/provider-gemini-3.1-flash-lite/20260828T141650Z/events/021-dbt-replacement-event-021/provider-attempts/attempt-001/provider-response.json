@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327796,
+  "latency_seconds": 4.423352986981627,
+  "output_tokens": 553,
+  "provider_response_id": "25iRatzmCKDI-8YP9Ie3sAc",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:afdd0fb4211fb2832d492d27cdc3fb24b6298986f8392f84fc6c9900a53a6c84",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Schema mismatch in the target database table\\\",\\n    \\\"Incorrect model configuration in dbt project files\\\",\\n    \\\"Missing table permission for the Airflow service account\\\"\\n  ],\\n  \\\"confidence\\\": 1,\\n  \\\"diagnosis_text\\\": \\\"The dbt build task 'transform' failed due to a database-level error: 'column \\\\\\\"value\\\\\\\" does not exist'. The compiled SQL query for the model 'unit_01' attempts to select the 'value' column from the table 'operations_source.unit_input', but this column is not present in that table.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Database error in run_results.json indicating the missing column 'value'.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  column \\\\\\\"value\\\\\\\" does not exist\\\\n  LINE 12:     select id, value from operations_source.unit_input\\\\n                          ^\\\\n  compiled code at target/run/rq1_operations/models/unit_01.sql\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model 'unit_01' failed execution because the column 'value' does not exist in the source table 'operations_source.unit_input'.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Error message from the dbt run_results.json file.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/0/message\\\",\\n      \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  column \\\\\\\"value\\\\\\\" does not exist\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"The compiled SQL attempting to access the non-existent column.\\\",\\n      \\\"native_name\\\": \\\"manifest.json\\\",\\n      \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n      \\\"quoted_value\\\": \\\"select id, value from operations_source.unit_input\\\",\\n      \\\"source\\\": \\\"dbt\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPl+VrcCGdugv8th/DV6ks5vQdH8Y98Xd881hEjaqBk0TVfm3r/enw+Gnm4QpVxH0GYd1QtOIeTfEQ50mWbwoicNw31UeRcbILQaegz3Z4YSig83ESpXBEYYDYZSyfnZqdT5GKJridqObALw==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327796,\n    \"candidatesTokenCount\": 553,\n    \"totalTokenCount\": 328349,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327796\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"25iRatzmCKDI-8YP9Ie3sAc\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:19:11 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4365",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

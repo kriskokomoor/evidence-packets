@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 327769,
+  "latency_seconds": 3.54258176201256,
+  "output_tokens": 752,
+  "provider_response_id": "vpiRasnpDairsOIPgIyW6AM",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:e7dfbfe02092ce0d6472ac62d7c00bfe5647d3fac192ab3ca499d7fa2e976c4b",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Schema mismatch in the operations_source.unit_input table\\\",\\n    \\\"Missing table or schema in the database\\\",\\n    \\\"Incorrect dbt model configuration\\\"\\n  ],\\n  \\\"confidence\\\": 0.95,\\n  \\\"diagnosis_text\\\": \\\"The dbt model 'unit_01' failed due to a database error stating that the column 'value' does not exist in the source table 'operations_source.unit_input'. The SQL query 'select id, value from operations_source.unit_input' was executed against the database, and the error indicated that the 'value' column is absent from the target table, implying a drift or error in the underlying table schema compared to the model definition.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt log entry showing the database error in model unit_01\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/facts/0/value\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql) column \\\\\\\"value\\\\\\\" does not exist\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model 'unit_01' failed during execution because the column 'value' does not exist in 'operations_source.unit_input'.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt run_results log confirms the status as error and contains the specific column-does-not-exist message.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/0/message\\\",\\n          \\\"quoted_value\\\": \\\"Database Error in model unit_01 (models/unit_01.sql)\\\\n  column \\\\\\\"value\\\\\\\" does not exist\\\\n  LINE 12:     select id, value from operations_source.unit_input\\\\n                          ^\\\\n  compiled code at target/run/rq1_operations/models/unit_01.sql\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The error was caught by the dbt run runner, returning a non-zero exit code (1).\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"Log entry from the dag-run shows the specific SQL command that failed.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/facts/0/value\\\",\\n      \\\"quoted_value\\\": \\\"Running command: ['/usr/bin/bash', '-c', 'cd /opt/airflow/evidence-packets/research/rq1/reference; rm -rf target; python -m evidence_packets.wrapper build --select unit_01 --vars \\\\\\\\'{\\\\\\\"operational_run_id\\\\\\\": \\\\\\\"manual__2026-08-26T15:47:02.132027+00:00\\\\\\\"}\\\\\\\\' --project-dir /opt/airflow/evidence-packets/research/rq1/reference --profiles-dir /opt/airflow/evidence-packets/research/rq1/reference']\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPjCbB8eAgqrgdwtNEWdhdE0kHtbDF8J65L+mCECx3cyXVgRto9zcExhhIsyroiWJcHqQiEBxaTtrhEDeHstx79J7JyK/4n+QPlKoAPVXY72Ab/r5LlgT7EbKCOG1wM/y7um1oR1SliXh2TA==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 327769,\n    \"candidatesTokenCount\": 752,\n    \"totalTokenCount\": 328521,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 327769\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"vpiRasnpDairsOIPgIyW6AM\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:18:41 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3494",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

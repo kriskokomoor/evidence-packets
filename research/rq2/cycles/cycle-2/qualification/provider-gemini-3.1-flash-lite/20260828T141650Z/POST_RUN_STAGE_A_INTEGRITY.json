@@ -1,0 +1,56 @@
+{
+  "audit_trail": {
+    "file_count_excluding_this_validation": 329,
+    "tree_sha256": "sha256:4be07c439da4c687dd85283e67b98222457f54e9a74146cac24b20206b77b9e9"
+  },
+  "checks": {
+    "all_25_complete_provider_responses_hash_verified": true,
+    "all_25_normalized_outputs_schema_valid": true,
+    "all_25_state_sequences_complete": true,
+    "all_41_frozen_component_hashes_match": true,
+    "all_provider_response_ids_present_and_unique": true,
+    "content_commit_matches": true,
+    "freeze_attestation_commit_matches": true,
+    "frozen_canary_pass_confirmed": true,
+    "no_attempt_002_exists": true,
+    "no_reconstruction_arm_request": true,
+    "rc1_integrity_passed": true,
+    "scientific_semantic_diff": 0
+  },
+  "external_inference_boundary": {
+    "primary_or_reconstruction_authorized": false,
+    "qualification_complete_stop_required": true,
+    "stage_b_authorized": false
+  },
+  "frozen_identities": {
+    "canary_audit_commit": "2a6e80ca259412d877d0e02ff70be51b0d5702bb",
+    "content_commit": "94c582209b40f2d8917261b74d32ea81a43186bf",
+    "freeze_attestation_commit": "800d2c55f2e5e0fd759b9322abf4b004700f5e50"
+  },
+  "qualification": {
+    "correct": 10,
+    "correct_classes": 6,
+    "gate_passed": true,
+    "represented_classes": 10,
+    "requests_completed": 25,
+    "requests_planned": 25,
+    "retries": 0,
+    "status": "PASS",
+    "validity": {
+      "context_accepted": 25,
+      "grader_executed": 25,
+      "isolation_valid": 25,
+      "resolver_executed": 25,
+      "schema_valid": 25
+    }
+  },
+  "rc1": {
+    "attested_components_matching": 25,
+    "attested_components_required": 25,
+    "semantic_drift": false,
+    "status": "PASS"
+  },
+  "schema_version": "rq2-cycle-2-post-qualification-stage-a-integrity-v1",
+  "status": "PASS",
+  "validated_at_utc": "2026-08-28T14:20:00Z"
+}

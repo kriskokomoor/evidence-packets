@@ -1,0 +1,64 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Source data connectivity issues",
+      "Database permission errors",
+      "Invalid SQL syntax in the dbt model"
+    ],
+    "confidence": 1.0,
+    "diagnosis_text": "The operational failure was caused by a data quality issue within the 'unit_01' model. Specifically, the dbt test 'not_null_unit_01_value' failed because the source data contained null values in the 'value' field. This triggered an assertion failure where the test expected 0 nulls but found 1 result, causing the dbt command to exit with return code 1, subsequently failing the Airflow task.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run results show that the model 'model.rq1_operations.unit_01' succeeded, but the test 'test.rq1_operations.not_null_unit_01_value.c11e731a28' failed.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/status",
+            "quoted_value": "fail",
+            "source": "dbt"
+          },
+          {
+            "description": "The test failed because it returned 1 result, violating the expectation of 0.",
+            "native_name": "run_results.json",
+            "pointer": "/results/1/message",
+            "quoted_value": "Got 1 result, configured to fail if != 0",
+            "source": "dbt"
+          }
+        ],
+        "text": "The unit test 'not_null_unit_01_value' failed due to unexpected null values in the source data."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "The dbt build command exited with a non-zero exit code, which forced the Airflow task to fail.",
+            "native_name": "dag-run.log",
+            "pointer": "/airflow.sdk.exceptions.AirflowException",
+            "quoted_value": "Bash command failed. The command returned a non-zero exit code 1.",
+            "source": "airflow"
+          }
+        ],
+        "text": "The dbt failure caused the overall Airflow DAG run to fail."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "dbt test result indicating failure count of 1.",
+        "native_name": "run_results.json",
+        "pointer": "/results/1/failures",
+        "quoted_value": 1,
+        "source": "dbt"
+      },
+      {
+        "description": "Airflow logs confirming the subprocess exit code is 1.",
+        "native_name": "dag-run.log",
+        "pointer": "/returncode",
+        "quoted_value": 1,
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:80f18c7e6cf1e309fab62c8f249ca91f92d726f9b9e311161f533bdd8700c22e",
+  "provider_response_sha256": "sha256:f28305a935d47ff75e9f8a427d136a0291df46fcfeb7d9aa59cbe8186b07582a",
+  "semantic_transform": "JSON data-model normalization only"
+}

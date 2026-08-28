@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 332094,
+  "latency_seconds": 4.039953566971235,
+  "output_tokens": 603,
+  "provider_response_id": "YJiRaoaYFeaf_uMP6rDdyA0",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:623b24ff2c54ee5b85c3ccbcd3a5a1cc5b159433ce1ceb29f1d90b7491f69be5",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Database connection failure\\\",\\n    \\\"Invalid SQL syntax in model\\\",\\n    \\\"Missing dependency\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The dbt build task 'transform' failed because the 'unique_unit_01_id' data test failed. The test checks if the column 'id' in the 'unit_01' model contains duplicate values. The failure occurred because the model code 'select 1::integer as id union all select 1::integer as id' generates two identical rows, violating the uniqueness constraint.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt run_results indicating the 'unique_unit_01_id' test failed with 1 failure.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/status\\\",\\n          \\\"quoted_value\\\": \\\"fail\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt test 'unique_unit_01_id' failed.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"Compiled code for the model 'unit_01' shows it generates two identical rows with id=1.\\\",\\n          \\\"native_name\\\": \\\"manifest.json\\\",\\n          \\\"pointer\\\": \\\"/nodes/model.rq1_operations.unit_01/compiled_code\\\",\\n          \\\"quoted_value\\\": \\\"select 1::integer as id union all select 1::integer as id\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The model 'unit_01' contains duplicate data.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"dbt run log confirming the test failed with 1 error.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": null,\\n      \\\"quoted_value\\\": \\\"2026-08-21T21:33:44.284339Z [info     ] \\\\u001B[0m21:33:44  \\\\u001B[31mFailure in test unique_unit_01_id (models/schema.yml)\\\\u001B[0m [airflow.task.hooks.airflow.providers.standard.hooks.subprocess.SubprocessHook] loc=subprocess.py:99\\\",\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPEYiC0VdYuJ+YG+3n9KhJnWNVs0rI+v1UQ8uzYyyfAHGkwzquPpzqy24hZFrBO2LKxuonR4ba+8yy2Wh2QGrFaF54DihebreAXAe4NHGDWKnQCJJjaLtMhssL2BB4FdGH+YU1st2//IEbPA==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 332094,\n    \"candidatesTokenCount\": 603,\n    \"totalTokenCount\": 332697,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 332094\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"YJiRaoaYFeaf_uMP6rDdyA0\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:17:08 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=3971",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

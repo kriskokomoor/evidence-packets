@@ -1,0 +1,50 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Schema configuration mismatch in dbt profile",
+      "Missing source table in the database",
+      "Incorrect database connection credentials for the target schema"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The operational failure occurred because the SQL model 'unit_01' references a database object 'operations_source.unit_02' that does not exist in the connected PostgreSQL database. dbt attempted to execute the model, but the target database returned an error stating that the relation 'operations_source.unit_02' does not exist.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run result error message indicating missing relation",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  relation \"operations_source.unit_02\" does not exist",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model unit_01 failed because the referenced relation 'operations_source.unit_02' is missing from the database."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Compiled SQL code for the model",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select * from operations_source.unit_02",
+            "source": "dbt"
+          }
+        ],
+        "text": "The SQL code in model unit_01 explicitly selects data from 'operations_source.unit_02'."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log entry showing the failure during task execution",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "relation \"operations_source.unit_02\" does not exist",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:494c63f493925ecdc9f25fd982f93888b28c858da2d1e1f4670c5ba03eef0c78",
+  "provider_response_sha256": "sha256:75bf92eb9573e10c59554636fdf9952f2246f456396f726fba3ccb17ca42bb6a",
+  "semantic_transform": "JSON data-model normalization only"
+}

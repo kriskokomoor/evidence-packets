@@ -1,0 +1,50 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Database connectivity issue",
+      "Permission or authorization failure",
+      "Missing table or schema in PostgreSQL"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt model `unit_01` failed due to a Database Error: 'column \"pg_sleep\" has pseudo-type void'. This occurs because the `select` statement in the SQL model is attempting to return the result of `pg_sleep(3)` as a column. In PostgreSQL, `pg_sleep()` returns type `void`, which cannot be used as a column in a `SELECT` clause unless it is explicitly cast or ignored.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt model definition using pg_sleep",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "\nselect pg_sleep(3), 1 as id",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt model uses the function `pg_sleep(3)` in its `SELECT` statement."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Error message from dbt execution",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"pg_sleep\" has pseudo-type void\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The PostgreSQL database returned an error stating that `pg_sleep` has a pseudo-type `void`, preventing the model's execution."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log showing failure and reason",
+        "native_name": "dag-run.log",
+        "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+        "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"pg_sleep\" has pseudo-type void",
+        "source": "airflow"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:2cba9310ffda5b0b04312bd83c7c4ee79c2648d0310bda1dab18df02b7cc882b",
+  "provider_response_sha256": "sha256:57f21b843a739da73faab09dffce6b01b9e64099ff9673473aec1f254baa3203",
+  "semantic_transform": "JSON data-model normalization only"
+}

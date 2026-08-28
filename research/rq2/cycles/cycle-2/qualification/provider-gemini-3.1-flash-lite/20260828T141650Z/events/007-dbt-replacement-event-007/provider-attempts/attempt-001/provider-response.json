@@ -1,0 +1,28 @@
+{
+  "http_request_id": null,
+  "immutable": true,
+  "input_tokens": 332220,
+  "latency_seconds": 4.466944324027281,
+  "output_tokens": 698,
+  "provider_response_id": "fJiRapvkBp3U_uMP5PKdoA4",
+  "requested_model": "gemini-3.1-flash-lite",
+  "response_body_sha256": "sha256:f28305a935d47ff75e9f8a427d136a0291df46fcfeb7d9aa59cbe8186b07582a",
+  "response_body_text": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\n  \\\"abstain\\\": false,\\n  \\\"alternatives_considered\\\": [\\n    \\\"Source data connectivity issues\\\",\\n    \\\"Database permission errors\\\",\\n    \\\"Invalid SQL syntax in the dbt model\\\"\\n  ],\\n  \\\"confidence\\\": 1.0,\\n  \\\"diagnosis_text\\\": \\\"The operational failure was caused by a data quality issue within the 'unit_01' model. Specifically, the dbt test 'not_null_unit_01_value' failed because the source data contained null values in the 'value' field. This triggered an assertion failure where the test expected 0 nulls but found 1 result, causing the dbt command to exit with return code 1, subsequently failing the Airflow task.\\\",\\n  \\\"factual_claims\\\": [\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"dbt run results show that the model 'model.rq1_operations.unit_01' succeeded, but the test 'test.rq1_operations.not_null_unit_01_value.c11e731a28' failed.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/status\\\",\\n          \\\"quoted_value\\\": \\\"fail\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        },\\n        {\\n          \\\"description\\\": \\\"The test failed because it returned 1 result, violating the expectation of 0.\\\",\\n          \\\"native_name\\\": \\\"run_results.json\\\",\\n          \\\"pointer\\\": \\\"/results/1/message\\\",\\n          \\\"quoted_value\\\": \\\"Got 1 result, configured to fail if != 0\\\",\\n          \\\"source\\\": \\\"dbt\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The unit test 'not_null_unit_01_value' failed due to unexpected null values in the source data.\\\"\\n    },\\n    {\\n      \\\"supporting_references\\\": [\\n        {\\n          \\\"description\\\": \\\"The dbt build command exited with a non-zero exit code, which forced the Airflow task to fail.\\\",\\n          \\\"native_name\\\": \\\"dag-run.log\\\",\\n          \\\"pointer\\\": \\\"/airflow.sdk.exceptions.AirflowException\\\",\\n          \\\"quoted_value\\\": \\\"Bash command failed. The command returned a non-zero exit code 1.\\\",\\n          \\\"source\\\": \\\"airflow\\\"\\n        }\\n      ],\\n      \\\"text\\\": \\\"The dbt failure caused the overall Airflow DAG run to fail.\\\"\\n    }\\n  ],\\n  \\\"supporting_references\\\": [\\n    {\\n      \\\"description\\\": \\\"dbt test result indicating failure count of 1.\\\",\\n      \\\"native_name\\\": \\\"run_results.json\\\",\\n      \\\"pointer\\\": \\\"/results/1/failures\\\",\\n      \\\"quoted_value\\\": 1,\\n      \\\"source\\\": \\\"dbt\\\"\\n    },\\n    {\\n      \\\"description\\\": \\\"Airflow logs confirming the subprocess exit code is 1.\\\",\\n      \\\"native_name\\\": \\\"dag-run.log\\\",\\n      \\\"pointer\\\": \\\"/returncode\\\",\\n      \\\"quoted_value\\\": 1,\\n      \\\"source\\\": \\\"airflow\\\"\\n    }\\n  ]\\n}\",\n            \"thoughtSignature\": \"EnEKbwERTTIPeZBVGe2yplFbgZNa4OpXnu3ZT2FaBQyUz2+tmvBdLrSKiQQocQ95tYg7JL1N9pllrtWWI64NiWxPr8brNY/fwZXWMeVOL18+5rvz2WXDF9/GzZFk5Cb+CyyHeiV1jXrTbZxIsBTpDf0FKw==\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 332220,\n    \"candidatesTokenCount\": 698,\n    \"totalTokenCount\": 332918,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 332220\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.1-flash-lite\",\n  \"responseId\": \"fJiRapvkBp3U_uMP5PKdoA4\"\n}\n",
+  "response_headers": {
+    "Accept-Ranges": "none",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close",
+    "Content-Type": "application/json; charset=UTF-8",
+    "Date": "Fri, 28 Aug 2026 14:17:36 GMT",
+    "Server": "scaffolding on HTTPServer2",
+    "Server-Timing": "gfet4t7; dur=4410",
+    "Transfer-Encoding": "chunked",
+    "Vary": "Origin,Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Gemini-Service-Tier": "standard",
+    "X-XSS-Protection": "0"
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-provider-response-evidence-v1"
+}

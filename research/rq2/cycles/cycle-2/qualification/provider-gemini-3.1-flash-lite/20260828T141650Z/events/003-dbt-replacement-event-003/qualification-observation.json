@@ -1,0 +1,42 @@
+{
+  "context_id": "0efa366827dcf24a438c6a5af7557a32",
+  "correct": true,
+  "event_id": "dbt-replacement-event-003",
+  "grade": {
+    "adjudicated_class": "data-quality-unique",
+    "alternative_discrimination": 1.0,
+    "brier_score": 0.0,
+    "correct": true,
+    "elapsed_seconds": 4.039953566971235,
+    "evidence_support": 0.0,
+    "input_bytes": 1006682,
+    "input_tokens": 332094,
+    "justified_abstention": false,
+    "output_tokens": 603,
+    "unsupported_assertions": 0
+  },
+  "grader_executed": true,
+  "implementation_class": "impl-006",
+  "input_sha256": "sha256:3354533d25932f08c02026abf82fb908c66cb33ef813e51e56c72d5d69258cd7",
+  "input_tokens": 332094,
+  "latency_seconds": 4.039953566971235,
+  "local_recovery": false,
+  "ordinal": 2,
+  "output_tokens": 603,
+  "provider_attempts": 1,
+  "provider_response_id": "YJiRaoaYFeaf_uMP6rDdyA0",
+  "request_payload_sha256": "sha256:f91a1359934435ae800171735b7cad067bfd41920a768ff327697e556b8ec807",
+  "resolver_executed": true,
+  "resolver_result": {
+    "counts": {
+      "AMBIGUOUS": 0,
+      "RESOLVED": 2,
+      "UNRESOLVED": 1,
+      "UNSUPPORTED": 0
+    },
+    "executed": true
+  },
+  "returned_model": "gemini-3.1-flash-lite",
+  "source_t0_identity": "4dadb40e9d6b5c4b2ba96d521cedce80",
+  "structured_output_valid": true
+}

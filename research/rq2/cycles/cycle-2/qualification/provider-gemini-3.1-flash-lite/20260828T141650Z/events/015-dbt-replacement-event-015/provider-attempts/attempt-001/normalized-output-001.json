@@ -1,0 +1,69 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Permanent configuration error in dbt project",
+      "Resource exhaustion in PostgreSQL during initial execution",
+      "Dependency conflict in Python environment"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The transformation task 'transform' initially failed with a database error triggered by a PL/pgSQL function call 'operations_source.unit_retry()'. This function explicitly raised an error, indicating a transient execution failure condition designed to be retried. The subsequent retry of the task succeeded, resulting in the successful creation of the model 'unit_01'.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "Log indicates the database error was explicitly raised by the PostgreSQL function.",
+            "native_name": "dag-run.log",
+            "pointer": "/materials/0/facts/0",
+            "quoted_value": "CONTEXT:  PL/pgSQL function operations_source.unit_retry() line 1 at RAISE",
+            "source": "airflow"
+          }
+        ],
+        "text": "The failure in the first attempt was caused by a deliberate RAISE statement inside the PL/pgSQL function 'unit_retry'."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Task status changed to up_for_retry.",
+            "native_name": "dag-run.log",
+            "pointer": "/materials/0/facts/0",
+            "quoted_value": "new_state=up_for_retry rows_affected=1 ti_id=01a03eb9-f087-7089-a170-48b9d878974b",
+            "source": "airflow"
+          }
+        ],
+        "text": "The task was correctly marked for retry by Airflow."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Second attempt successful for unit_01.",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/status",
+            "quoted_value": "success",
+            "source": "dbt"
+          }
+        ],
+        "text": "The second execution of the task succeeded."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Airflow log showing the initial failure and retry mechanism.",
+        "native_name": "dag-run.log",
+        "pointer": "/materials/0/facts/0",
+        "quoted_value": "Failure in model unit_01 (models/unit_01.sql)",
+        "source": "airflow"
+      },
+      {
+        "description": "dbt run result showing final success on retry.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "success",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:d74c9ff043681af5e634908aa1222ddde9a69332c0c953e39fd46832ba90cd3d",
+  "provider_response_sha256": "sha256:b38e83d8a2c62bd8cafdefe976413818bb0d8c882a0d56df5e807536544d7e8e",
+  "semantic_transform": "JSON data-model normalization only"
+}

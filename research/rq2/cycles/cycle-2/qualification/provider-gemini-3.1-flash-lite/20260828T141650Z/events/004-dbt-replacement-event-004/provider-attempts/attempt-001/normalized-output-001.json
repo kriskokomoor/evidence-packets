@@ -1,0 +1,57 @@
+{
+  "normalized_output": {
+    "abstain": false,
+    "alternatives_considered": [
+      "Incomplete database migration",
+      "Stale schema cache in database",
+      "Configuration discrepancy between dbt project and actual database schema"
+    ],
+    "confidence": 0.95,
+    "diagnosis_text": "The dbt model 'unit_01' is failing during execution because the referenced SQL query 'select id, value from operations_source.unit_input' references a column 'value' that does not exist in the source table 'operations_source.unit_input' within the 'rq1_qualification' database. This is explicitly confirmed by the dbt run_results.json which reports a 'Database Error: column \"value\" does not exist'.",
+    "factual_claims": [
+      {
+        "supporting_references": [
+          {
+            "description": "dbt run result error message indicating the column does not exist",
+            "native_name": "run_results.json",
+            "pointer": "/results/0/message",
+            "quoted_value": "Database Error in model unit_01 (models/unit_01.sql)\n  column \"value\" does not exist\n  LINE 12:     select id, value from operations_source.unit_input\n                          ^\n  compiled code at target/run/rq1_operations/models/unit_01.sql",
+            "source": "dbt"
+          }
+        ],
+        "text": "The dbt model execution failed because the column 'value' is missing from the table being queried."
+      },
+      {
+        "supporting_references": [
+          {
+            "description": "Compiled SQL code for the model",
+            "native_name": "manifest.json",
+            "pointer": "/nodes/model.rq1_operations.unit_01/compiled_code",
+            "quoted_value": "select id, value from operations_source.unit_input",
+            "source": "dbt"
+          }
+        ],
+        "text": "The model 'unit_01' includes 'value' in its SELECT statement."
+      }
+    ],
+    "supporting_references": [
+      {
+        "description": "Log showing the specific error returned from the database during task execution.",
+        "native_name": "dag-run.log",
+        "pointer": null,
+        "quoted_value": "column \"value\" does not exist",
+        "source": "airflow"
+      },
+      {
+        "description": "Run results confirming the status is 'error'.",
+        "native_name": "run_results.json",
+        "pointer": "/results/0/status",
+        "quoted_value": "error",
+        "source": "dbt"
+      }
+    ]
+  },
+  "normalized_output_sha256": "sha256:82d4b53fc0a7723f3bf288bb8a16e4975992095a0e042cf7a22b87539c29afaf",
+  "provider_response_sha256": "sha256:11b5edd60252522b0a1cade9aad4e0338505bc6baa06cf364cec33abb6d0c2b3",
+  "semantic_transform": "JSON data-model normalization only"
+}
