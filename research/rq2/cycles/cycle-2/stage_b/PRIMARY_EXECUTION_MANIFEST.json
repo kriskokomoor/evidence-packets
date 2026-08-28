@@ -1,0 +1,1191 @@
+{
+  "all_25_events_retained": true,
+  "event_membership_changed": false,
+  "events": [
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "1a835322bedc90474925e78ae56f10ea386f5a34beaf5537424ea6ccd3f6b70f",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/001-durable-t0.json",
+          "presentation_sha256": "sha256:4764c4c5577ac0e966f77517854be12dca1f47a19c602d3889058766ab794b77",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-001:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "31dab995b89d457c279a44fa9ba81a4397398f3bbee9ef9e8e841c8fecd0fd66",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/001-reconstruction-tn.json",
+          "presentation_sha256": "sha256:f08f17ca10f703bb58505b43f0cf13e4186747a6d2d7d206eeae949f6fa0c360",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-001:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-001",
+      "implementation_class": "impl-005",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "434430e0-9c5c-49fd-86e1-b7265810186b",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "61b6df0f-7786-4121-88d6-4f09ccd7ff97",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 0,
+      "t0_capture_id": "ce9179b739b6d8386da63848fa9fbc23",
+      "t0_capture_path": "research/rq1/study/runs/impl-005/run-3",
+      "tn_capture_id": "dcacc8ba33ca8303303b521fd5cf2436",
+      "tn_capture_path": "research/rq1/study/runs/impl-005/run-4"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "3090f2817c53a0cb1bd67d7dbb62d91574d93353e1081d806980d407360360b6",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/002-durable-t0.json",
+          "presentation_sha256": "sha256:51f6e713d200db96d03e5789b38c1f5fcd63f785c0ce0c5e20c491ccfa5e09d0",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-002:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "fcca9dbe2bcea31b2c52ff7f0fda74485071e35af7250ed1cc083ef43cc44550",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/002-reconstruction-tn.json",
+          "presentation_sha256": "sha256:b02786037a089e52f46e4629e6c7f9019022cea5502f9377e40f065ba2aea4a6",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-002:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-002",
+      "implementation_class": "impl-005",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "2fb05235-a114-4585-ad1e-370991f9a20a",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "30451014-9d08-4ca5-854e-7978fbe4555f",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 1,
+      "t0_capture_id": "4628172bd7bef042af191da24d9d57c7",
+      "t0_capture_path": "research/rq1/study/runs/impl-005/run-2",
+      "tn_capture_id": "c09bd72caaf62689a5ab3ceb8828a7a0",
+      "tn_capture_path": "research/rq1/study/runs/impl-010/run-2"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "eb91913a6967480ac0438239d6638fe01eff5677926a197ddc241457874197f0",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/003-durable-t0.json",
+          "presentation_sha256": "sha256:3354533d25932f08c02026abf82fb908c66cb33ef813e51e56c72d5d69258cd7",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-003:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "19d25571c98edebddb70f08358e0f6a13aaa212085c04baa4aa2cdbc29532461",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/003-reconstruction-tn.json",
+          "presentation_sha256": "sha256:ebb58acc14af6fd56123857845a02ad0158a308f3a01209e49d0a128f5ffd5be",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-003:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-003",
+      "implementation_class": "impl-006",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "939c8ba1-61ea-4b44-b15c-c52b14ca173d",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "84da3da4-9f1a-4ef8-b8f2-5d88c80cf019",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 2,
+      "t0_capture_id": "4dadb40e9d6b5c4b2ba96d521cedce80",
+      "t0_capture_path": "research/rq1/study/runs/impl-006/run-4",
+      "tn_capture_id": "ac474166e4dec96f63a23d12d4c2c135",
+      "tn_capture_path": "research/rq1/study/runs/impl-009/run-5"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "5a028cfeabbb30ec9f5e337c5de26e0622a2ce640585d53aed8ccff3c667111f",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/004-durable-t0.json",
+          "presentation_sha256": "sha256:e2407cc17de72efe10655a78151668f48eebfa2a304986e2c0635276e481e47b",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-004:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "e546ad6c05d1ed91b6dbe52b6ac7348d868f2e9dde00da607de80f1dbd957df5",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/004-reconstruction-tn.json",
+          "presentation_sha256": "sha256:660d53b56ab86537d47ae2a3d472820f58005bceb9be07a4c8a64c58237b920e",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-004:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-004",
+      "implementation_class": "impl-005",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "c6b2ac69-d4fb-4f1e-b1f4-f0be0f8ac4bf",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "220d0e91-49c8-4bfb-bf55-1580ee1ac840",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 3,
+      "t0_capture_id": "2effc8efcf85dca771615f46cf278283",
+      "t0_capture_path": "research/rq1/study/runs/impl-005/run-1",
+      "tn_capture_id": "dfa00719b1f8b46f28aa93dc8af82eb9",
+      "tn_capture_path": "research/rq1/study/runs/impl-012/run-3"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "a0bb0cb87a1a0ceb05d52b1e9ec3eea278aec00112b4f4d20cd089a71688f832",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/005-durable-t0.json",
+          "presentation_sha256": "sha256:839aadbc49717f7b5c734308b9a3e0f93cdfd8e6703525e79d4ecc010062217c",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-005:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "8228b02da3ce8e99b4bd0bf59da1d7ad4d6a5ec03ed284790fd950bca3d25555",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/005-reconstruction-tn.json",
+          "presentation_sha256": "sha256:247c6bfd169b0f1437eda71cb191a339ba6b3602cfba1c44659e416835463841",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-005:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-005",
+      "implementation_class": "impl-009",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "7998e0f0-5607-426e-b513-b2e9dd452594",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "5ef15e21-fa28-4d85-bcdd-80c776f7a6dd",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 4,
+      "t0_capture_id": "9adcf6b6c06cb7c6c796a55f20442bf9",
+      "t0_capture_path": "research/rq1/study/runs/impl-009/run-2",
+      "tn_capture_id": "6788a87521dc8b9b509388e6b759f200",
+      "tn_capture_path": "research/rq1/study/runs/impl-001/run-5"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "d4a930a5395724a4a83797c1dc280d67821cb0daa7e97b1aae663ee367136f29",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/006-durable-t0.json",
+          "presentation_sha256": "sha256:dfde06c7b458a9956d86bea59ba26a98a7d438a9c2d838519c59c0709e1d639a",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-006:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "6e7689c9ead9f667d12146d16014a7cfd993eabff79c15ade3a23630835b54c9",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/006-reconstruction-tn.json",
+          "presentation_sha256": "sha256:e779fad42cf5830491a72beb5fab166985c1aee8d429b769f3521a952b8b026e",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-006:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-006",
+      "implementation_class": "impl-002",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "1d269df7-54e8-4f44-987e-ed1cb2e797a8",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "019d6adb-e7b1-4793-bd2f-14991d5a8221",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 5,
+      "t0_capture_id": "4245812d1ec22ec31fa2ecbb96aed40b",
+      "t0_capture_path": "research/rq1/study/runs/impl-002/run-3",
+      "tn_capture_id": "f81903a7efad88b300a8c6fd8a511069",
+      "tn_capture_path": "research/rq1/study/runs/impl-009/run-1"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "7840cc5abb80fb816915cc538190eb55afcfaf163f61e33270acbc7e2fa7fdd0",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/007-durable-t0.json",
+          "presentation_sha256": "sha256:79f097ab4145d1857c48c6930470f9ade039942c01e810dbc5400d92f3119359",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-007:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "ca3f3ab0e176f22cbfa8df99c13c0862c0f8c0dc507e3bdb404c0d9ec5e5c5d0",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/007-reconstruction-tn.json",
+          "presentation_sha256": "sha256:a6fa136829c234c5b7db46a4a8b95c42caf373be3119766c9fba4ae03ff2cb26",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-007:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-007",
+      "implementation_class": "impl-012",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "e4e05dba-f118-47b1-8bbb-768f20a5bea7",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "55474310-2e59-48e4-8df1-3f19a0ce7ed6",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 6,
+      "t0_capture_id": "5ec5e0c5efc6eb65adcbc98e91d60a86",
+      "t0_capture_path": "research/rq1/study/runs/impl-012/run-2",
+      "tn_capture_id": "8fcef80fd254d7dcff2c64919de8085d",
+      "tn_capture_path": "research/rq1/study/runs/impl-011/run-5"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "d4d24a67b89cdf7ad80d4c2d58d77a410442be47c3bd59961b19408c1b8a501f",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/008-durable-t0.json",
+          "presentation_sha256": "sha256:668cb13c6f262d15fdfcd538ca21ba54a1ad4cbc3df76d01a1f2cd0c62fc0450",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-008:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "718f7bffac6688d824445b728b4882596e077be3a4668b146750913575adaf48",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/008-reconstruction-tn.json",
+          "presentation_sha256": "sha256:bc3017d6d0b075f447edd95d722a548b27a5c4761c605d5fe7a8cae67e9eece7",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-008:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-008",
+      "implementation_class": "impl-007",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "552484f9-26bc-4592-b0a0-42d51e7b3625",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "6f78b81f-d139-47ad-a13c-decdf6f8cddb",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 7,
+      "t0_capture_id": "ccda35f496be14055e9e21da71425156",
+      "t0_capture_path": "research/rq1/study/runs/impl-007/run-5",
+      "tn_capture_id": "9d7fb6d37d69ebb3dd1fc85c85fca4b5",
+      "tn_capture_path": "research/rq1/study/runs/impl-004/run-3"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "b748806a3089149b2212eab0799854906520e44428c37aca9471abb7b623aa08",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/009-durable-t0.json",
+          "presentation_sha256": "sha256:59f123618a9dbb7f4ca3f88797e875e731fa81513319855c603f0e75cbaf68d9",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-009:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "684222d8b05eb781173b9bdbaaebb7bc983303afaaf1256beb60d7097e095757",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/009-reconstruction-tn.json",
+          "presentation_sha256": "sha256:b1dfd96090adfd6252f3f8ec33a852a50955e43af60428f96a450c6c2a0822dc",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-009:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-009",
+      "implementation_class": "impl-012",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "d85e12cd-2de5-451e-abac-bb4ae2a86040",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "3e232c1f-7687-4120-a1b2-3b8c1ac73d8a",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 8,
+      "t0_capture_id": "6ae13d079e95aade9ff302e016d14b68",
+      "t0_capture_path": "research/rq1/study/runs/impl-012/run-5",
+      "tn_capture_id": "3911251781710342bb6a93cfcac5a011",
+      "tn_capture_path": "research/rq1/study/runs/impl-001/run-4"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "8bd0b83c51db8d73ab069769bfe1a2e54773c8b3da94ee28eaae4491b9d18ab4",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/010-durable-t0.json",
+          "presentation_sha256": "sha256:be88763edeee700696a5d67949b50274bda6f04660903371169afccfa8d6662d",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-010:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "5b4d72b482addb4a257035e553085a04d5d10ea39be33189a28862bc8f5303f4",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/010-reconstruction-tn.json",
+          "presentation_sha256": "sha256:b5ed9cfc4b43e88eb59123d57835a0ba3009147b5636499a4af2b86aecf06a44",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-010:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-010",
+      "implementation_class": "impl-001",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "93dc4e05-7bc1-410e-a0b7-33bc87e0a90d",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "05f8f37d-04d8-4f8f-b65c-9ed180021937",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 9,
+      "t0_capture_id": "e810fc705adabf67328b3f35ee7a5f88",
+      "t0_capture_path": "research/rq1/study/runs/impl-001/run-2",
+      "tn_capture_id": "c2a0293130421184baf3d5c8d3041f1b",
+      "tn_capture_path": "research/rq1/study/runs/impl-010/run-4"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "3a8a716ae403353cf386ebaa1e5becb0ada956a8910f7c27f6c2d40b57066c6b",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/011-durable-t0.json",
+          "presentation_sha256": "sha256:ddde894c4af6a6ca282bdc0e04a6c42c7fc852734858206dd038e72d145b0427",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-011:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "301e1d27c052c5f0ffe4dfa67ba5d3c7382c8b0993767a8f54b09758fc03387b",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/011-reconstruction-tn.json",
+          "presentation_sha256": "sha256:6026a93c7ef5d8004d9449f6da8f33de1576d6a2d5dd0cd6c69f92ba1557a0aa",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-011:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-011",
+      "implementation_class": "impl-002",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "a712136c-a0bc-4c4a-9ad6-47ceeb1acd71",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "c81a3e08-4613-4541-9e98-c0507c856b73",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 10,
+      "t0_capture_id": "b32e124e1a72773466df92846bb7bf4b",
+      "t0_capture_path": "research/rq1/study/runs/impl-002/run-5",
+      "tn_capture_id": "d19927de241ca61fb87aa6d42f8c9e57",
+      "tn_capture_path": "research/rq1/study/runs/impl-011/run-1"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "89df1882fb195ab56c7eecdda1ab340ad07d756d6db57d526eadafb29991dee6",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/012-durable-t0.json",
+          "presentation_sha256": "sha256:d3123da283e2f662f404a5dae156981189a106628733fcd72d3c207ca248671d",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-012:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "2b1305a59095bed5f57da3bf957ca99ef591c2e051e477e3833e66602cfa3a97",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/012-reconstruction-tn.json",
+          "presentation_sha256": "sha256:b75f8024939e7ca094e292b5a47e7fbb395ff504c9f8f3eb4b7dec57e90ff8da",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-012:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-012",
+      "implementation_class": "impl-009",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "d453d1cc-0edf-4fad-8ba4-c078f061664e",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "4d7a13e2-8018-4312-941c-8e61ef4a5472",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 11,
+      "t0_capture_id": "6d454d60a34e0084a8120ef7cfcd944e",
+      "t0_capture_path": "research/rq1/study/runs/impl-009/run-3",
+      "tn_capture_id": "dc59ec23ed31c679fd30f62d5ab86c67",
+      "tn_capture_path": "research/rq1/study/runs/impl-012/run-1"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "ab0b90e37c3a87ae75ce5312e1c5f7e136c40c96ab4defee46bd0c2ed3aedd23",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/013-durable-t0.json",
+          "presentation_sha256": "sha256:139a3a853a90d5c8556beed9a987adb70779afa37b07c30fb66ed24784d5a7ef",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-013:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "6ef8f2eaaeefd0b1919eaae0aad2deb6c4be533c9d28f039595f4311ed83a2d8",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/013-reconstruction-tn.json",
+          "presentation_sha256": "sha256:6f710860fb50feeaa4ba227d0cae44cb62dd9c2b4fb339aa4bed9773e6d9bea1",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-013:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-013",
+      "implementation_class": "impl-011",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "7fd664cc-46ad-45d1-9fdf-5ba4ea6fddb0",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "2997c07a-eb81-43a8-a9da-ff97400f181f",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 12,
+      "t0_capture_id": "c601c971bf43a09843b5ba4e8f89ebbe",
+      "t0_capture_path": "research/rq1/study/runs/impl-011/run-3",
+      "tn_capture_id": "dbc7cf0d76efa822b6a69cbe37265431",
+      "tn_capture_path": "research/rq1/study/runs/impl-004/run-2"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "4c6ea4d8fa2d189796bb31d6f0ca02576a4d7e2b0db1697fa8613de5b30ba4cd",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/014-durable-t0.json",
+          "presentation_sha256": "sha256:ed5a9291caddad74059aef16d59de414461af220cc8f9a109c2d9fff7ea25483",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-014:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "fbc50c25d70754156c111fd9000b703764cfc54938fdc7f4654f7f9de9735057",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/014-reconstruction-tn.json",
+          "presentation_sha256": "sha256:3ec7b5689f1644e2695f1e445704c3c7fc178bd76942a99d60af94cffb6a6756",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-014:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-014",
+      "implementation_class": "impl-006",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "40edf9e1-41b4-4400-a154-259028230bad",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "f70fa9dd-1c91-4de0-b5ee-c87d0c8c38b1",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 13,
+      "t0_capture_id": "c0f9351c8eaa73b6f0a69ca4c9db946c",
+      "t0_capture_path": "research/rq1/study/runs/impl-006/run-1",
+      "tn_capture_id": "9d12117c7ec36fd6b7c5a70e094ae922",
+      "tn_capture_path": "research/rq1/study/runs/impl-001/run-3"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "2473caff7a15827f2a5827f859c89995add5cb6499896ed131eb772751a228e0",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/015-durable-t0.json",
+          "presentation_sha256": "sha256:bd2c2aa512ad8cffc9c22bdbdbca6e154217927883e958302a4e5801290b2966",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-015:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "e16decfd0e96c4d4d30f21d4adc8b59cdf3b75d244b72c2aac5135efb561d490",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/015-reconstruction-tn.json",
+          "presentation_sha256": "sha256:d8ce36952b45869553ab227e33f23d5362971d87ff33520125bd6bc85a8c7224",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-015:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-015",
+      "implementation_class": "impl-010",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "f4bf6c16-e4eb-41e1-b165-a9fdbe142c56",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "c6258c17-42ce-4e20-92e4-e133ab35eb9a",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 14,
+      "t0_capture_id": "4d3bcc486289b04405549081be59fc8d",
+      "t0_capture_path": "research/rq1/study/runs/impl-010/run-5",
+      "tn_capture_id": "096a83cbf93643e753c5a2d839d9106e",
+      "tn_capture_path": "research/rq1/study/runs/impl-002/run-1"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "1b59b02923b6051795022267670723bed8dec5264f3c32754008d15cc6d2143f",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/016-durable-t0.json",
+          "presentation_sha256": "sha256:b1fb0a3093302c550ed30e1a92fde92effc7c917f517f83c027ae200906935e1",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-016:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "a9d1470a1db31abb8b3c6d70472160875f45f0cf188b39e03de1183fad6597ef",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/016-reconstruction-tn.json",
+          "presentation_sha256": "sha256:41dc443e82705f6452f2e8873348f3a196c4eb9a3fd89349f21ab0bcf0b9e9fc",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-016:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-016",
+      "implementation_class": "impl-004",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "16f9a634-2c93-4faf-a580-91a3171fcecd",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "80ef3504-1248-4f28-9cc0-e31a9b6cf44e",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 15,
+      "t0_capture_id": "4011ae6a676d7e8e7677b77735c550c2",
+      "t0_capture_path": "research/rq1/study/runs/impl-004/run-5",
+      "tn_capture_id": "72b8744418f0dccb2cf86c98306c04ab",
+      "tn_capture_path": "research/rq1/study/runs/impl-007/run-4"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "8ec33a3afcdd6115ba85591d45ea1886ab1efd3ff6c36d2a6f16bdd0a05bc39b",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/017-durable-t0.json",
+          "presentation_sha256": "sha256:641157275b56b9089c84ffaa5e91d81f10d4ef7ce5105dec85ea21d061666ded",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-017:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "3bb692e9092632ac42dde8b5dfa626892d6936e5088f45f594a086e6a1732841",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/017-reconstruction-tn.json",
+          "presentation_sha256": "sha256:0f5c223fd0b2f4a9ecb0c50b05fd653dc76213a8f7c3c11e1b424a161663a47a",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-017:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-017",
+      "implementation_class": "impl-011",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "364a51b5-10dc-43fa-a2e7-addccb8f189b",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "3fb028a8-17a5-4255-890a-128a6cc07c83",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 16,
+      "t0_capture_id": "8dcf2acf4a50a0f0f546eeef801c72f9",
+      "t0_capture_path": "research/rq1/study/runs/impl-011/run-4",
+      "tn_capture_id": "5875632bff6396bd1ac9dd02b2488ecd",
+      "tn_capture_path": "research/rq1/study/runs/impl-010/run-1"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "0b047379d312c8be7219f33148703eda18172cac23ce176dd1a086a2559efae1",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/018-durable-t0.json",
+          "presentation_sha256": "sha256:f081a8c42e3864b6c6892d12f51babb9fe146ccee93bf9c1b5f5abe2be50427d",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-018:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "d98316a42de009463333a53a28a331c936da9cbd186757e357e2019a00ea0630",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/018-reconstruction-tn.json",
+          "presentation_sha256": "sha256:5044304257c5dcbb6a23e054d06e03d55e2fa598b702210ce856be35cdba6fbd",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-018:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-018",
+      "implementation_class": "impl-004",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "5ce0052b-16b8-4aef-93bd-3e2a51f5b3e4",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "de3da1fd-a9d9-4ec2-9b32-35b1e65bdbec",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 17,
+      "t0_capture_id": "fa7737e24a94828f4eab3cc1710dddf8",
+      "t0_capture_path": "research/rq1/study/runs/impl-004/run-4",
+      "tn_capture_id": "fddd0125a34bff49e47025ee4760d636",
+      "tn_capture_path": "research/rq1/study/runs/impl-006/run-5"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "5914a85a8e4aecdf2e81379c0f1ed28286ca6d03b2bd0907b67382bca8bf20aa",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/019-durable-t0.json",
+          "presentation_sha256": "sha256:ab15337fe9a28eb4d8cb90907b09a0aa40046e63ec841557c910017d202b6c0a",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-019:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "1893779bb85a46811d33415b2972767a04e4ce1e93ba1ea484d06719276ee6fb",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/019-reconstruction-tn.json",
+          "presentation_sha256": "sha256:a0ff1f8f66536411a00288d65e971290f3333272e235868845126bbad45178d0",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-019:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-019",
+      "implementation_class": "impl-012",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "78dd8614-065d-42bb-927a-05a0ff503479",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "5c2f2c2e-279c-4e0e-a9b1-6207d6558354",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 18,
+      "t0_capture_id": "c225b639d0ad7078088bd853722bbb3d",
+      "t0_capture_path": "research/rq1/study/runs/impl-012/run-4",
+      "tn_capture_id": "f5c099acea70542a585c70f778129418",
+      "tn_capture_path": "research/rq1/study/runs/impl-007/run-2"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "ba4085439312cbb54f4a8dce6024ec19f5bd376570d5fe6f7d28e84fe3a26890",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/020-durable-t0.json",
+          "presentation_sha256": "sha256:5da2723db72ae33c5665db2c0e4050ec3ab939203f110393c267686a4cd3d94a",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-020:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "1408184221f0603494739f1f70ebf7db250f5ef11020e35fed2c49c5b61f4570",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/020-reconstruction-tn.json",
+          "presentation_sha256": "sha256:44580cbf6a490dbe0e165f9070db842f08538340113dda0038b859814431545b",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-020:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-020",
+      "implementation_class": "impl-002",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "80af3f49-9008-4c6e-8fe1-f142adf9b79e",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "09a20411-cf04-4d8f-a987-1bfc81fb52f0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 19,
+      "t0_capture_id": "5e745cbd3dae7bdb65582ff2f038ec70",
+      "t0_capture_path": "research/rq1/study/runs/impl-002/run-2",
+      "tn_capture_id": "446d2da57a63b108f6171b25762b79e9",
+      "tn_capture_path": "research/rq1/study/runs/impl-006/run-2"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "f994db3e6c612efda59f57f71fc66c9d67e44c2d8e29b10c6af21277019f28f3",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/021-durable-t0.json",
+          "presentation_sha256": "sha256:acb06d845b977c61b0f7a47bd61f3bb69a027145a7def6c479fbd80563f58d11",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-021:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "ad9817ff56ca3a579a2964d0c294c87fc0a6d3304c03b5af9070727e0ce6392f",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/021-reconstruction-tn.json",
+          "presentation_sha256": "sha256:e5bdb089a19492b59bb2d243c17d869f0e3436043e008ddf287f3e3507b35b32",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-021:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-021",
+      "implementation_class": "impl-011",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "226db1a5-2921-4b46-baa6-e1c37fa37815",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "5855c749-36ad-4fc7-870f-f6ea55792018",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 20,
+      "t0_capture_id": "76546bf91098f27b2d9d38ee0b9b5b3e",
+      "t0_capture_path": "research/rq1/study/runs/impl-011/run-2",
+      "tn_capture_id": "616423cb718de623a7f0eba04f5629d0",
+      "tn_capture_path": "research/rq1/study/runs/impl-007/run-1"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "cff4793bb2f76557064c82259d4b9c81a5c2f46b6eef485ae0f3b294c4cfcf2d",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/022-durable-t0.json",
+          "presentation_sha256": "sha256:f7f522eb85ad946275282a04e4f08a9fcc13a6ad38179611a2a557651db3554a",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-022:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "ef374b487ff5a37e2a49973d738cf48087b60d0dc8655ca0da19083b3b3885fc",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/022-reconstruction-tn.json",
+          "presentation_sha256": "sha256:d27a3995a9bbf9f57ed99513b6731fad62512d0f308481f6808861cd6befa918",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-022:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-022",
+      "implementation_class": "impl-007",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "dc9bc22f-7ac2-4a59-8cc7-11ca203294aa",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "a3110813-2520-4fad-b333-1130035480ba",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 21,
+      "t0_capture_id": "dd02014d5fff7d4988f0c74f72207b23",
+      "t0_capture_path": "research/rq1/study/runs/impl-007/run-3",
+      "tn_capture_id": "370b6d00aea81dbbf0397629d430abe3",
+      "tn_capture_path": "research/rq1/study/runs/impl-006/run-3"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "f4348e1bd16b04d3b6a5008949bb5a708eed58a8af047c9c0baabd547f1c1126",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/023-durable-t0.json",
+          "presentation_sha256": "sha256:59b1269026c73f10307183c867c231d458aa5483f1ff84d40918ae03ba2d439d",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-023:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "2e1502baf234b2bd2058949c228abad6a295c3e3316d4728bbaaa5fc29a82b2e",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/023-reconstruction-tn.json",
+          "presentation_sha256": "sha256:a903b64d380a72484ae57691a132e06b1716e97b8fb800f9bdf784b351b6d939",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-023:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-023",
+      "implementation_class": "impl-001",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "857bfbf9-5dbe-46e4-9bec-96460fd39cb6",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "5724dbcd-7170-46bd-9674-b041b87147ba",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 22,
+      "t0_capture_id": "ea76b0df416e5f0cf6d2f84e1755b3c4",
+      "t0_capture_path": "research/rq1/study/runs/impl-001/run-1",
+      "tn_capture_id": "1a9917a78d0e32da6a17bcd7b5dbeee8",
+      "tn_capture_path": "research/rq1/study/runs/impl-010/run-3"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "e8af0e70460e9dd7a9bd010a07f233eabe34addf7092af7b7155993878728413",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/024-durable-t0.json",
+          "presentation_sha256": "sha256:ebb417d1fda6e5c355ff26efad79727710ea13de78d18dd0f1421172750d1de3",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-024:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "190cd04abc019afcc76c2001df8b753544b30934b0460bfad3ce36102ba6d1a1",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/024-reconstruction-tn.json",
+          "presentation_sha256": "sha256:35e4f7ae27f46144f031f57be398e77e514eb3f808eba919a14a618907e02235",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-024:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-024",
+      "implementation_class": "impl-004",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "1305fc34-5af7-47f2-9020-c7f943b7339c",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "b69ff484-62e5-4a51-abba-71d953acb054",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 23,
+      "t0_capture_id": "808abe72ff2c4d6ab4d6f837ee4d5394",
+      "t0_capture_path": "research/rq1/study/runs/impl-004/run-1",
+      "tn_capture_id": "55b532552dc5fe748aebb6fd3185adc5",
+      "tn_capture_path": "research/rq1/study/runs/impl-009/run-4"
+    },
+    {
+      "arms": [
+        {
+          "arm": "durable_t0",
+          "presentation_file_sha256": "3ad51de541588a00bc5a43388d0470de60490a9295f09d67d4d61d8b2ec10d84",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/025-durable-t0.json",
+          "presentation_sha256": "sha256:a68015d83a26e7d4f6139ebf7532a17bd39a918fc28d94dcd09aebe0dc9bf4af",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-025:durable_t0"
+        },
+        {
+          "arm": "reconstruction_tn",
+          "presentation_file_sha256": "3ccfc784fbe9a1d820636f0779c1bb6ab43d2fde56143b181e83e75c2ca0516c",
+          "presentation_path": "research/rq2/cycles/cycle-2/stage_b/presentations/025-reconstruction-tn.json",
+          "presentation_sha256": "sha256:aab8665cbdead30cf1b3cb4c5fcb3c84d2a24a0efd8b3c82332c9c21440657ab",
+          "provider_visible_arm_label": false,
+          "request_id": "dbt-replacement-event-025:reconstruction_tn"
+        }
+      ],
+      "event_id": "dbt-replacement-event-025",
+      "implementation_class": "impl-002",
+      "manipulation_check": {
+        "artifact_set_preserved": true,
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "coherent_successor_bundle": true,
+        "ground_truth_and_arm_labels_model_facing": false,
+        "reconstruction_deterministic_replay": true,
+        "t0_bundle_invocation_id": "2ec0ab2c-91fb-4fe9-98bd-373a0bc659c2",
+        "t0_durable_exact_frozen_packet": true,
+        "tn_bundle_invocation_id": "7abcfd0d-5deb-4fda-a1be-88d5eb6f2e0c",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ],
+        "valid": true
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 24,
+      "t0_capture_id": "4bfbbb488af0b1fd0b7ca5e3aced0820",
+      "t0_capture_path": "research/rq1/study/runs/impl-002/run-4",
+      "tn_capture_id": "f5f8d1db8ba1bb60c0acfce997e53442",
+      "tn_capture_path": "research/rq1/study/runs/impl-005/run-5"
+    }
+  ],
+  "matched_events": 25,
+  "primary_requests": 50,
+  "qualification_performance_used": false,
+  "renderer": "evidence_packets.rq1.presentations.build_packet:rq1-view-v0.4.0",
+  "schema_version": "rq2-cycle-2-primary-execution-manifest-v1",
+  "selection_rule": "DBT-NEXT-DISJOINT-v1",
+  "source_event_manifest": "research/rq2/freeze_candidate/DBT_EVENT_MANIFEST.json",
+  "source_event_manifest_canonical_sha256": "sha256:64e225733987227bcb379150c37edca6c05c43be5ae2e94e842fb0adb67a8f9d",
+  "source_event_manifest_file_sha256": "3460543527ecb2e47afe2cf8ad3e9f62e932ca499467e17243fc193498fdc0fc",
+  "status": "STAGE_B_CONTENT_NOT_YET_ATTESTED_NO_INFERENCE_AUTHORIZED"
+}

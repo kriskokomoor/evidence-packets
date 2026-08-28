@@ -1,0 +1,366 @@
+{
+  "event_pairs": 25,
+  "ground_truth_consulted": false,
+  "order": [
+    {
+      "event_id": "dbt-replacement-event-018",
+      "execution_ordinal": 1,
+      "pair_ordinal": 1,
+      "request_id": "dbt-replacement-event-018:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-018",
+      "execution_ordinal": 2,
+      "pair_ordinal": 1,
+      "request_id": "dbt-replacement-event-018:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-013",
+      "execution_ordinal": 3,
+      "pair_ordinal": 2,
+      "request_id": "dbt-replacement-event-013:durable_t0",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-013",
+      "execution_ordinal": 4,
+      "pair_ordinal": 2,
+      "request_id": "dbt-replacement-event-013:reconstruction_tn",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-021",
+      "execution_ordinal": 5,
+      "pair_ordinal": 3,
+      "request_id": "dbt-replacement-event-021:durable_t0",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-021",
+      "execution_ordinal": 6,
+      "pair_ordinal": 3,
+      "request_id": "dbt-replacement-event-021:reconstruction_tn",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-016",
+      "execution_ordinal": 7,
+      "pair_ordinal": 4,
+      "request_id": "dbt-replacement-event-016:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-016",
+      "execution_ordinal": 8,
+      "pair_ordinal": 4,
+      "request_id": "dbt-replacement-event-016:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-005",
+      "execution_ordinal": 9,
+      "pair_ordinal": 5,
+      "request_id": "dbt-replacement-event-005:durable_t0",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-005",
+      "execution_ordinal": 10,
+      "pair_ordinal": 5,
+      "request_id": "dbt-replacement-event-005:reconstruction_tn",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-023",
+      "execution_ordinal": 11,
+      "pair_ordinal": 6,
+      "request_id": "dbt-replacement-event-023:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-023",
+      "execution_ordinal": 12,
+      "pair_ordinal": 6,
+      "request_id": "dbt-replacement-event-023:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-001",
+      "execution_ordinal": 13,
+      "pair_ordinal": 7,
+      "request_id": "dbt-replacement-event-001:durable_t0",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-001",
+      "execution_ordinal": 14,
+      "pair_ordinal": 7,
+      "request_id": "dbt-replacement-event-001:reconstruction_tn",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-010",
+      "execution_ordinal": 15,
+      "pair_ordinal": 8,
+      "request_id": "dbt-replacement-event-010:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-010",
+      "execution_ordinal": 16,
+      "pair_ordinal": 8,
+      "request_id": "dbt-replacement-event-010:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-004",
+      "execution_ordinal": 17,
+      "pair_ordinal": 9,
+      "request_id": "dbt-replacement-event-004:durable_t0",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-004",
+      "execution_ordinal": 18,
+      "pair_ordinal": 9,
+      "request_id": "dbt-replacement-event-004:reconstruction_tn",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-007",
+      "execution_ordinal": 19,
+      "pair_ordinal": 10,
+      "request_id": "dbt-replacement-event-007:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-007",
+      "execution_ordinal": 20,
+      "pair_ordinal": 10,
+      "request_id": "dbt-replacement-event-007:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-017",
+      "execution_ordinal": 21,
+      "pair_ordinal": 11,
+      "request_id": "dbt-replacement-event-017:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-017",
+      "execution_ordinal": 22,
+      "pair_ordinal": 11,
+      "request_id": "dbt-replacement-event-017:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-008",
+      "execution_ordinal": 23,
+      "pair_ordinal": 12,
+      "request_id": "dbt-replacement-event-008:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-008",
+      "execution_ordinal": 24,
+      "pair_ordinal": 12,
+      "request_id": "dbt-replacement-event-008:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-019",
+      "execution_ordinal": 25,
+      "pair_ordinal": 13,
+      "request_id": "dbt-replacement-event-019:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-019",
+      "execution_ordinal": 26,
+      "pair_ordinal": 13,
+      "request_id": "dbt-replacement-event-019:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-025",
+      "execution_ordinal": 27,
+      "pair_ordinal": 14,
+      "request_id": "dbt-replacement-event-025:durable_t0",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-025",
+      "execution_ordinal": 28,
+      "pair_ordinal": 14,
+      "request_id": "dbt-replacement-event-025:reconstruction_tn",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-002",
+      "execution_ordinal": 29,
+      "pair_ordinal": 15,
+      "request_id": "dbt-replacement-event-002:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-002",
+      "execution_ordinal": 30,
+      "pair_ordinal": 15,
+      "request_id": "dbt-replacement-event-002:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-024",
+      "execution_ordinal": 31,
+      "pair_ordinal": 16,
+      "request_id": "dbt-replacement-event-024:durable_t0",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-024",
+      "execution_ordinal": 32,
+      "pair_ordinal": 16,
+      "request_id": "dbt-replacement-event-024:reconstruction_tn",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-012",
+      "execution_ordinal": 33,
+      "pair_ordinal": 17,
+      "request_id": "dbt-replacement-event-012:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-012",
+      "execution_ordinal": 34,
+      "pair_ordinal": 17,
+      "request_id": "dbt-replacement-event-012:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-015",
+      "execution_ordinal": 35,
+      "pair_ordinal": 18,
+      "request_id": "dbt-replacement-event-015:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-015",
+      "execution_ordinal": 36,
+      "pair_ordinal": 18,
+      "request_id": "dbt-replacement-event-015:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-009",
+      "execution_ordinal": 37,
+      "pair_ordinal": 19,
+      "request_id": "dbt-replacement-event-009:durable_t0",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-009",
+      "execution_ordinal": 38,
+      "pair_ordinal": 19,
+      "request_id": "dbt-replacement-event-009:reconstruction_tn",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-022",
+      "execution_ordinal": 39,
+      "pair_ordinal": 20,
+      "request_id": "dbt-replacement-event-022:durable_t0",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-022",
+      "execution_ordinal": 40,
+      "pair_ordinal": 20,
+      "request_id": "dbt-replacement-event-022:reconstruction_tn",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-003",
+      "execution_ordinal": 41,
+      "pair_ordinal": 21,
+      "request_id": "dbt-replacement-event-003:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-003",
+      "execution_ordinal": 42,
+      "pair_ordinal": 21,
+      "request_id": "dbt-replacement-event-003:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-011",
+      "execution_ordinal": 43,
+      "pair_ordinal": 22,
+      "request_id": "dbt-replacement-event-011:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-011",
+      "execution_ordinal": 44,
+      "pair_ordinal": 22,
+      "request_id": "dbt-replacement-event-011:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-014",
+      "execution_ordinal": 45,
+      "pair_ordinal": 23,
+      "request_id": "dbt-replacement-event-014:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-014",
+      "execution_ordinal": 46,
+      "pair_ordinal": 23,
+      "request_id": "dbt-replacement-event-014:durable_t0",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-006",
+      "execution_ordinal": 47,
+      "pair_ordinal": 24,
+      "request_id": "dbt-replacement-event-006:durable_t0",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-006",
+      "execution_ordinal": 48,
+      "pair_ordinal": 24,
+      "request_id": "dbt-replacement-event-006:reconstruction_tn",
+      "within_pair_ordinal": 2
+    },
+    {
+      "event_id": "dbt-replacement-event-020",
+      "execution_ordinal": 49,
+      "pair_ordinal": 25,
+      "request_id": "dbt-replacement-event-020:reconstruction_tn",
+      "within_pair_ordinal": 1
+    },
+    {
+      "event_id": "dbt-replacement-event-020",
+      "execution_ordinal": 50,
+      "pair_ordinal": 25,
+      "request_id": "dbt-replacement-event-020:durable_t0",
+      "within_pair_ordinal": 2
+    }
+  ],
+  "order_sha256": "sha256:4f643f2181893e36b30d585413e774973b8f96180d9c8f0be7db3ed900a2f12b",
+  "prior_model_output_consulted": false,
+  "procedure": "Python random.Random seeded by the integer value of SHA-256 seed material; shuffle 25 event pairs then independently shuffle two arms within each pair",
+  "qualification_correctness_consulted": false,
+  "requests": 50,
+  "schema_version": "rq2-cycle-2-primary-randomized-order-v1",
+  "seed_derivation": "SHA-256(domain || NUL || Stage-A content commit || NUL || canonical event-manifest hash)",
+  "seed_domain": "RQ2-STAGE-B-ORDER-v1",
+  "seed_hex": "ed31fc915115115f76e8601dc56a5199d06a273fc8e69c4dbc70dbb0c98483a2",
+  "seed_inputs_fixed_before_qualification": true
+}
