@@ -1,0 +1,25 @@
+{
+  "artifact_sha256": {
+    "IMPLEMENTATION_NOTES.md": "dde1be22bdcc98364a5c6e49ffdb8d9308603bbf056be5f0b6fdcec8bf0750b3",
+    "IMPLEMENTATION_RECORD.json": "3530bb3e287202406dd0c972da3b162ff8ff5ec78aa142a6ca263c46210c9682",
+    "SCIENTIFIC_SEMANTIC_DRIFT.json": "f6bc40e14909ab863f6f9aaef5d0d4b4ae153aaae6b606f712d743aa24b29efe",
+    "src/evidence_packets/rq2/finalization_compat.py": "c51da9f7d05df6069db59d5de500ce082d5a2095866b661abaa19f15ab8bfafe",
+    "src/evidence_packets/rq2/finalize_primary.py": "ce2ffe65ad2d505b9009919996fdb2f5642203e1631504ec6be1ba755df85031"
+  },
+  "contract_payload_sha256": "sha256:f9837a6b6304e3b2ca1afeba25b7e65485b380a13ccf0effd151df1e0d958b71",
+  "external_inference_occurred": false,
+  "implementation_commit": "69ba6a0adc9bc3bc6aa4008a26ea067d75312be3",
+  "primary_result_calculated": false,
+  "primary_run_tree_sha256_postimplementation": "sha256:4cc33fc7d36c5d6fd1eeb784a92b91d9a29405b2b834f8d82b105f68122796f1",
+  "requests_tree_sha256_postimplementation": "sha256:9523c889b201bc9e5a53e209076aca5a1edae7155038058307d2031dd2fe105f",
+  "schema_version": "rq2-cycle-2-finalization-implementation-freeze-v1",
+  "scientific_semantic_drift": 0,
+  "status": "IMPLEMENTATION_FROZEN_FOR_INDEPENDENT_REVIEW",
+  "validation": {
+    "focused": "35 passed",
+    "full_unit": "217 passed, 1 expected frozen-preflight incompatibility",
+    "git_diff_check": "PASS",
+    "rq2_scoped_ruff": "PASS",
+    "targeted_rq2": "70 passed, 1 expected frozen-preflight incompatibility"
+  }
+}
