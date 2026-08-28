@@ -1,0 +1,74 @@
+{
+  "baseline": {
+    "contract_correction_commit": "5d34d6c4b97f011a345cd63e06d3d9e6a85fc3f8",
+    "finalizer_path": "src/evidence_packets/rq2/finalize_primary.py"
+  },
+  "comparison": [
+    {
+      "after": "mean paired event-level durable correctness minus reconstruction correctness",
+      "before": "mean paired event-level durable correctness minus reconstruction correctness",
+      "invariant": "primary_estimand",
+      "status": "UNCHANGED"
+    },
+    {
+      "after": "25 paired events; durable and reconstruction arms; exactly one observation per event-arm",
+      "before": "25 paired events; durable and reconstruction arms; exactly one observation per event-arm",
+      "invariant": "event_membership_and_pairing",
+      "status": "UNCHANGED"
+    },
+    {
+      "after": "grader_result.correct boolean",
+      "before": "grader_result.correct boolean",
+      "invariant": "correctness_definition",
+      "status": "UNCHANGED"
+    },
+    {
+      "after": "nominal absolute threshold 0.10; first attainable nonzero qualifying boundary at N=25 is 0.12",
+      "before": "nominal absolute threshold 0.10; first attainable nonzero qualifying boundary at N=25 is 0.12",
+      "invariant": "materiality",
+      "status": "UNCHANGED"
+    },
+    {
+      "after": "credited arm cannot worsen unsupported assertions by more than 0.10",
+      "before": "credited arm cannot worsen unsupported assertions by more than 0.10",
+      "invariant": "unsupported_assertion_guardrails",
+      "status": "UNCHANGED"
+    },
+    {
+      "after": "credited arm cannot worsen justified abstention by more than 0.10",
+      "before": "credited arm cannot worsen justified abstention by more than 0.10",
+      "invariant": "abstention_guardrails",
+      "status": "UNCHANGED"
+    },
+    {
+      "after": "two-sided exact binomial/McNemar; exact_test_is_verdict_gate=false",
+      "before": "two-sided exact binomial/McNemar; exact_test_is_verdict_gate=false",
+      "invariant": "descriptive_exact_test",
+      "status": "UNCHANGED"
+    },
+    {
+      "after": "same three frozen verdict branches and directional gates",
+      "before": "same three frozen verdict branches and directional gates",
+      "invariant": "verdict_classification",
+      "status": "UNCHANGED"
+    },
+    {
+      "after": "replacement verification, abstention, and unsupported assertions remain secondary; exact test and SQL case remain non-primary; exploratory section remains labeled exploratory",
+      "before": "completeness/manipulation, abstention, and unsupported assertions secondary; exact test and SQL case non-primary; exploratory section labeled exploratory",
+      "invariant": "secondary_and_exploratory_status",
+      "status": "UNCHANGED_SCIENTIFIC_CLASSIFICATION"
+    }
+  ],
+  "drift_count": 0,
+  "evidence": {
+    "behavioral_tests": "tests/unit/test_rq2_primary_finalizer.py",
+    "interface_only_changes": [
+      "remove synthetic-only grader_result.evidence_completeness",
+      "report verified manipulation replacement construct",
+      "accept governed ESTIMATED or UNAVAILABLE operational pricing",
+      "authenticate materialized compatibility provenance before analysis"
+    ]
+  },
+  "schema_version": "rq2-cycle-2-scientific-semantic-drift-v1",
+  "status": "ZERO_DRIFT"
+}

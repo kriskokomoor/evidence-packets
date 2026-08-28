@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+import evidence_packets.rq2.finalization_compat as compat
+from evidence_packets.rq2.finalization_compat import compatibility_payload_hash
 from evidence_packets.rq2.finalize_primary import _markdown, analyze, finalize
 from evidence_packets.util import canonical_json, sha256_bytes
 
@@ -39,32 +41,9 @@ def _manifest(count: int = 5) -> dict:
 
 
 def _instrument() -> dict:
-    result = {
-        "schema_version": "rq2-instrument-contract-v0.1.0",
-        "provider": "google-gemini-api",
-        "requested_model_identifier": "gemini-3.1-flash-lite",
-        "returned_model_version": "3.1-flash-lite-test",
-        "provider_api_surface": "generativelanguage.googleapis.com/v1beta:generateContent",
-        "renderer_identity": "evidence_packets.rq1.presentations.build_packet:rq1-view-v0.4.0",
-        "grader_identity": "evidence_packets.rq1.grading.GroundTruthGrader:test",
-        "diagnostic_adapter_identity": "rq2-gemini-adapter:test",
-        "hashes": {
-            "system_prompt": "sha256:system",
-            "task_prompt": "sha256:task",
-            "structured_output_schema": "sha256:schema",
-            "renderer": "sha256:renderer",
-            "grader": "sha256:grader",
-            "diagnostic_adapter_config": "sha256:adapter",
-        },
-        "provider_configuration": {
-            "temperature": 1.0,
-            "max_output_tokens": 2000,
-            "structured_output_mode": "application/json+schema",
-            "timeout_seconds": 60,
-        },
-    }
-    result["contract_sha256"] = sha256_bytes(canonical_json(result))
-    return result
+    return compat._instrument(
+        compat._load(compat.STAGE_B_CONTRACT), "3.1-flash-lite-test"
+    )
 
 
 def _observation(
@@ -95,6 +74,7 @@ def _observation(
                 "provider_api_surface",
                 "renderer_identity",
                 "grader_identity",
+                "grader_version",
                 "diagnostic_adapter_identity",
                 "hashes",
             )
@@ -104,11 +84,12 @@ def _observation(
         "output_tokens": 10,
         "latency_seconds": 1.0,
         "provider_cost_usd": 0.01,
+        "pricing_status": "ESTIMATED",
+        "pricing_source_id": "synthetic-price",
         "grader_result": {
             "correct": correct,
             "justified_abstention": abstention,
             "unsupported_assertions": unsupported,
-            "evidence_completeness": 1.0 if arm == "durable" else 0.6,
         },
     }
 
@@ -337,6 +318,23 @@ def test_pricing_is_reported_but_does_not_affect_scientific_verdict():
     )
 
 
+def test_unavailable_pricing_is_null_and_non_gating():
+    dataset = _dataset([True] * 5, [False, False, True, True, True])
+    dataset[2]["pricing"] = {"status": "UNAVAILABLE", "source_id": None}
+    for item in dataset[3]:
+        item.update(
+            pricing_status="UNAVAILABLE",
+            pricing_source_id=None,
+            provider_cost_usd=None,
+        )
+    result = analyze(*dataset)
+    assert result["operational_results"]["total_provider_cost_usd"] is None
+    assert result["frozen_primary_results"]["verdict"].startswith(
+        "RQ2_PRIMARY_COMPLETE"
+    )
+    assert "evidence_completeness" not in result["secondary_results"]
+
+
 @pytest.mark.parametrize(
     "mutation,match",
     [
@@ -431,7 +429,23 @@ def _write_run(root: Path):
     authoritative.write_text(json.dumps(manifest))
     authoritative_instrument = root.parent / "authoritative-instrument.json"
     authoritative_instrument.write_text(json.dumps(instrument))
+    _write_provenance(root)
     return authoritative, authoritative_instrument
+
+
+def _write_provenance(root: Path) -> None:
+    path = root / "VIEW_PROVENANCE.json"
+    path.unlink(missing_ok=True)
+    stage_b = compat._load(compat.STAGE_B_CONTRACT)
+    path.write_text(
+        json.dumps(
+            {
+                "compatibility_payload_hash": compatibility_payload_hash(root),
+                "contract_payload_sha256": compat.contract_identity(),
+                "source_stage_b_instrument_sha256": compat.stage_b_identity(stage_b),
+            }
+        )
+    )
 
 
 def test_filesystem_finalizer_is_read_only_and_refuses_overwrite(tmp_path: Path):
@@ -511,6 +525,7 @@ def test_markdown_contract_and_timing_limitation_for_every_verdict(
         (run / "manipulations" / f"{item['event_id']}.json").write_text(
             json.dumps(item)
         )
+    _write_provenance(run)
 
     result = finalize(
         run,
@@ -556,7 +571,7 @@ def test_nonprimary_qualification_artifacts_are_not_consumed(tmp_path: Path):
     excluded.mkdir(parents=True)
     foreign = _observation("qualification-event", "durable", True)
     (excluded / "completion.json").write_text(json.dumps(foreign))
-    with pytest.raises(ValueError, match="missing or duplicate"):
+    with pytest.raises(ValueError, match="compatibility payload hash mismatch"):
         finalize(
             run,
             authoritative,

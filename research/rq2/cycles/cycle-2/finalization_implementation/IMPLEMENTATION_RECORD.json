@@ -1,0 +1,32 @@
+{
+  "adapter": {
+    "config_sha256": "sha256:436f104a470961f0c7d80267f947d5b8621f183f377743cbfccbccbdec45150e",
+    "implementation_sha256": "c51da9f7d05df6069db59d5de500ce082d5a2095866b661abaa19f15ab8bfafe",
+    "path": "src/evidence_packets/rq2/finalization_compat.py"
+  },
+  "contract": {
+    "correction_commit": "5d34d6c4b97f011a345cd63e06d3d9e6a85fc3f8",
+    "payload_sha256": "sha256:f9837a6b6304e3b2ca1afeba25b7e65485b380a13ccf0effd151df1e0d958b71"
+  },
+  "corrected_finalizer": {
+    "implementation_sha256": "ce2ffe65ad2d505b9009919996fdb2f5642203e1631504ec6be1ba755df85031",
+    "path": "src/evidence_packets/rq2/finalize_primary.py"
+  },
+  "external_inference_occurred": false,
+  "manipulation_verifier": {
+    "implementation_sha256": "c51da9f7d05df6069db59d5de500ce082d5a2095866b661abaa19f15ab8bfafe",
+    "path": "src/evidence_packets/rq2/finalization_compat.py:verify_manipulation"
+  },
+  "primary_result_calculated": false,
+  "primary_run_tree_sha256": "sha256:4cc33fc7d36c5d6fd1eeb784a92b91d9a29405b2b834f8d82b105f68122796f1",
+  "requests_tree_sha256": "sha256:9523c889b201bc9e5a53e209076aca5a1edae7155038058307d2031dd2fe105f",
+  "schema_version": "rq2-cycle-2-finalization-implementation-record-v1",
+  "scientific_semantic_drift": 0,
+  "status": "IMPLEMENTED_PENDING_FREEZE_ATTESTATION",
+  "tests": {
+    "focused_adapter_and_finalizer": "35 passed",
+    "full_unit": "217 passed, 1 expected frozen-preflight incompatibility",
+    "targeted_rq2": "70 passed, 1 expected frozen-preflight incompatibility",
+    "targeted_rq2_failure_reason": "Frozen Stage-B preflight rejects modified inventoried finalizer/test bytes and the already-completed primary run; external_requests_executed=0."
+  }
+}

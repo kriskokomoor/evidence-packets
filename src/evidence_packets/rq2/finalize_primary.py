@@ -10,6 +10,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from evidence_packets.rq2.finalization_compat import (
+    STAGE_B_CONTRACT,
+    adapter_config_identity,
+    compatibility_payload_hash,
+    contract_identity,
+    stage_b_identity,
+)
 from evidence_packets.util import canonical_json, sha256_bytes
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -70,6 +77,7 @@ def _instrument_hash(document: dict[str, Any]) -> str:
         "provider_api_surface",
         "renderer_identity",
         "grader_identity",
+        "grader_version",
         "diagnostic_adapter_identity",
         "hashes",
         "provider_configuration",
@@ -103,6 +111,7 @@ def _observation_identity_errors(
         "provider_api_surface",
         "renderer_identity",
         "grader_identity",
+        "grader_version",
         "diagnostic_adapter_identity",
     ):
         if field not in item or item[field] != instrument[field]:
@@ -150,6 +159,18 @@ def _condition(records: list[dict[str, Any]]) -> dict[str, Any]:
         }
 
     grades = [item["grader_result"] for item in records]
+    pricing_statuses = {item.get("pricing_status") for item in records}
+    if len(pricing_statuses) != 1 or pricing_statuses - {"UNAVAILABLE", "ESTIMATED"}:
+        raise ValueError("invalid or mixed pricing status")
+    pricing_status = next(iter(pricing_statuses))
+    if pricing_status == "UNAVAILABLE":
+        if any(item.get("provider_cost_usd") is not None for item in records):
+            raise ValueError("unavailable pricing must have null provider cost")
+        cost = None
+    else:
+        if any(item.get("provider_cost_usd") is None for item in records):
+            raise ValueError("estimated pricing requires provider cost")
+        cost = summary("provider_cost_usd")
     return {
         "observations": len(records),
         "correct": sum(bool(item["correct"]) for item in grades),
@@ -160,13 +181,11 @@ def _condition(records: list[dict[str, Any]]) -> dict[str, Any]:
         "unsupported_assertions_mean": statistics.mean(
             float(item["unsupported_assertions"]) for item in grades
         ),
-        "evidence_completeness_mean": statistics.mean(
-            float(item["evidence_completeness"]) for item in grades
-        ),
         "input_tokens": summary("input_tokens"),
         "output_tokens": summary("output_tokens"),
         "latency_seconds": summary("latency_seconds"),
-        "provider_cost_usd": summary("provider_cost_usd"),
+        "pricing_status": pricing_status,
+        "provider_cost_usd": cost,
         "retries": sum(int(item["retry_count"]) for item in records),
     }
 
@@ -392,8 +411,9 @@ def analyze(
             "verdict": verdict,
         },
         "secondary_results": {
-            "evidence_completeness": {
-                arm: condition[arm]["evidence_completeness_mean"] for arm in ARMS
+            "replacement_verification": {
+                "events_verified": len(manipulations),
+                "all_valid": all(item["valid"] for item in manipulations),
             },
             "justified_abstention": {
                 arm: condition[arm]["justified_abstention_rate"] for arm in ARMS
@@ -418,8 +438,11 @@ def analyze(
             },
             "provider_failures": execution.get("requests_failed", 0),
             "pricing": execution.get("pricing"),
-            "total_provider_cost_usd": sum(
-                condition[arm]["provider_cost_usd"]["total"] for arm in ARMS
+            "pricing_status": execution.get("pricing", {}).get("status"),
+            "total_provider_cost_usd": (
+                None
+                if any(condition[arm]["provider_cost_usd"] is None for arm in ARMS)
+                else sum(condition[arm]["provider_cost_usd"]["total"] for arm in ARMS)
             ),
         },
         "manipulation_results": {"computed": True, "records": manipulations},
@@ -498,6 +521,8 @@ def _markdown(result: dict[str, Any]) -> str:
     pricing_text = (
         json.dumps(pricing, sort_keys=True) if pricing is not None else "not recorded"
     )
+    total_cost = operational["total_provider_cost_usd"]
+    total_cost_text = f"{total_cost:.4f}" if total_cost is not None else "UNAVAILABLE"
     provenance = result.get("provenance", {})
     observation_tree = result.get("observation_tree", {})
     return "\n".join(
@@ -543,8 +568,8 @@ def _markdown(result: dict[str, Any]) -> str:
             "## Secondary outcomes",
             "",
             (
-                f"Evidence completeness — durable {result['secondary_results']['evidence_completeness']['durable']:.3f}; "
-                f"reconstruction {result['secondary_results']['evidence_completeness']['reconstruction']:.3f}."
+                f"Replacement verification — {result['secondary_results']['replacement_verification']['events_verified']} events; "
+                f"all valid: {result['secondary_results']['replacement_verification']['all_valid']}."
             ),
             (
                 f"Justified abstention — durable {result['secondary_results']['justified_abstention']['durable']:.3f}; "
@@ -562,15 +587,18 @@ def _markdown(result: dict[str, Any]) -> str:
             (
                 f"Durable input tokens: {_fmt_summary(operational['durable']['input_tokens'])}; output tokens: "
                 f"{_fmt_summary(operational['durable']['output_tokens'])}; latency seconds: {_fmt_summary(operational['durable']['latency_seconds'])}; "
-                f"retries {operational['durable']['retries']}; cost USD {_fmt_summary(operational['durable']['provider_cost_usd'], 4)}."
+                f"retries {operational['durable']['retries']}; cost USD "
+                f"{_fmt_summary(operational['durable']['provider_cost_usd'], 4) if operational['durable']['provider_cost_usd'] else 'UNAVAILABLE'}."
             ),
             (
                 f"Reconstruction input tokens: {_fmt_summary(operational['reconstruction']['input_tokens'])}; output tokens: "
                 f"{_fmt_summary(operational['reconstruction']['output_tokens'])}; latency seconds: {_fmt_summary(operational['reconstruction']['latency_seconds'])}; "
-                f"retries {operational['reconstruction']['retries']}; cost USD {_fmt_summary(operational['reconstruction']['provider_cost_usd'], 4)}."
+                f"retries {operational['reconstruction']['retries']}; cost USD "
+                f"{_fmt_summary(operational['reconstruction']['provider_cost_usd'], 4) if operational['reconstruction']['provider_cost_usd'] else 'UNAVAILABLE'}."
             ),
             (
-                f"Provider failures: {operational['provider_failures']}; total provider cost USD: {operational['total_provider_cost_usd']:.4f}; "
+                f"Provider failures: {operational['provider_failures']}; total provider cost USD: "
+                f"{total_cost_text}; "
                 f"pricing metadata: `{pricing_text}`. Pricing is operational metadata and is not a scientific verdict gate."
             ),
             "",
@@ -615,7 +643,7 @@ def _markdown(result: dict[str, Any]) -> str:
 def finalize(
     run: Path,
     authoritative_manifest: Path = AUTHORITATIVE_MANIFEST,
-    authoritative_instrument: Path = AUTHORITATIVE_INSTRUMENT_CONTRACT,
+    authoritative_instrument: Path | None = None,
     clock: Callable[[], datetime] | None = None,
 ) -> dict[str, Any]:
     observations_root = run / "observations"
@@ -626,12 +654,35 @@ def finalize(
         raise ValueError(
             "BLOCKED_BY_RQ2_STUDY_DRIFT: event manifest differs from authoritative manifest"
         )
-    instrument = _load(run / "INSTRUMENT_CONTRACT.json")
-    authoritative_instrument_document = _load(authoritative_instrument)
-    if instrument != authoritative_instrument_document:
+    provenance = _load(run / "VIEW_PROVENANCE.json")
+    expected_contract = contract_identity()
+    if provenance.get("contract_payload_sha256") != expected_contract:
+        raise ValueError("BLOCKED_BY_RQ2_STUDY_DRIFT: contract identity mismatch")
+    stage_b = _load(STAGE_B_CONTRACT)
+    expected_stage_b = stage_b_identity(stage_b)
+    if provenance.get("source_stage_b_instrument_sha256") != expected_stage_b:
+        raise ValueError("BLOCKED_BY_RQ2_STUDY_DRIFT: Stage-B identity mismatch")
+    if compatibility_payload_hash(run) != provenance.get("compatibility_payload_hash"):
         raise ValueError(
-            "BLOCKED_BY_RQ2_STUDY_DRIFT: instrument contract differs from Stage-B contract"
+            "BLOCKED_BY_RQ2_STUDY_DRIFT: compatibility payload hash mismatch"
         )
+    instrument = _load(run / "INSTRUMENT_CONTRACT.json")
+    projection, projection_hash = adapter_config_identity(stage_b)
+    if (
+        instrument.get("source_stage_b_instrument_contract_sha256") != expected_stage_b
+        or instrument.get("diagnostic_adapter_config") != projection
+        or instrument.get("hashes", {}).get("diagnostic_adapter_config")
+        != projection_hash
+    ):
+        raise ValueError(
+            "BLOCKED_BY_RQ2_STUDY_DRIFT: diagnostic adapter configuration mismatch"
+        )
+    if authoritative_instrument is not None:
+        authoritative_instrument_document = _load(authoritative_instrument)
+        if instrument != authoritative_instrument_document:
+            raise ValueError(
+                "BLOCKED_BY_RQ2_STUDY_DRIFT: instrument contract differs from authoritative contract"
+            )
     observations = [
         _load(path) for path in sorted(observations_root.glob("*/completion.json"))
     ]
@@ -657,7 +708,8 @@ def finalize(
         "primary_execution_path": str(run.resolve()),
         "finalizer": "evidence_packets.rq2.finalize_primary:v0.1.0",
         "event_manifest_path": str(authoritative_manifest.resolve()),
-        "instrument_contract_path": str(authoritative_instrument.resolve()),
+        "instrument_contract_path": str((run / "INSTRUMENT_CONTRACT.json").resolve()),
+        "compatibility_payload_sha256": provenance["compatibility_payload_hash"],
     }
     result["observation_tree"] = {
         "before_sha256": before,
