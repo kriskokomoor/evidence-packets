@@ -1,0 +1,57 @@
+{
+  "event_manifest_sha256": "sha256:64e225733987227bcb379150c37edca6c05c43be5ae2e94e842fb0adb67a8f9d",
+  "execution_complete": true,
+  "instrument_contract_sha256": "sha256:944fb9183f050976cfe38c9a493118bc01e34b3eda6039e07289981625189b7e",
+  "pricing": {
+    "source_id": null,
+    "status": "UNAVAILABLE"
+  },
+  "provider": "google-gemini-generate-content-v1beta",
+  "provider_api_surface": "generativelanguage.googleapis.com/v1beta:generateContent",
+  "provider_configuration": {
+    "audit": {
+      "append_only_request_states": true,
+      "no_reuse_of_canary_or_qualification_observations": true,
+      "output_root_rule": "new immutable execution root under research/rq2/primary/provider-gemini-3.1-flash-lite/<UTC run id>",
+      "persist_complete_response_before_local_processing": true
+    },
+    "failure_policy": {
+      "ambiguous_outcome": "request consumed; primary incomplete-invalid; no retry",
+      "event_replacement": false,
+      "event_substitution": false,
+      "fallback_model": null,
+      "persisted_response_local_failure": "local deterministic recovery only",
+      "received_unpersisted_response": "request consumed; primary incomplete-invalid; no retry",
+      "retryable_only": "DEFINITELY_NOT_EXECUTED"
+    },
+    "generation_runtime": {
+      "arm_neutral_pacing_seconds": 2,
+      "cached_content": null,
+      "candidate_count": 1,
+      "chat_or_session": null,
+      "latency_capture": true,
+      "max_output_tokens": 2000,
+      "maximum_retries": 1,
+      "previous_response_id": null,
+      "response_mime_type": "application/json",
+      "retry_delay_seconds": 1,
+      "safety_overrides": null,
+      "stateless_one_shot": true,
+      "stop_sequences": null,
+      "temperature": 1.0,
+      "timeout_seconds": 180,
+      "tools": [],
+      "top_k": 64,
+      "top_p": 0.95,
+      "usage_capture": [
+        "promptTokenCount",
+        "candidatesTokenCount",
+        "totalTokenCount"
+      ]
+    }
+  },
+  "requested_model_identifier": "gemini-3.1-flash-lite",
+  "requests_completed": 50,
+  "requests_failed": 0,
+  "schema_version": "rq2-cycle-2-finalizer-execution-v1"
+}

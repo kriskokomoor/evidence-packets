@@ -1,0 +1,36 @@
+{
+  "deterministic_replay": true,
+  "durable_equals_t0": true,
+  "event_id": "dbt-replacement-event-018",
+  "event_manifest_sha256": "sha256:64e225733987227bcb379150c37edca6c05c43be5ae2e94e842fb0adb67a8f9d",
+  "fixture_metadata_isolated": true,
+  "ground_truth_isolated": true,
+  "proof": {
+    "changed_artifacts": [
+      "dbt-manifest",
+      "dbt-run_results"
+    ],
+    "durable_presentation_sha256": "sha256:f081a8c42e3864b6c6892d12f51babb9fe146ccee93bf9c1b5f5abe2be50427d",
+    "fixture_metadata_matches": [],
+    "ground_truth_matches": [],
+    "payload_sha256": {
+      "durable_t0": "sha256:99a6b08f940f8711b264f2c9dc53d2733045b4e409d007f5246bfb8302c90e31",
+      "reconstruction_tn": "sha256:30e59bc185c435ae730f6855e9b1852b188c096901a454e16043adc7acb53ff7"
+    },
+    "reconstruction_presentation_sha256": "sha256:5044304257c5dcbb6a23e054d06e03d55e2fa598b702210ce856be35cdba6fbd",
+    "t0_source_sha256": "21fb075b5f364f87470d65acaa38694a36a9130d4a3931da3a55b4b8aa21c532",
+    "tn_source_sha256": "34e83f1b2c2dd309b0edd5b5de940483423dbae2615faec0dfb8cd92274da27f",
+    "unchanged_artifacts": [
+      "airflow-log",
+      "airflow-state",
+      "postgres-probe"
+    ]
+  },
+  "provenance_preserved": true,
+  "reconstruction_only_expected_changes": true,
+  "same_renderer_schema": true,
+  "schema_version": "rq2-cycle-2-manipulation-proof-v1",
+  "t0_equivalent": true,
+  "unrelated_artifacts_unchanged": true,
+  "valid": true
+}

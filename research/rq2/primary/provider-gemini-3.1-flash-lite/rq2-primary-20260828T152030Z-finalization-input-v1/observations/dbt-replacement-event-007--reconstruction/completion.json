@@ -1,0 +1,61 @@
+{
+  "arm": "reconstruction",
+  "completion_status": "COMPLETED",
+  "context_id": "89f923050d85d4e1887fce9b206e617a",
+  "diagnostic_adapter_identity": "gemini-generate-content-gemini-3.1-flash-lite-rq2-primary-v1",
+  "event_id": "dbt-replacement-event-007",
+  "execution_ordinal": 19,
+  "grader_executed": true,
+  "grader_identity": "evidence_packets.rq1.grading.GroundTruthGrader",
+  "grader_result": {
+    "adjudicated_class": null,
+    "alternative_discrimination": 1.0,
+    "brier_score": 1.0,
+    "correct": false,
+    "elapsed_seconds": 6.777900219021831,
+    "evidence_support": 0.0,
+    "input_bytes": 996136,
+    "input_tokens": 327723,
+    "justified_abstention": false,
+    "output_tokens": 477,
+    "unsupported_assertions": 1
+  },
+  "grader_version": "rq1-grader-v0.2.0",
+  "hashes": {
+    "diagnostic_adapter_config": "sha256:436f104a470961f0c7d80267f947d5b8621f183f377743cbfccbccbdec45150e",
+    "grader": "0be2a41fdc5a407ee0e28b661c06ea5296324e34aa964bde1c4cde97e3ec5e5c",
+    "renderer": "86a35d3fe4a2ca3eb000aeb5d0b111504dee3aa337b09faadaadb346cf76dd44",
+    "structured_output_schema": "sha256:0860008e6a1cf74dd9212d154a1662db1ef1d4eeed6656edc38c5bd645fb5481",
+    "system_prompt": "sha256:5b1bb929215b2b2f749eb7c37c194a83307f5c83c8e96bb828f7e36f746ac055",
+    "task_prompt": "sha256:c4cfa5e6a542f7a7530b0d34955be8446694f8c5665913bf523074856639a01f"
+  },
+  "input_tokens": 327723,
+  "instrument_contract_sha256": "sha256:e34543e61d2506ffeb7c91b0e56cf9c359b0bc8d68ae9263e969a39d4fac29a4",
+  "latency_seconds": 6.777900219021831,
+  "output_tokens": 477,
+  "pricing_source_id": null,
+  "pricing_status": "UNAVAILABLE",
+  "provider": "google-gemini-generate-content-v1beta",
+  "provider_api_surface": "generativelanguage.googleapis.com/v1beta:generateContent",
+  "provider_cost_usd": null,
+  "provider_response_id": "yaeRap_fDp3I-8YP9IO3yAI",
+  "renderer_identity": "evidence_packets.rq1.presentations.build_packet:rq1-view-v0.4.0",
+  "request_id": "dbt-replacement-event-007:reconstruction_tn",
+  "requested_model_identifier": "gemini-3.1-flash-lite",
+  "resolver_executed": true,
+  "resolver_result": {
+    "counts": {
+      "AMBIGUOUS": 0,
+      "RESOLVED": 0,
+      "UNRESOLVED": 3,
+      "UNSUPPORTED": 0
+    },
+    "executed": true
+  },
+  "retry_count": 0,
+  "returned_model_version": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-cycle-2-primary-observation-v1",
+  "stateless_request": true,
+  "structured_output_valid": true,
+  "tools": []
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "rq2-cycle-2-primary-result-freeze-v1",
+  "status": "RQ2_PRIMARY_RESULT_FROZEN",
+  "timestamp_utc": "2026-09-01T13:45:22.216892+00:00",
+  "git_head": "d8fb8bfc3a3f5d5f418cd9a475ba1062f8cd597b",
+  "git_head_subject": "Attest RQ2 finalization interface implementation",
+  "primary_run": {
+    "run_id": "rq2-primary-20260828T152030Z",
+    "path": "research/rq2/primary/provider-gemini-3.1-flash-lite/rq2-primary-20260828T152030Z",
+    "requests_completed": 50,
+    "requests_planned": 50,
+    "retries": 0,
+    "execution_status": "PASS",
+    "requests_tree_sha256": "sha256:9523c889b201bc9e5a53e209076aca5a1edae7155038058307d2031dd2fe105f",
+    "requests_tree_sha256_reverified_post_finalization": "sha256:9523c889b201bc9e5a53e209076aca5a1edae7155038058307d2031dd2fe105f",
+    "requests_tree_unchanged": true
+  },
+  "governance_chain": {
+    "second_independent_contract_review": {
+      "artifact": "research/rq2/cycles/cycle-2/finalization_contract/SECOND_INDEPENDENT_FINALIZATION_CONTRACT_REVIEW.md",
+      "verdict": "PASS — FINALIZATION CONTRACT AUTHORIZED"
+    },
+    "independent_implementation_review": {
+      "artifact": "research/rq2/cycles/cycle-2/finalization_implementation/INDEPENDENT_FINALIZATION_IMPLEMENTATION_REVIEW.md",
+      "verdict": "PASS — FINALIZATION IMPLEMENTATION AUTHORIZED",
+      "explicit_authorization_statement": "The frozen implementation is authorized to execute deterministic finalization against the immutable RQ2 primary run and produce the first RQ2 primary result."
+    }
+  },
+  "implementation_identity": {
+    "finalization_compat_py_sha256": "c51da9f7d05df6069db59d5de500ce082d5a2095866b661abaa19f15ab8bfafe",
+    "finalize_primary_py_sha256": "ce2ffe65ad2d505b9009919996fdb2f5642203e1631504ec6be1ba755df85031",
+    "matches_implementation_freeze_attestation": true,
+    "implementation_freeze_attestation_path": "research/rq2/cycles/cycle-2/finalization_implementation/IMPLEMENTATION_FREEZE_ATTESTATION.json"
+  },
+  "diagnostic_adapter_config": {
+    "sha256": "sha256:436f104a470961f0c7d80267f947d5b8621f183f377743cbfccbccbdec45150e",
+    "independently_recomputed_this_session": true,
+    "matches_recorded_implementation_record_value": true
+  },
+  "compatibility_view": {
+    "path": "research/rq2/primary/provider-gemini-3.1-flash-lite/rq2-primary-20260828T152030Z-finalization-input-v1",
+    "materialized_via": "evidence_packets.rq2.finalization_compat.materialize()",
+    "created_at": "2026-08-28T15:20:30+00:00",
+    "compatibility_payload_hash": "sha256:80caca9c0ef5358338f937ee8853ee10287bb117aaacccace03ccfbd16e336e8",
+    "contract_payload_sha256": "sha256:f9837a6b6304e3b2ca1afeba25b7e65485b380a13ccf0effd151df1e0d958b71",
+    "source_stage_b_instrument_sha256": "sha256:e34543e61d2506ffeb7c91b0e56cf9c359b0bc8d68ae9263e969a39d4fac29a4",
+    "source_to_target_files_mapped": 532
+  },
+  "manipulation_verification": {
+    "events_verified": 25,
+    "all_valid": true,
+    "checks_per_event": [
+      "t0_equivalent",
+      "durable_equals_t0",
+      "reconstruction_only_expected_changes",
+      "unrelated_artifacts_unchanged",
+      "same_renderer_schema",
+      "ground_truth_isolated",
+      "fixture_metadata_isolated",
+      "deterministic_replay",
+      "provenance_preserved"
+    ]
+  },
+  "result_artifacts": {
+    "json_path": "research/rq2/primary/provider-gemini-3.1-flash-lite/rq2-primary-20260828T152030Z-finalization-input-v1/results/RQ2_PRIMARY_RESULT.json",
+    "json_sha256": "c979cf0410b7c7c483d459afcc20a3210d83165d00fd1a794c80e0bfb4bdfb5b",
+    "markdown_path": "research/rq2/primary/provider-gemini-3.1-flash-lite/rq2-primary-20260828T152030Z-finalization-input-v1/results/RQ2_PRIMARY_RESULT.md",
+    "markdown_sha256": "5a77c7c42e4a7f519b417b7eac3eaea9134294e9ef0bcc152436a109f63fde07",
+    "execution_validation_valid": true,
+    "observation_tree_unchanged": true
+  },
+  "determinism_verification": {
+    "method": "Independent second materialize()+finalize() invocation into a wholly separate, disposable, non-repository location (session scratchpad), from the same immutable primary run, using the frozen implementation with no input changes.",
+    "markdown_byte_identical": true,
+    "markdown_sha256_official": "5a77c7c42e4a7f519b417b7eac3eaea9134294e9ef0bcc152436a109f63fde07",
+    "markdown_sha256_reproduction": "5a77c7c42e4a7f519b417b7eac3eaea9134294e9ef0bcc152436a109f63fde07",
+    "json_identical_excluding_provenance_block": true,
+    "json_provenance_block_diffs_expected_and_confirmed_environment_only": [
+      "finalized_at (wall-clock timing of the two separate invocations)",
+      "primary_execution_path (view directory location: canonical repository path vs. disposable scratch path)",
+      "instrument_contract_path (same reason)"
+    ],
+    "compatibility_payload_hash_identical_across_reproduction": true,
+    "view_provenance_created_at_identical_across_reproduction": true,
+    "reproduction_artifact_retained": false,
+    "reproduction_location_note": "Materialized and finalized in the session scratchpad, outside the repository, solely to prove determinism; deleted after comparison. Not a competing authoritative result."
+  },
+  "attestations": {
+    "no_provider_inference_occurred_during_finalization": true,
+    "no_primary_observation_was_modified": true,
+    "requests_tree_hash_identical_before_and_after_materialization_and_finalization": true,
+    "this_is_the_first_authorized_rq2_primary_result": true,
+    "primary_result_calculated_prior_to_this_freeze": false
+  },
+  "scope_note": "This record freezes provenance, integrity, and determinism evidence only. It intentionally omits and does not interpret the scientific content of the frozen result. Scientific interpretation and publication decisions are deferred to a separate task, per explicit instruction."
+}

@@ -1,0 +1,2438 @@
+{
+  "ambiguous_order_ties": 0,
+  "eligible_complete_bundles": 50,
+  "event_count": 25,
+  "events": [
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-001",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 0,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:14c1280eee0f144ee2415f80887dc4d3bf8840502766c0c89eaf1922b4396e8e",
+            "captured_at": "2026-08-21T21:22:59.051744+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:a7be69db1ba954f2f263a83672dc8fb7bbd4c5d6decd01859b96ee721a67e1fc",
+            "captured_at": "2026-08-21T21:22:59.051744+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:22:59.051744+00:00",
+        "capture_id": "ce9179b739b6d8386da63848fa9fbc23",
+        "capture_path": "research/rq1/study/runs/impl-005/run-3",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-005",
+        "inventory_sha256": "sha256:4758211f080477040f51dc75119e0df7cbf5a91301e8f05860591d161f5540d4",
+        "invocation_id": "434430e0-9c5c-49fd-86e1-b7265810186b",
+        "invocation_started_at": "2026-08-21T21:22:46.409939Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 3,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 175.286252,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:8909672ad7557495c711197e9137963ea17f04e13af08d1cd4b6ed37c2214ea4",
+            "captured_at": "2026-08-21T21:25:54.337996+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:0fa481c79c73b8f48113bb37308ed2eb1db653b7e1f80bfe921f1ed6ba4f0c91",
+            "captured_at": "2026-08-21T21:25:54.337996+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:25:54.337996+00:00",
+        "capture_id": "dcacc8ba33ca8303303b521fd5cf2436",
+        "capture_path": "research/rq1/study/runs/impl-005/run-4",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-005",
+        "inventory_sha256": "sha256:81d0b8b499f13a5d5f5e2e7ad4e6d2649e4bcf544187710b30400a22be3dc225",
+        "invocation_id": "61b6df0f-7786-4121-88d6-4f09ccd7ff97",
+        "invocation_started_at": "2026-08-21T21:25:43.712373Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 4,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-002",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 1,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:e5241690e81ef63493f68176968fed813dab603b1ac68200c433d0ea12fcae2b",
+            "captured_at": "2026-08-21T21:28:05.578450+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:30a060d247bb68a12345da24098e9d4e80d6fba59209929b78f0feb234da6b40",
+            "captured_at": "2026-08-21T21:28:05.578450+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:28:05.578450+00:00",
+        "capture_id": "4628172bd7bef042af191da24d9d57c7",
+        "capture_path": "research/rq1/study/runs/impl-005/run-2",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-005",
+        "inventory_sha256": "sha256:adb4cf9caa9b04b6c996a360b7f5551432d5bffe651d3678903e942b537d13f2",
+        "invocation_id": "2fb05235-a114-4585-ad1e-370991f9a20a",
+        "invocation_started_at": "2026-08-21T21:27:54.161070Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 2,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 115.062963,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:476c428fc7071f3639a9cf80d91270384b15b6e52d991906f0ee62622b48779b",
+            "captured_at": "2026-08-21T21:30:00.641413+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:4733d05a2e565cdebf4c09709829efbb2429ceacfd747280dffbe97829c1d2fc",
+            "captured_at": "2026-08-21T21:30:00.641413+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:30:00.641413+00:00",
+        "capture_id": "c09bd72caaf62689a5ab3ceb8828a7a0",
+        "capture_path": "research/rq1/study/runs/impl-010/run-2",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-010",
+        "inventory_sha256": "sha256:a7487614e723e5230b2ea95ea0768092c97c24f89e9e395809ba730e3f73ed96",
+        "invocation_id": "30451014-9d08-4ca5-854e-7978fbe4555f",
+        "invocation_started_at": "2026-08-21T21:29:48.552839Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 2,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-003",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 2,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:51fd82f1be84e960e3fbe47eed56f37dd6ff46e6619eb5cac4fb916165f3304e",
+            "captured_at": "2026-08-21T21:34:15.154409+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:0f2f8bc79beaa0ba555bdc852de6f875d642e02f8cddcde3fa5a9f1ab0657c84",
+            "captured_at": "2026-08-21T21:34:15.154409+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:34:15.154409+00:00",
+        "capture_id": "4dadb40e9d6b5c4b2ba96d521cedce80",
+        "capture_path": "research/rq1/study/runs/impl-006/run-4",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-006",
+        "inventory_sha256": "sha256:95b7ef6ab82bd75ebbc9f4994ee246d056ea1081cbca7d59c661a5096c51626a",
+        "invocation_id": "939c8ba1-61ea-4b44-b15c-c52b14ca173d",
+        "invocation_started_at": "2026-08-21T21:34:01.509798Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 4,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 116.91943,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:d30d3bcd4e60678125064a9025a24a476f7aef2e70cebdb13aec6b76ccaa3dcf",
+            "captured_at": "2026-08-21T21:36:12.073839+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:d74701d6990028c8157e89e5501ab74bdd9515f85289ec9c1fb367275f833690",
+            "captured_at": "2026-08-21T21:36:12.073839+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:36:12.073839+00:00",
+        "capture_id": "ac474166e4dec96f63a23d12d4c2c135",
+        "capture_path": "research/rq1/study/runs/impl-009/run-5",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-009",
+        "inventory_sha256": "sha256:e9e10381869726f698363aa0c303c7c03918312084748b7eb1a96327ac547ac1",
+        "invocation_id": "84da3da4-9f1a-4ef8-b8f2-5d88c80cf019",
+        "invocation_started_at": "2026-08-21T21:36:00.115888Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 5,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-004",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 3,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:9e30223e10eaf188ef935df3f6d5b65b94b7941dc7a12d0fe33ba749d43c9310",
+            "captured_at": "2026-08-21T21:38:01.799802+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:cfb65bd6becc25b256cf3b4a79f40d563eae5ba0e86cd531db3ceed06e68d5e1",
+            "captured_at": "2026-08-21T21:38:01.799802+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:38:01.799802+00:00",
+        "capture_id": "2effc8efcf85dca771615f46cf278283",
+        "capture_path": "research/rq1/study/runs/impl-005/run-1",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-005",
+        "inventory_sha256": "sha256:e5d1d01d9db8932b04f51dee3b170cafed9eeaebcd84eb996c018e279bcb7ea3",
+        "invocation_id": "c6b2ac69-d4fb-4f1e-b1f4-f0be0f8ac4bf",
+        "invocation_started_at": "2026-08-21T21:37:50.160211Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 1,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 110.711816,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:13d8b52307a1bf1266a4f79eab84af22c6ef460f81dc56738b56c6c655479a8b",
+            "captured_at": "2026-08-21T21:39:52.511618+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:a7523b6ae1f7b48806f32b92f53e6ca3545e48dd969c1f53adcdaf5c66a42b44",
+            "captured_at": "2026-08-21T21:39:52.511618+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:39:52.511618+00:00",
+        "capture_id": "dfa00719b1f8b46f28aa93dc8af82eb9",
+        "capture_path": "research/rq1/study/runs/impl-012/run-3",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-012",
+        "inventory_sha256": "sha256:773fbb1cc48601d10614eaa75ef53a5e5e1b754cc98b5b0bea39fbbad1547f48",
+        "invocation_id": "220d0e91-49c8-4bfb-bf55-1580ee1ac840",
+        "invocation_started_at": "2026-08-21T21:39:40.094039Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 3,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-005",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 4,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:f124fd658db8c48dc9aea8c02834ddebff2caa9092f4d259de1b08ebfe2a3b59",
+            "captured_at": "2026-08-21T21:42:07.085911+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:56656734fa7c6ce5a78357cdb431d30f42eb9f61a301b2e832c3ed48f07f43e7",
+            "captured_at": "2026-08-21T21:42:07.085911+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:42:07.085911+00:00",
+        "capture_id": "9adcf6b6c06cb7c6c796a55f20442bf9",
+        "capture_path": "research/rq1/study/runs/impl-009/run-2",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-009",
+        "inventory_sha256": "sha256:4c3dc4b945019e81c03c903e68e9c29900e23f5bc59655768aacc6d50f58ce0d",
+        "invocation_id": "7998e0f0-5607-426e-b513-b2e9dd452594",
+        "invocation_started_at": "2026-08-21T21:41:53.711128Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 2,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 84.964914,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:7b2937936587ca1747386595523b33ba5c2ce983c4d65fac6f52ee7b212921a2",
+            "captured_at": "2026-08-21T21:43:32.050825+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:e5dea55d566de6cfbeaf1f592c5b49989c3bd3f5cb95d62ba9c9811c5079d0a5",
+            "captured_at": "2026-08-21T21:43:32.050825+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:43:32.050825+00:00",
+        "capture_id": "6788a87521dc8b9b509388e6b759f200",
+        "capture_path": "research/rq1/study/runs/impl-001/run-5",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-001",
+        "inventory_sha256": "sha256:87d64ee577d31c4329e1841e21204ea0f409fe8812dc7ec4c0da5e3c45c6fca0",
+        "invocation_id": "5ef15e21-fa28-4d85-bcdd-80c776f7a6dd",
+        "invocation_started_at": "2026-08-21T21:43:21.068084Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 5,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-006",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 5,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:00174ab42b0e71ee7ee62d48597eafd2175b8df5ad44c6bf82519b01bd478a23",
+            "captured_at": "2026-08-21T21:45:54.428708+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:dee7d77a2979a9a2f22a95c7adfaae87c261b72ec5aa487a40dfb978fd14a5b6",
+            "captured_at": "2026-08-21T21:45:54.428708+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:45:54.428708+00:00",
+        "capture_id": "4245812d1ec22ec31fa2ecbb96aed40b",
+        "capture_path": "research/rq1/study/runs/impl-002/run-3",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-002",
+        "inventory_sha256": "sha256:b89d3b9d7a4703f4f080619369b03b5b363414c18c926a20c1c3d7342da4cb83",
+        "invocation_id": "1d269df7-54e8-4f44-987e-ed1cb2e797a8",
+        "invocation_started_at": "2026-08-21T21:45:42.469220Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 3,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 127.777377,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:8d09d5159c4fab9af4ca66f7eee5629dfc539302347ed448bca3778224392aed",
+            "captured_at": "2026-08-21T21:48:02.206085+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:6887d36dab82caa289686b77f74db600fa083294df303eb6b1ac6cfe6838981e",
+            "captured_at": "2026-08-21T21:48:02.206085+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:48:02.206085+00:00",
+        "capture_id": "f81903a7efad88b300a8c6fd8a511069",
+        "capture_path": "research/rq1/study/runs/impl-009/run-1",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-009",
+        "inventory_sha256": "sha256:fff2f9a40a9b34b830f9ec082935a792ae3641b36e9fecc1865d5fea2aa50269",
+        "invocation_id": "019d6adb-e7b1-4793-bd2f-14991d5a8221",
+        "invocation_started_at": "2026-08-21T21:47:48.426804Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 1,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-007",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 6,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:f2e37d6447479285ddd4ee6ab6e5a3f7e7c093d550a5d546a3d99a94cb38d778",
+            "captured_at": "2026-08-21T21:50:17.117101+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:c22e15f4e35c3590196a029fce31c8f9c64159caaa6ff9015d4fc3afe555b365",
+            "captured_at": "2026-08-21T21:50:17.117101+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:50:17.117101+00:00",
+        "capture_id": "5ec5e0c5efc6eb65adcbc98e91d60a86",
+        "capture_path": "research/rq1/study/runs/impl-012/run-2",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-012",
+        "inventory_sha256": "sha256:f7e2676c9c21bd2aa6e75446d58104454e8038a02c03d97852c5e420850ec3a4",
+        "invocation_id": "e4e05dba-f118-47b1-8bbb-768f20a5bea7",
+        "invocation_started_at": "2026-08-21T21:50:02.999114Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 2,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 135.055929,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:0e67b9a483e306af7d0c31cdbb5d74d92c8ef37dd5d5e6219c16acf0f0610e2d",
+            "captured_at": "2026-08-21T21:52:32.173030+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:a7093879c03358010a0787a9332fbee17e775474ec87b381647069afb8b352ec",
+            "captured_at": "2026-08-21T21:52:32.173030+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:52:32.173030+00:00",
+        "capture_id": "8fcef80fd254d7dcff2c64919de8085d",
+        "capture_path": "research/rq1/study/runs/impl-011/run-5",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-011",
+        "inventory_sha256": "sha256:e95b283107a3af9b587a97369b819b3aa30d6e6a88494b9af63a70fbed461537",
+        "invocation_id": "55474310-2e59-48e4-8df1-3f19a0ce7ed6",
+        "invocation_started_at": "2026-08-21T21:52:19.041051Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 5,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-008",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 7,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:fd40d3fdc4e9259898d21d93d616e5bfe8297b5940ba88c80899d413f82984b1",
+            "captured_at": "2026-08-21T21:54:42.440365+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:a65d627972ed3cf007734a9e04f78e7f2539272151bded21d0caf3aad7ba200b",
+            "captured_at": "2026-08-21T21:54:42.440365+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:54:42.440365+00:00",
+        "capture_id": "ccda35f496be14055e9e21da71425156",
+        "capture_path": "research/rq1/study/runs/impl-007/run-5",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-007",
+        "inventory_sha256": "sha256:572046f642dff498f3a29dc5ba0350081d1cccb491929d073d18064c01cb27f9",
+        "invocation_id": "552484f9-26bc-4592-b0a0-42d51e7b3625",
+        "invocation_started_at": "2026-08-21T21:54:28.477726Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 5,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 126.226478,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:9332d0f0b627f2e010d0c8be2197f7fc0960d8330ff35b1a886fd5474fe8d39e",
+            "captured_at": "2026-08-21T21:56:48.666843+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:f98a30ee688db466d86479fbce7a457363f285e55dd4c7dd9d739b300fe16c33",
+            "captured_at": "2026-08-21T21:56:48.666843+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T21:56:48.666843+00:00",
+        "capture_id": "9d7fb6d37d69ebb3dd1fc85c85fca4b5",
+        "capture_path": "research/rq1/study/runs/impl-004/run-3",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-004",
+        "inventory_sha256": "sha256:b6d5b609ea5fa38e6eb8dd18de0d43b4fe76a5301029574b864cf45f713d0724",
+        "invocation_id": "6f78b81f-d139-47ad-a13c-decdf6f8cddb",
+        "invocation_started_at": "2026-08-21T21:56:35.032960Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 3,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-009",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 8,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:63e58bc0d456cfc00a6688f8526e33a13733ca652fc07f780640184dc6895e4b",
+            "captured_at": "2026-08-21T22:01:15.504096+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:244287c82cee0fff2e0602f9a65c23c11eec5d28b3c71a562a43b318206b5755",
+            "captured_at": "2026-08-21T22:01:15.504096+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T22:01:15.504096+00:00",
+        "capture_id": "6ae13d079e95aade9ff302e016d14b68",
+        "capture_path": "research/rq1/study/runs/impl-012/run-5",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-012",
+        "inventory_sha256": "sha256:9a744059cf03cebc5e81218a651851306625d6ef79bc1d4fe43ea55514a3c128",
+        "invocation_id": "d85e12cd-2de5-451e-abac-bb4ae2a86040",
+        "invocation_started_at": "2026-08-21T22:01:00.997232Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 5,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 111.347331,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:367659554b13e50143cf64fa1459b21bfb365f9a2ea539bfba44d69117bbeefd",
+            "captured_at": "2026-08-21T22:03:06.851427+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:620ce99cd91438d4671c7583664db4edd4e3303292aae4af3f68f2325d27fd96",
+            "captured_at": "2026-08-21T22:03:06.851427+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T22:03:06.851427+00:00",
+        "capture_id": "3911251781710342bb6a93cfcac5a011",
+        "capture_path": "research/rq1/study/runs/impl-001/run-4",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-001",
+        "inventory_sha256": "sha256:6e3e114f92a77a9f17591dd32b1b3cd4bf0248c5a0f3d2c2f4e53d9028734374",
+        "invocation_id": "3e232c1f-7687-4120-a1b2-3b8c1ac73d8a",
+        "invocation_started_at": "2026-08-21T22:02:55.628877Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 4,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-010",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 9,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:1963c2dd85111ae182ecfed9a18fbc072b8eabcea7a79ae77b5e8f31a03e685b",
+            "captured_at": "2026-08-21T22:04:30.299829+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:62deecffbefffe2adeb1ea7b9c0f835709eb37e87edc895c25a9ebde09f647b9",
+            "captured_at": "2026-08-21T22:04:30.299829+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T22:04:30.299829+00:00",
+        "capture_id": "e810fc705adabf67328b3f35ee7a5f88",
+        "capture_path": "research/rq1/study/runs/impl-001/run-2",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-001",
+        "inventory_sha256": "sha256:4984276e9e85f2ca908bb77e00af5f988166ec2189b2c2c73eb0dc442a19d83f",
+        "invocation_id": "93dc4e05-7bc1-410e-a0b7-33bc87e0a90d",
+        "invocation_started_at": "2026-08-21T22:04:18.758960Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 2,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 125.809523,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:86b13ef2bee22b2b58a02ab4692d4016591490349f6a8d28e37073c62295542e",
+            "captured_at": "2026-08-21T22:06:36.109352+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:67cafeacabd7909bf1ddb6fe8f0b8cb35789da205468818634ec3bd5e82c7a09",
+            "captured_at": "2026-08-21T22:06:36.109352+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T22:06:36.109352+00:00",
+        "capture_id": "c2a0293130421184baf3d5c8d3041f1b",
+        "capture_path": "research/rq1/study/runs/impl-010/run-4",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-010",
+        "inventory_sha256": "sha256:5bc5e483785b8a88bcab18bd16639947c7412eecaecc5f1e700cfee114607b90",
+        "invocation_id": "05f8f37d-04d8-4f8f-b65c-9ed180021937",
+        "invocation_started_at": "2026-08-21T22:06:23.223199Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 4,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-011",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 10,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:954e59bd00d59d470ca6322e9f6f1734f8981aa870e38bdb9e5edb968eaceda3",
+            "captured_at": "2026-08-21T22:07:57.586612+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:8b17c8db973465c1ddf06fd6cff3550645258bf671affc21295b72ec4d8d8161",
+            "captured_at": "2026-08-21T22:07:57.586612+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T22:07:57.586612+00:00",
+        "capture_id": "b32e124e1a72773466df92846bb7bf4b",
+        "capture_path": "research/rq1/study/runs/impl-002/run-5",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-002",
+        "inventory_sha256": "sha256:573124258efeb011862c718e8f29d30fc5ca9a321e88a39a718e3fbeba2d8d27",
+        "invocation_id": "a712136c-a0bc-4c4a-9ad6-47ceeb1acd71",
+        "invocation_started_at": "2026-08-21T22:07:53.013408Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 5,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 61.735167,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:0df8502f3d2c279fbd26315d05c4ef8a3bedf3fee8fbb7d2f7bbd838afe30193",
+            "captured_at": "2026-08-21T22:08:59.321779+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:0a895529e3a0981e13561811f3b880821d1a98879edaa414666e6473bd293049",
+            "captured_at": "2026-08-21T22:08:59.321779+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T22:08:59.321779+00:00",
+        "capture_id": "d19927de241ca61fb87aa6d42f8c9e57",
+        "capture_path": "research/rq1/study/runs/impl-011/run-1",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-011",
+        "inventory_sha256": "sha256:ffd9f51d51d50d399302a37dd9103df7d46877a0fbc099fa880fb2b5cfc34ab7",
+        "invocation_id": "c81a3e08-4613-4541-9e98-c0507c856b73",
+        "invocation_started_at": "2026-08-21T22:08:54.030819Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 1,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-012",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 11,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:98cf1796830a7528d6b10fb182a3dd0e4d32b324611910c47fc79248e0adba42",
+            "captured_at": "2026-08-21T22:10:07.838371+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:fef42e3efd9575dc2668364c4f4851792413d2080f99032094b25213c40a879e",
+            "captured_at": "2026-08-21T22:10:07.838371+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T22:10:07.838371+00:00",
+        "capture_id": "6d454d60a34e0084a8120ef7cfcd944e",
+        "capture_path": "research/rq1/study/runs/impl-009/run-3",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-009",
+        "inventory_sha256": "sha256:67e42bd79e59efd5082a71b33d12a8cec5f321144ecac7d40946674d6205e700",
+        "invocation_id": "d453d1cc-0edf-4fad-8ba4-c078f061664e",
+        "invocation_started_at": "2026-08-21T22:10:02.736926Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 3,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 65.853531,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:e81d8098e80525c89da0c36b1f3f7379624a411e50b9ff013a1e61895c915a9a",
+            "captured_at": "2026-08-21T22:11:13.691902+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:7575562d07026e7f2746ce0c1b71befaf668d4e0f19bf96a81d4ab719e507fd5",
+            "captured_at": "2026-08-21T22:11:13.691902+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T22:11:13.691902+00:00",
+        "capture_id": "dc59ec23ed31c679fd30f62d5ab86c67",
+        "capture_path": "research/rq1/study/runs/impl-012/run-1",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-012",
+        "inventory_sha256": "sha256:226b7fb810c7e41356750458641a6604e72e49093d1fa8c8dd5d446857460d91",
+        "invocation_id": "4d7a13e2-8018-4312-941c-8e61ef4a5472",
+        "invocation_started_at": "2026-08-21T22:11:08.567390Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 1,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-013",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 12,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:4474308f59a20dcc5f140d15e105572c4686984a1652c5b36ca8b7ddf95ce4dc",
+            "captured_at": "2026-08-21T22:12:26.355600+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:f2fc3512613faa6f3d02a778d7b786b3055e220161cb5ca6ecbdad4a7705aa02",
+            "captured_at": "2026-08-21T22:12:26.355600+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-21T22:12:26.355600+00:00",
+        "capture_id": "c601c971bf43a09843b5ba4e8f89ebbe",
+        "capture_path": "research/rq1/study/runs/impl-011/run-3",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-011",
+        "inventory_sha256": "sha256:8bb30b0c8c265ae284d4424d1bce5cada02796addf1f04b822952194e3b35040",
+        "invocation_id": "7fd664cc-46ad-45d1-9fdf-5ba4ea6fddb0",
+        "invocation_started_at": "2026-08-21T22:12:20.055457Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 3,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 408196.276879,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:e0b1a13bfebd4821f700b8cf88f321a8ffa4606b95f324e20f3d465a1df4bd92",
+            "captured_at": "2026-08-26T15:35:42.632479+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:8e08b123fd4f50b7fd5e05ba11e8f80e22714b6583e6f0e7c8d3a2aa51e4543c",
+            "captured_at": "2026-08-26T15:35:42.632479+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:35:42.632479+00:00",
+        "capture_id": "dbc7cf0d76efa822b6a69cbe37265431",
+        "capture_path": "research/rq1/study/runs/impl-004/run-2",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-004",
+        "inventory_sha256": "sha256:295428c983cdf29fbbfe3d8b50aad264769a4c72373eaa1fb0df6d249f381368",
+        "invocation_id": "2997c07a-eb81-43a8-a9da-ff97400f181f",
+        "invocation_started_at": "2026-08-26T15:35:30.966679Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 2,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-014",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 13,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:31536d61f75c155cdfe94d673726b9ca72d6e0ce5380b919d40c2a86d59de571",
+            "captured_at": "2026-08-26T15:37:57.580028+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:6a70ae674d98a78536ae5617a7f0278b2bb3db259b74441527353a4f1fa33152",
+            "captured_at": "2026-08-26T15:37:57.580028+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:37:57.580028+00:00",
+        "capture_id": "c0f9351c8eaa73b6f0a69ca4c9db946c",
+        "capture_path": "research/rq1/study/runs/impl-006/run-1",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-006",
+        "inventory_sha256": "sha256:2beb881b49d97a95056ed7f5a5f0a33f30ea0baabf3b5ecfd227903697f202d6",
+        "invocation_id": "40edf9e1-41b4-4400-a154-259028230bad",
+        "invocation_started_at": "2026-08-26T15:37:46.069971Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 1,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 64.916783,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:debce771590063f41becd6a4b64e8bb2a465278e35203805d7f3f564522c9238",
+            "captured_at": "2026-08-26T15:39:02.496811+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:f7135b280ea7976b804768f7a18757ab1e41536cae5e812bf66df3047bb91b54",
+            "captured_at": "2026-08-26T15:39:02.496811+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:39:02.496811+00:00",
+        "capture_id": "9d12117c7ec36fd6b7c5a70e094ae922",
+        "capture_path": "research/rq1/study/runs/impl-001/run-3",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-001",
+        "inventory_sha256": "sha256:238dfeb5a90e064b444645af1419d8c756fbd102c1c45e63362685512a4e23d7",
+        "invocation_id": "f70fa9dd-1c91-4de0-b5ee-c87d0c8c38b1",
+        "invocation_started_at": "2026-08-26T15:38:50.827678Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 3,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-015",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 14,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:f456f687bc9d9dc7d4832f3074e0786a1ad838be31b848f6a25a43886bfbb3c1",
+            "captured_at": "2026-08-26T15:40:32.254538+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:aeb00c64971574004180f394c47f92236ed0368817ff09d71181c75ff9c671d1",
+            "captured_at": "2026-08-26T15:40:32.254538+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:40:32.254538+00:00",
+        "capture_id": "4d3bcc486289b04405549081be59fc8d",
+        "capture_path": "research/rq1/study/runs/impl-010/run-5",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-010",
+        "inventory_sha256": "sha256:6555e6b0d250de49808b7153ec052c47160b6ea1ab6f721f8e52294ef039f1c3",
+        "invocation_id": "f4bf6c16-e4eb-41e1-b165-a9fdbe142c56",
+        "invocation_started_at": "2026-08-26T15:40:19.625820Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 5,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 127.320346,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:d5ca5accb4ee2bfdb8ac7489d5db7815693b929015a5698538e4b903d4778263",
+            "captured_at": "2026-08-26T15:42:39.574884+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:4ff8c5aee63855df578b3623e8fef2b94eabe3778006419f0d7d697c7798ed7e",
+            "captured_at": "2026-08-26T15:42:39.574884+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:42:39.574884+00:00",
+        "capture_id": "096a83cbf93643e753c5a2d839d9106e",
+        "capture_path": "research/rq1/study/runs/impl-002/run-1",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-002",
+        "inventory_sha256": "sha256:8abbfedb22b893a82cb123aa874e8ae9f717558d8c3eca56df6fc9d0970c38c1",
+        "invocation_id": "c6258c17-42ce-4e20-92e4-e133ab35eb9a",
+        "invocation_started_at": "2026-08-26T15:42:28.825579Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 1,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-016",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 15,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:732659660d646d59605c0d455981def6a0a24e504620739d284017b6d718a276",
+            "captured_at": "2026-08-26T15:43:56.427926+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:205e2785ab77b52dcf927b0b86da76f2c974cc6cb62d0095db91e0475367c76f",
+            "captured_at": "2026-08-26T15:43:56.427926+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:43:56.427926+00:00",
+        "capture_id": "4011ae6a676d7e8e7677b77735c550c2",
+        "capture_path": "research/rq1/study/runs/impl-004/run-5",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-004",
+        "inventory_sha256": "sha256:913e6b77576be3235d3d5cdc4ae88012da8f46e0a22bf29c4631d26a33c077f8",
+        "invocation_id": "16f9a634-2c93-4faf-a580-91a3171fcecd",
+        "invocation_started_at": "2026-08-26T15:43:46.544033Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 5,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 163.922293,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:e2d66de036f1e9dcbb7da08a44520774b165396fb97ab2f8e326167b6b9e283e",
+            "captured_at": "2026-08-26T15:46:40.350219+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:683280ac6a24a003f378e3f02721aa6a53f17e527f43d4b62811f34db0f4168d",
+            "captured_at": "2026-08-26T15:46:40.350219+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:46:40.350219+00:00",
+        "capture_id": "72b8744418f0dccb2cf86c98306c04ab",
+        "capture_path": "research/rq1/study/runs/impl-007/run-4",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-007",
+        "inventory_sha256": "sha256:de8dceff7c7b931bba3e33e7e604699e9a908e4c17ce22d58dc4234f1a41416b",
+        "invocation_id": "80ef3504-1248-4f28-9cc0-e31a9b6cf44e",
+        "invocation_started_at": "2026-08-26T15:46:28.698094Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 4,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-017",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 16,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:3c1aa8a867ba3de6ecc3296997e6860ec4746dd6fafa8b2611b5028131d40b5c",
+            "captured_at": "2026-08-26T15:47:57.034385+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:dec41a2d16b64ac1b18aea3fcc63a70a43164f698d7c9831372be854756a6174",
+            "captured_at": "2026-08-26T15:47:57.034385+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:47:57.034385+00:00",
+        "capture_id": "8dcf2acf4a50a0f0f546eeef801c72f9",
+        "capture_path": "research/rq1/study/runs/impl-011/run-4",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-011",
+        "inventory_sha256": "sha256:cb3bb29023c60efd83633a29e8b6b54d45c3c0f309423459372858adf33176f3",
+        "invocation_id": "364a51b5-10dc-43fa-a2e7-addccb8f189b",
+        "invocation_started_at": "2026-08-26T15:47:45.462172Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 4,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 79.27806,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:a509fa2a340b39d05ebeddda1e675e669e1944fcac896bcbce5350be421ac5f1",
+            "captured_at": "2026-08-26T15:49:16.312445+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:cd826caccf48dd825a9ae85ccd8a227d24263504b23686df9d2f09d850da1fef",
+            "captured_at": "2026-08-26T15:49:16.312445+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:49:16.312445+00:00",
+        "capture_id": "5875632bff6396bd1ac9dd02b2488ecd",
+        "capture_path": "research/rq1/study/runs/impl-010/run-1",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-010",
+        "inventory_sha256": "sha256:4bfd7a58ad38cc3f2c86edf3351737a9078b829b1841868d4043047ec208f04e",
+        "invocation_id": "3fb028a8-17a5-4255-890a-128a6cc07c83",
+        "invocation_started_at": "2026-08-26T15:49:04.810786Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 1,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-018",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 17,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:234fcf68c9c9215bb37c04dfbb8af615ad0e0d755e98ad0eeffea7b31d109d6a",
+            "captured_at": "2026-08-26T15:50:32.624822+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:a344abaa9eb54ea9609ae22a6a3149a530e634dabeb2f9db2a81000ff5565d2c",
+            "captured_at": "2026-08-26T15:50:32.624822+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:50:32.624822+00:00",
+        "capture_id": "fa7737e24a94828f4eab3cc1710dddf8",
+        "capture_path": "research/rq1/study/runs/impl-004/run-4",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-004",
+        "inventory_sha256": "sha256:4b6884a80dc6ef2916d8777842182a0fb066580e19add4381d596cdde642881a",
+        "invocation_id": "5ce0052b-16b8-4aef-93bd-3e2a51f5b3e4",
+        "invocation_started_at": "2026-08-26T15:50:21.631941Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 4,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 80.065456,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:679763b3cbdcb7129704987198868250952754f48cde7789f8d191c15d852ce4",
+            "captured_at": "2026-08-26T15:51:52.690278+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:7f58e1dc2f29396797a634e6a6991becb017ecdf2033af34396a0a25855057c7",
+            "captured_at": "2026-08-26T15:51:52.690278+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:51:52.690278+00:00",
+        "capture_id": "fddd0125a34bff49e47025ee4760d636",
+        "capture_path": "research/rq1/study/runs/impl-006/run-5",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-006",
+        "inventory_sha256": "sha256:219e953f192c6f2816f9c9430f9edfd774db90b9d7297009d2fa8ebba68c51c7",
+        "invocation_id": "de3da1fd-a9d9-4ec2-9b32-35b1e65bdbec",
+        "invocation_started_at": "2026-08-26T15:51:40.840583Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 5,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-019",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 18,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:bab576d021d98cbce075a73950c7335106f4354e6f4fd8a3805f58bb2e4a190b",
+            "captured_at": "2026-08-26T15:52:53.050841+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:7b044664e33e43dfaccd647a622f4411adf3ff03a4c6043458e758022d5415a0",
+            "captured_at": "2026-08-26T15:52:53.050841+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:52:53.050841+00:00",
+        "capture_id": "c225b639d0ad7078088bd853722bbb3d",
+        "capture_path": "research/rq1/study/runs/impl-012/run-4",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-012",
+        "inventory_sha256": "sha256:a1041f209f2745b37d691e9545d1697a27aebc8b9062a20d40e451c67306c2b1",
+        "invocation_id": "78dd8614-065d-42bb-927a-05a0ff503479",
+        "invocation_started_at": "2026-08-26T15:52:43.724789Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 4,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 58.662723,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:367cc1157857394e7ed8b720cebc301d018a10ce8b2e6a60a83ca1a81c8de87f",
+            "captured_at": "2026-08-26T15:53:51.713564+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:a66a903221e7f5b3dfd343f58a5a78ed22481875500396f898085fc1978325ba",
+            "captured_at": "2026-08-26T15:53:51.713564+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:53:51.713564+00:00",
+        "capture_id": "f5c099acea70542a585c70f778129418",
+        "capture_path": "research/rq1/study/runs/impl-007/run-2",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-007",
+        "inventory_sha256": "sha256:71a7959e61b462203f763d1563413094e4acb39600c8e7e6d72e0ca07c0607e4",
+        "invocation_id": "5c2f2c2e-279c-4e0e-a9b1-6207d6558354",
+        "invocation_started_at": "2026-08-26T15:53:43.778974Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 2,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-020",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 19,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:2e19e38ea47f7904911f8582e88508a3d5ddf9c65f76902abb4eca72f2cc050d",
+            "captured_at": "2026-08-26T15:55:53.400196+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:73e00fbfcd44993d91eaa6ecb4ec96800b0affa6776409bff53a9d4b036e537e",
+            "captured_at": "2026-08-26T15:55:53.400196+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:55:53.400196+00:00",
+        "capture_id": "5e745cbd3dae7bdb65582ff2f038ec70",
+        "capture_path": "research/rq1/study/runs/impl-002/run-2",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-002",
+        "inventory_sha256": "sha256:c490f7b23fe67b2dc32eda7ac2e79aeccaf4cac22355474a0cd3679d86ec6459",
+        "invocation_id": "80af3f49-9008-4c6e-8fe1-f142adf9b79e",
+        "invocation_started_at": "2026-08-26T15:55:44.944853Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 2,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 136.403688,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:06e569df77940f88d3a9ca8837e72cb1106237a9d32c177249f0d13f5a50b4e6",
+            "captured_at": "2026-08-26T15:58:09.803884+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:5b9ccbd026a4022ad89258808537059ebcd70feb70a006ea92d60347b1ad0cf2",
+            "captured_at": "2026-08-26T15:58:09.803884+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:58:09.803884+00:00",
+        "capture_id": "446d2da57a63b108f6171b25762b79e9",
+        "capture_path": "research/rq1/study/runs/impl-006/run-2",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-006",
+        "inventory_sha256": "sha256:bc2ff3e5a71829dcfe63a2153aff1054bcd35d49a5cf9302a6e93b5b1f002486",
+        "invocation_id": "09a20411-cf04-4d8f-a987-1bfc81fb52f0",
+        "invocation_started_at": "2026-08-26T15:57:57.319980Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 2,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-021",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 20,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:471d41273a91edc6a94406ce9a508d8f440103f5b6a8410a6e59e8d4c534f9a5",
+            "captured_at": "2026-08-26T15:59:26.050759+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:b3ec2ef29f289219d5eac9ded59182acfe49940fcc0557ba0ae8e0c9b5c23dbf",
+            "captured_at": "2026-08-26T15:59:26.050759+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:59:26.050759+00:00",
+        "capture_id": "76546bf91098f27b2d9d38ee0b9b5b3e",
+        "capture_path": "research/rq1/study/runs/impl-011/run-2",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-011",
+        "inventory_sha256": "sha256:bce4c185ff46ba725ae766d4f36becb5af708b177110b64222799864f864dd6c",
+        "invocation_id": "226db1a5-2921-4b46-baa6-e1c37fa37815",
+        "invocation_started_at": "2026-08-26T15:59:15.630077Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 2,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 29.820765,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:124461059ca88730126ffa07081abbffee28ca69ae7726c0f81cb4aa6a1f731f",
+            "captured_at": "2026-08-26T15:59:55.871524+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:231e7499744839eb331e33aac6e3384af31a8261e142a6ebd204502f7516b001",
+            "captured_at": "2026-08-26T15:59:55.871524+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T15:59:55.871524+00:00",
+        "capture_id": "616423cb718de623a7f0eba04f5629d0",
+        "capture_path": "research/rq1/study/runs/impl-007/run-1",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-007",
+        "inventory_sha256": "sha256:bbf557c514e8b518bb2c8f9a036d2f3a8c5a6c19d0f346161dce592829ed7a4c",
+        "invocation_id": "5855c749-36ad-4fc7-870f-f6ea55792018",
+        "invocation_started_at": "2026-08-26T15:59:51.625715Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 1,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-022",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 21,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:053e080a61d6b073ac33b323b1b414605190754019f31c705d59fa3f987818ef",
+            "captured_at": "2026-08-26T16:00:26.332271+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:3a7bccc74e16998bbca239903d67dc39ba4f1c676da0a4eda5577c168801b96c",
+            "captured_at": "2026-08-26T16:00:26.332271+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T16:00:26.332271+00:00",
+        "capture_id": "dd02014d5fff7d4988f0c74f72207b23",
+        "capture_path": "research/rq1/study/runs/impl-007/run-3",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-007",
+        "inventory_sha256": "sha256:1e60ee4f6d6ee26b87927b9bd0030e1924103723dff12e852836d405bf693273",
+        "invocation_id": "dc9bc22f-7ac2-4a59-8cc7-11ca203294aa",
+        "invocation_started_at": "2026-08-26T16:00:22.238917Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 3,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 66.456904,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:2fb9e781fbcffb095665759cd56c8bb747ad0f610c7e668f3548ebf47825a7e7",
+            "captured_at": "2026-08-26T16:01:32.789175+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:d2745410de96c4e50317023d1c35953c4c9589ab786993befdb95ff99b014f4d",
+            "captured_at": "2026-08-26T16:01:32.789175+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T16:01:32.789175+00:00",
+        "capture_id": "370b6d00aea81dbbf0397629d430abe3",
+        "capture_path": "research/rq1/study/runs/impl-006/run-3",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-006",
+        "inventory_sha256": "sha256:011371064e51a3e00bbc5bd8af0f3d402be04bf2337cf65d5ef506d9cbceb186",
+        "invocation_id": "a3110813-2520-4fad-b333-1130035480ba",
+        "invocation_started_at": "2026-08-26T16:01:28.612053Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 3,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-023",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 22,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:f674c5a67ddc5c40eaa1e69ea8f779b1d4a4ad7407e3fb32dc4960758fa67caa",
+            "captured_at": "2026-08-26T16:01:53.912019+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:26296ada3a691e6d63e4fe5345c82b793400d659b63092c4b1ddd652d68e0158",
+            "captured_at": "2026-08-26T16:01:53.912019+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T16:01:53.912019+00:00",
+        "capture_id": "ea76b0df416e5f0cf6d2f84e1755b3c4",
+        "capture_path": "research/rq1/study/runs/impl-001/run-1",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-001",
+        "inventory_sha256": "sha256:86c169981283b2e83a922bbcae18026828d39c7560c8f8988381d4239c8f1df6",
+        "invocation_id": "857bfbf9-5dbe-46e4-9bec-96460fd39cb6",
+        "invocation_started_at": "2026-08-26T16:01:49.809272Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 1,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 30.293197,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:9cf21cc774c8b1bc50d66ab85b3385bf3066f4e2b079847e8174bb5dbb95869b",
+            "captured_at": "2026-08-26T16:02:24.205216+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:2501600664892c6970f26ee0d91ede1813bda98d6ad6901674dd276c55fb3e8a",
+            "captured_at": "2026-08-26T16:02:24.205216+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T16:02:24.205216+00:00",
+        "capture_id": "1a9917a78d0e32da6a17bcd7b5dbeee8",
+        "capture_path": "research/rq1/study/runs/impl-010/run-3",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-010",
+        "inventory_sha256": "sha256:29216f5a567be66f9a61141017cbfdbe07fc5bdbaa4d5628e7a9eb9a88e1de92",
+        "invocation_id": "5724dbcd-7170-46bd-9674-b041b87147ba",
+        "invocation_started_at": "2026-08-26T16:02:19.952983Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 3,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-024",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 23,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:5a6d1a758c5a47d357fd7cd8a4a6532bfeceb8d02488a67397f8f1e177e86a84",
+            "captured_at": "2026-08-26T16:02:54.619105+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:1919d118cc0ca0e34f19b09c26603ff67e957d9cd45463e509d3d72614480c97",
+            "captured_at": "2026-08-26T16:02:54.619105+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T16:02:54.619105+00:00",
+        "capture_id": "808abe72ff2c4d6ab4d6f837ee4d5394",
+        "capture_path": "research/rq1/study/runs/impl-004/run-1",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-004",
+        "inventory_sha256": "sha256:c63a872d1a3b999f4560ab337ca2849f785e86c9da4baa8e26f90607c352c0ab",
+        "invocation_id": "1305fc34-5af7-47f2-9020-c7f943b7339c",
+        "invocation_started_at": "2026-08-26T16:02:50.534554Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 1,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 30.032255,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:2105e8b1d998a337f6837791ab13b8bbcc7496e7bc08c7ad0cfdbd096769302a",
+            "captured_at": "2026-08-26T16:03:24.651360+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:365fbee7722e9f687749de6ed578d44b817e5d49388a4997ef154b1c4aa79a7a",
+            "captured_at": "2026-08-26T16:03:24.651360+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T16:03:24.651360+00:00",
+        "capture_id": "55b532552dc5fe748aebb6fd3185adc5",
+        "capture_path": "research/rq1/study/runs/impl-009/run-4",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-009",
+        "inventory_sha256": "sha256:7e3e3def157656669edcc973de68e62fde01dc995fd47914ac0eacd7df06056d",
+        "invocation_id": "b69ff484-62e5-4a51-abba-71d953acb054",
+        "invocation_started_at": "2026-08-26T16:03:20.588244Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 4,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    },
+    {
+      "degradation_category": "replacement",
+      "event_id": "dbt-replacement-event-025",
+      "grounding_level": "B",
+      "manipulation": {
+        "application": "replace both dbt target artifacts atomically; preserve every unrelated T0 artifact envelope and byte content",
+        "changed_artifacts": [
+          "dbt-manifest",
+          "dbt-run_results"
+        ],
+        "renderer_identity": "evidence_packets.rq1.presentations.build_packet",
+        "schema_identity": "rq1-view-v0.4.0",
+        "unchanged_artifacts": [
+          "airflow-log",
+          "airflow-state",
+          "postgres-probe"
+        ]
+      },
+      "mechanism": "atomic-dbt-target-bundle-replacement",
+      "ordinal": 24,
+      "t0": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:dd1ab66da8a32f1bb89e0111eda9504ce2a52868bf5b325bf1cd953fa0bcad15",
+            "captured_at": "2026-08-26T16:03:54.319485+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:628dc916d0e0d0b50fb7c7fc679c4ab16fe6a136fb706f6c2084be2ed9539a59",
+            "captured_at": "2026-08-26T16:03:54.319485+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T16:03:54.319485+00:00",
+        "capture_id": "4bfbbb488af0b1fd0b7ca5e3aced0820",
+        "capture_path": "research/rq1/study/runs/impl-002/run-4",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-002",
+        "inventory_sha256": "sha256:10562ccbc301c66db1537aa4711115ce136e2c8953bf0bbd056f67e92ab6b271",
+        "invocation_id": "2ec0ab2c-91fb-4fe9-98bd-373a0bc659c2",
+        "invocation_started_at": "2026-08-26T16:03:50.098523Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 4,
+        "selected_resources": [
+          "unit_01"
+        ]
+      },
+      "t0_to_tn_gap_seconds": 30.411287,
+      "tn": {
+        "adapter_type": "postgres",
+        "artifact_identities": [
+          {
+            "artifact_id": "dbt-manifest",
+            "artifact_sha256": "sha256:309475a18cd7a0b3c39333ed1a25234d01083590bd4860d454b68b79a0fcd25f",
+            "captured_at": "2026-08-26T16:04:24.730772+00:00",
+            "media_type": "application/json",
+            "native_name": "manifest.json",
+            "source": "dbt"
+          },
+          {
+            "artifact_id": "dbt-run_results",
+            "artifact_sha256": "sha256:8f6ffe28cdb17fe9e0b3f1000421a51e48819f1f92e716e4323a0e1dcb6e784c",
+            "captured_at": "2026-08-26T16:04:24.730772+00:00",
+            "media_type": "application/json",
+            "native_name": "run_results.json",
+            "source": "dbt"
+          }
+        ],
+        "bundle_time": "2026-08-26T16:04:24.730772+00:00",
+        "capture_id": "f5f8d1db8ba1bb60c0acfce997e53442",
+        "capture_path": "research/rq1/study/runs/impl-005/run-5",
+        "dbt_version": "1.11.5",
+        "implementation_id": "impl-005",
+        "inventory_sha256": "sha256:9d888de7107c2460292c27b3d03e875689bb93031a6ff3ceb436866e7994ed90",
+        "invocation_id": "7abcfd0d-5deb-4fda-a1be-88d5eb6f2e0c",
+        "invocation_started_at": "2026-08-26T16:04:20.700267Z",
+        "profiles_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_dir": "/opt/airflow/evidence-packets/research/rq1/reference",
+        "project_id": "544a0702b3dce4b8ffddbdaf67acb1f6",
+        "project_name": "rq1_operations",
+        "repetition": 5,
+        "selected_resources": [
+          "unit_01"
+        ]
+      }
+    }
+  ],
+  "manifest_sha256": "sha256:64e225733987227bcb379150c37edca6c05c43be5ae2e94e842fb0adb67a8f9d",
+  "schema_version": "rq2-dbt-event-manifest-v0.1.0",
+  "scope": "one reference stack, one dbt project, one controlled experimental corpus",
+  "selection_inputs": "research/rq1/study/runs/impl-*/run-*/source-artifacts.json",
+  "selection_is_treatment_blind": true,
+  "selection_rule": "DBT-NEXT-DISJOINT-v1",
+  "status": "DRAFT_NOT_FROZEN_NO_PRIMARY_EXECUTION_AUTHORIZED",
+  "temporal_scope": {
+    "capture_batches": {
+      "2026-08-21": {
+        "source_captures": 25,
+        "span_seconds": 2967.303856
+      },
+      "2026-08-26": {
+        "source_captures": 25,
+        "span_seconds": 1722.098293
+      }
+    },
+    "claim_limit": "source-native artifact replacement, predominantly within minutes; not long-delay decay or retention",
+    "cross_batch_events": 1,
+    "events_total": 25,
+    "events_under_180_seconds": 24,
+    "maximum_gap_seconds": 408196.276879,
+    "median_gap_seconds": 110.711816,
+    "minimum_gap_seconds": 29.820765
+  },
+  "unique_invocation_ids": 50,
+  "unique_source_captures": 50,
+  "unique_t0_captures": 25,
+  "unique_tn_captures": 25,
+  "unused_eligible_bundles": 0
+}

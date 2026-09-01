@@ -1,0 +1,118 @@
+{
+  "contract_sha256": "sha256:944fb9183f050976cfe38c9a493118bc01e34b3eda6039e07289981625189b7e",
+  "diagnostic_adapter_config": {
+    "adapter_identity": "gemini-generate-content-gemini-3.1-flash-lite-rq2-primary-v1",
+    "failure_policy": {
+      "ambiguous_outcome": "request consumed; primary incomplete-invalid; no retry",
+      "event_replacement": false,
+      "event_substitution": false,
+      "fallback_model": null,
+      "persisted_response_local_failure": "local deterministic recovery only",
+      "received_unpersisted_response": "request consumed; primary incomplete-invalid; no retry",
+      "retryable_only": "DEFINITELY_NOT_EXECUTED"
+    },
+    "generation_runtime": {
+      "arm_neutral_pacing_seconds": 2,
+      "cached_content": null,
+      "candidate_count": 1,
+      "chat_or_session": null,
+      "latency_capture": true,
+      "max_output_tokens": 2000,
+      "maximum_retries": 1,
+      "previous_response_id": null,
+      "response_mime_type": "application/json",
+      "retry_delay_seconds": 1,
+      "safety_overrides": null,
+      "stateless_one_shot": true,
+      "stop_sequences": null,
+      "temperature": 1.0,
+      "timeout_seconds": 180,
+      "tools": [],
+      "top_k": 64,
+      "top_p": 0.95,
+      "usage_capture": [
+        "promptTokenCount",
+        "candidatesTokenCount",
+        "totalTokenCount"
+      ]
+    },
+    "operational_prep_commit": "f9b133faf04e075d9d95f87ecac88deb70687d82",
+    "persist_complete_response_before_local_processing": true,
+    "primary_execution_blob_sha256": "7781408d00a6449a7348202acaf2aed5e0ab22c0b69a113b86ff9ea4f04c9186",
+    "provider_binding": {
+      "api_surface": "generativelanguage.googleapis.com/v1beta:generateContent",
+      "provider": "Google Gemini",
+      "provider_id": "google-gemini-generate-content-v1beta",
+      "requested_model": "gemini-3.1-flash-lite",
+      "returned_model_rule": "record every exposed returned model/version and require one uniform identity across completed primary responses",
+      "scientific_identity_separate_from_pricing_metadata": true
+    },
+    "scientific_hashes": {
+      "grader": "0be2a41fdc5a407ee0e28b661c06ea5296324e34aa964bde1c4cde97e3ec5e5c",
+      "renderer": "86a35d3fe4a2ca3eb000aeb5d0b111504dee3aa337b09faadaadb346cf76dd44",
+      "structured_output_schema": "sha256:0860008e6a1cf74dd9212d154a1662db1ef1d4eeed6656edc38c5bd645fb5481",
+      "system_prompt": "sha256:5b1bb929215b2b2f749eb7c37c194a83307f5c83c8e96bb828f7e36f746ac055",
+      "task_prompt": "sha256:c4cfa5e6a542f7a7530b0d34955be8446694f8c5665913bf523074856639a01f"
+    }
+  },
+  "diagnostic_adapter_identity": "gemini-generate-content-gemini-3.1-flash-lite-rq2-primary-v1",
+  "grader_identity": "evidence_packets.rq1.grading.GroundTruthGrader",
+  "grader_version": "rq1-grader-v0.2.0",
+  "hashes": {
+    "diagnostic_adapter_config": "sha256:436f104a470961f0c7d80267f947d5b8621f183f377743cbfccbccbdec45150e",
+    "grader": "0be2a41fdc5a407ee0e28b661c06ea5296324e34aa964bde1c4cde97e3ec5e5c",
+    "renderer": "86a35d3fe4a2ca3eb000aeb5d0b111504dee3aa337b09faadaadb346cf76dd44",
+    "structured_output_schema": "sha256:0860008e6a1cf74dd9212d154a1662db1ef1d4eeed6656edc38c5bd645fb5481",
+    "system_prompt": "sha256:5b1bb929215b2b2f749eb7c37c194a83307f5c83c8e96bb828f7e36f746ac055",
+    "task_prompt": "sha256:c4cfa5e6a542f7a7530b0d34955be8446694f8c5665913bf523074856639a01f"
+  },
+  "provider": "google-gemini-generate-content-v1beta",
+  "provider_api_surface": "generativelanguage.googleapis.com/v1beta:generateContent",
+  "provider_configuration": {
+    "audit": {
+      "append_only_request_states": true,
+      "no_reuse_of_canary_or_qualification_observations": true,
+      "output_root_rule": "new immutable execution root under research/rq2/primary/provider-gemini-3.1-flash-lite/<UTC run id>",
+      "persist_complete_response_before_local_processing": true
+    },
+    "failure_policy": {
+      "ambiguous_outcome": "request consumed; primary incomplete-invalid; no retry",
+      "event_replacement": false,
+      "event_substitution": false,
+      "fallback_model": null,
+      "persisted_response_local_failure": "local deterministic recovery only",
+      "received_unpersisted_response": "request consumed; primary incomplete-invalid; no retry",
+      "retryable_only": "DEFINITELY_NOT_EXECUTED"
+    },
+    "generation_runtime": {
+      "arm_neutral_pacing_seconds": 2,
+      "cached_content": null,
+      "candidate_count": 1,
+      "chat_or_session": null,
+      "latency_capture": true,
+      "max_output_tokens": 2000,
+      "maximum_retries": 1,
+      "previous_response_id": null,
+      "response_mime_type": "application/json",
+      "retry_delay_seconds": 1,
+      "safety_overrides": null,
+      "stateless_one_shot": true,
+      "stop_sequences": null,
+      "temperature": 1.0,
+      "timeout_seconds": 180,
+      "tools": [],
+      "top_k": 64,
+      "top_p": 0.95,
+      "usage_capture": [
+        "promptTokenCount",
+        "candidatesTokenCount",
+        "totalTokenCount"
+      ]
+    }
+  },
+  "renderer_identity": "evidence_packets.rq1.presentations.build_packet:rq1-view-v0.4.0",
+  "requested_model_identifier": "gemini-3.1-flash-lite",
+  "returned_model_version": "gemini-3.1-flash-lite",
+  "schema_version": "rq2-cycle-2-finalizer-instrument-v1",
+  "source_stage_b_instrument_contract_sha256": "sha256:e34543e61d2506ffeb7c91b0e56cf9c359b0bc8d68ae9263e969a39d4fac29a4"
+}
